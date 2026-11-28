@@ -1,7 +1,7 @@
 """Regenera Calculus/index.html con la lista de pizarras (HTML) por tema e idioma.
 
 Uso (desde cualquier sitio):  python Calculus/generar_indice.py
-Estructura esperada: Calculus/<NN>_Videos/<IDIOMA>/<fichero>.html
+Estructura esperada: Calculus/<NN>_<MM>_Videos/<IDIOMA>/<fichero>.html  (tópico NN.MM)
 """
 import html
 import re
@@ -15,6 +15,10 @@ IDIOMAS = {  # orden de presentación y nombre en su propio idioma
     "RU": "Русский",
 }
 RTL = {"AR", "UR"}
+TEMAS = {  # nombre de cada tópico; la carpeta <NN>_<MM>_Videos es el tópico NN.MM
+    "1.1": "Algebra Foundations · Set Theory",
+    "1.2": "Algebra Foundations · Real Numbers",
+}
 
 
 def titulo(f):
@@ -38,8 +42,10 @@ def main():
             bloques.append(f'    <section class="lang"{d}>\n    <h3>{nombre} <span>{lang}</span></h3>\n'
                            f'    <ol>\n{items}\n    </ol>\n    </section>')
         if bloques:
-            num = tema.name.split("_")[0]
-            secciones.append(f'  <h2>Topic {num}</h2>\n  <div class="grid">\n' + "\n".join(bloques) + "\n  </div>")
+            num = ".".join(str(int(x)) for x in tema.name.split("_")[:-1])
+            nombre = TEMAS.get(num, "")
+            cab = f"Topic {num}" + (f" · {html.escape(nombre)}" if nombre else "")
+            secciones.append(f'  <h2>{cab}</h2>\n  <div class="grid">\n' + "\n".join(bloques) + "\n  </div>")
 
     pagina = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
