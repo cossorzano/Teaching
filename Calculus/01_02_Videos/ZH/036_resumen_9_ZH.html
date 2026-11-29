@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>与绝对值相关的函数</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">
+{"lang":"zh-CN",
+"meta":{"nivel": 0, "titulo": "与绝对值相关的函数", "enunciado": "总结：绝对值、符号函数、正部和负部", "datos": ["绝对值", "符号函数", "正部", "负部", "基本关系", "连续性与可导性"], "figura": "ultima"},
+"steps":[
+{"title": "与绝对值相关的函数", "sub": "总结：绝对值、符号函数、正部和负部", "clear": 1, "say": "大家好。在这个视频中，我们总结与实数相关的几个基本函数：绝对值、符号函数，以及正部和负部。我们将看到它们的定义、性质、彼此之间的关系，以及它们的连续性和可导性。", "L": [["txt", "与绝对值相关的函数"], ["txt", "绝对值 · 符号 · 正部 · 负部"]]},
+
+{"title": "1) 绝对值", "clear": 1, "say": "首先是绝对值。它是从实数集到实数集的函数。它按情况定义：如果 x 大于或等于零，x 的绝对值等于 x；如果 x 小于零，x 的绝对值等于负 x。我们把它记在左边，方便记忆。", "L": [["goal", "|·| : ℝ → ℝ"], ["res", "|x| = x    若  x ≥ 0"], ["res", "|x| = −x   若  x &lt; 0"]], "pin": ["|x| = x  (x ≥ 0),   |x| = −x  (x &lt; 0)"]},
+
+{"clear": 1, "say": "这是它的图像。当 x 为正时，它与直线 y 等于 x 重合。当 x 为负时，它与直线 y 等于负 x 重合。它是一个 V 形，顶点在原点。它从不取负值。", "L": [["txt", "|x|  的图像"], ["txt", "<svg dir='ltr' viewBox='0 0 300 250' width='100%' style='max-width:300px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='44' x2='150' y2='170' stroke='#7cc4ff' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='44' stroke='#7cc4ff' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#7cc4ff' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = |x|</text></svg>"]]},
+
+{"clear": 1, "say": "基本性质。第一：对每个 x，x 的绝对值大于或等于零。第二：x 的绝对值等于零，当且仅当 x 等于零。也就是说，只有零的绝对值是零。", "L": [["goal", "|x| 的性质"], ["res", "|x| ≥ 0"], ["res", "|x| = 0   ⟺   x = 0"]]},
+
+{"say": "第三：x 的绝对值的平方，等于 x 的平方。第四：x 乘以 y 的绝对值，等于 x 的绝对值乘以 y 的绝对值。", "L": [["res", "|x|² = x²"], ["res", "|x y| = |x| |y|"]]},
+
+{"say": "第五，三角不等式：x 加 y 的绝对值，小于或等于 x 的绝对值加上 y 的绝对值。也就是说，和的绝对值不超过绝对值的和。", "L": [["res", "三角不等式：   |x + y| ≤ |x| + |y|"]]},
+
+{"title": "2) 符号函数", "clear": 1, "say": "其次是符号函数。它从实数集映到由负一、零和一组成的集合。它按情况定义：如果 x 大于零，x 的符号是一；如果 x 等于零，符号是零；如果 x 小于零，符号是负一。我们把它记在左边。", "L": [["goal", "sgn : ℝ → { −1, 0, 1 }"], ["res", "sgn(x) = 1     若  x &gt; 0"], ["res", "sgn(x) = 0     若  x = 0"], ["res", "sgn(x) = −1    若  x &lt; 0"]], "pin": ["sgn(x) = 1 (x>0),  0 (x=0),  −1 (x&lt;0)"]},
+
+{"clear": 1, "say": "这是它的图像。在零的左边它等于负一，在右边等于一。在零处它等于零，所以有一个跳跃：空心圆表示在 x 等于零处取不到的值负一和一，实心圆表示在那里取到的值零。", "L": [["txt", "sgn(x)  的图像"], ["txt", "<svg dir='ltr' viewBox='0 0 300 250' width='100%' style='max-width:300px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='212' x2='150' y2='212' stroke='#ffd166' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='128' x2='270' y2='128' stroke='#ffd166' stroke-width='4' stroke-linecap='round'/><circle cx='150' cy='212' r='5.5' fill='#16231f' stroke='#ffd166' stroke-width='3'/><circle cx='150' cy='128' r='5.5' fill='#16231f' stroke='#ffd166' stroke-width='3'/><circle cx='150' cy='170' r='5.5' fill='#ffd166' stroke='#ffd166' stroke-width='3'/><text x='292' y='24' fill='#ffd166' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = sgn(x)</text></svg>"]]},
+
+{"clear": 1, "say": "符号函数和绝对值之间有联系。第一个关系：x 等于 x 的绝对值乘以 x 的符号。第二个关系：x 的绝对值等于 x 乘以 x 的符号。", "L": [["goal", "|x| 与 sgn 的关系"], ["res", "x = |x| · sgn(x)"], ["res", "|x| = x · sgn(x)"]]},
+
+{"say": "我们分情况验证。如果 x 大于零：x 的绝对值是 x，符号是一，所以乘积是 x。如果 x 等于零：绝对值是零，符号也是零，所以乘积是零，也就是 x。如果 x 小于零：绝对值是负 x，符号是负一，所以乘积是 x。", "L": [["txt", "x &gt; 0:   |x| · sgn(x) = x · 1 = x"], ["txt", "x = 0:   |x| · sgn(x) = 0 · 0 = 0 = x"], ["txt", "x &lt; 0:   |x| · sgn(x) = (−x) · (−1) = x"]]},
+
+{"say": "再看第二个关系：如果 x 大于零，x 乘以符号就是 x 乘以一，也就是绝对值。如果 x 等于零，就是零乘以零，等于零，也就是绝对值。如果 x 小于零，x 乘以负一等于负 x，也就是绝对值。", "L": [["txt", "x &gt; 0:   x · sgn(x) = x · 1 = x = |x|"], ["txt", "x = 0:   x · sgn(x) = 0 · 0 = 0 = |x|"], ["txt", "x &lt; 0:   x · sgn(x) = x · (−1) = −x = |x|"]]},
+
+{"title": "3) 正部", "clear": 1, "say": "第三是正部。它是从实数集到实数集的函数。x 的正部是 x 和零中的最大值。按情况：如果 x 大于或等于零，它等于 x；如果 x 小于零，它等于零。而且它总是大于或等于零。我们把它记在左边。", "L": [["goal", "x⁺ : ℝ → ℝ"], ["res", "x⁺ = max{ x, 0 }"], ["res", "x⁺ = x    若  x ≥ 0"], ["res", "x⁺ = 0    若  x &lt; 0"], ["res", "x⁺ ≥ 0"]], "pin": ["x⁺ = max{x, 0} = x (x ≥ 0),  0 (x &lt; 0)"]},
+
+{"clear": 1, "say": "这是它的图像。在零的左边它等于零，在右边与直线 y 等于 x 重合。它保留 x 的正的部分，去掉负的部分。", "L": [["txt", "x⁺  的图像"], ["txt", "<svg dir='ltr' viewBox='0 0 300 250' width='100%' style='max-width:300px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='170' x2='150' y2='170' stroke='#7be0a0' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='44' stroke='#7be0a0' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#7be0a0' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = x⁺</text></svg>"]]},
+
+{"title": "4) 负部", "clear": 1, "say": "第四是负部。它也是从实数集到实数集的函数。x 的负部是负 x 和零中的最大值。按情况：如果 x 大于或等于零，它等于零；如果 x 小于零，它等于负 x。它也总是大于或等于零：虽然叫负部，但它从不取负值。我们把它记在左边。", "L": [["goal", "x⁻ : ℝ → ℝ"], ["res", "x⁻ = max{ −x, 0 }"], ["res", "x⁻ = 0    若  x ≥ 0"], ["res", "x⁻ = −x   若  x &lt; 0"], ["res", "x⁻ ≥ 0"]], "pin": ["x⁻ = max{−x, 0} = 0 (x ≥ 0),  −x (x &lt; 0)"]},
+
+{"clear": 1, "say": "这是它的图像。在零的左边它与直线 y 等于负 x 重合，在右边等于零。", "L": [["txt", "x⁻  的图像"], ["txt", "<svg dir='ltr' viewBox='0 0 300 250' width='100%' style='max-width:300px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='44' x2='150' y2='170' stroke='#ff9f80' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='170' stroke='#ff9f80' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#ff9f80' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = x⁻</text></svg>"]]},
+
+{"title": "5) 基本关系", "clear": 1, "say": "基本关系。第一：x 等于 x 的正部减去 x 的负部。第二：x 的绝对值等于 x 的正部加上 x 的负部。第三：正部与负部的乘积等于零。", "L": [["goal", "基本关系"], ["res", "x = x⁺ − x⁻"], ["res", "|x| = x⁺ + x⁻"], ["res", "x⁺ · x⁻ = 0"]]},
+
+{"clear": 1, "say": "我们分情况验证。如果 x 大于或等于零：正部是 x，负部是零。于是 x 减零等于 x；x 加零等于 x，也就是绝对值；x 乘以零等于零。", "L": [["txt", "x ≥ 0:   x⁺ = x,   x⁻ = 0"], ["sub", "x⁺ − x⁻ = x − 0 = x"], ["sub", "x⁺ + x⁻ = x + 0 = x = |x|"], ["sub", "x⁺ · x⁻ = x · 0 = 0"]]},
+
+{"say": "如果 x 小于零：正部是零，负部是负 x。于是零减去负 x 等于 x；零加负 x 等于负 x，也就是绝对值；零乘以负 x 等于零。所以这三个关系在所有情况下都成立。", "L": [["txt", "x &lt; 0:   x⁺ = 0,   x⁻ = −x"], ["sub", "x⁺ − x⁻ = 0 − (−x) = x"], ["sub", "x⁺ + x⁻ = 0 + (−x) = −x = |x|"], ["sub", "x⁺ · x⁻ = 0 · (−x) = 0"]]},
+
+{"clear": 1, "say": "现在我们推出最后两个公式，它们用绝对值表示正部和负部。我们从前两个关系出发。把两式左右两边分别相加，得到 x 加 x 的绝对值，等于正部的二倍，因为负部被消掉了。", "L": [["txt", "出发点：   x = x⁺ − x⁻      |x| = x⁺ + x⁻"], ["txt", "两式相加："], ["sub", "x + |x| = 2 x⁺"]]},
+
+{"say": "两边除以二，x 的正部等于 x 的绝对值加 x，再除以二。", "L": [["res", "x⁺ = ( |x| + x ) / 2"]]},
+
+{"say": "如果现在用第二个关系减去第一个关系，左右两边分别相减，得到 x 的绝对值减 x，等于负部的二倍，因为正部被消掉了。两边除以二，x 的负部等于 x 的绝对值减 x，再除以二。", "L": [["txt", "用  |x| = x⁺ + x⁻  减去  x = x⁺ − x⁻ ："], ["sub", "|x| − x = 2 x⁻"], ["res", "x⁻ = ( |x| − x ) / 2"]]},
+
+{"title": "6) 连续性与可导性", "clear": 1, "say": "最后是连续性和可导性。绝对值、正部和负部在整个实数集上都是连续函数：它们的图像没有跳跃。", "L": [["goal", "连续性与可导性"], ["res", "|x|,   x⁺,   x⁻    在 ℝ 上连续"]]},
+
+{"say": "但是绝对值在 x 等于零处不可导。在零的左边，图像的斜率是负一，在右边，斜率是一。由于斜率不相等，图像在原点处有一个尖点，没有切线。", "L": [["res", "|x|  在  x = 0  处不可导"], ["txt", "左侧斜率：  −1"], ["txt", "右侧斜率：  +1"], ["txt", "斜率不相等：  有一个尖点"]]},
+
+{"say": "而符号函数在 x 等于零处不连续。左极限是负一，右极限是一，而零处的值是零。三者各不相同，所以有一个跳跃。", "L": [["res", "sgn(x)  在  x = 0  处不连续"], ["txt", "左极限：  −1"], ["txt", "右极限：  1"], ["txt", "零处的值：  sgn(0) = 0"]]},
+
+{"title": "总结", "clear": 1, "say": "总结。当 x 为正或为零时，绝对值等于 x；当 x 为负时，等于负 x。符号取一、零或负一。正部是 x 和零中的最大值，负部是负 x 和零中的最大值。它们的关系是：x 等于正部减负部，绝对值等于它们的和。感谢观看。", "L": [["res", "|x| = x⁺ + x⁻,    x = x⁺ − x⁻,    x = |x| sgn(x)"], ["txt", "<svg dir='ltr' viewBox='0 0 610 510' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><svg x='0' y='0' width='300' height='250' viewBox='0 0 300 250'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='44' x2='150' y2='170' stroke='#7cc4ff' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='44' stroke='#7cc4ff' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#7cc4ff' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = |x|</text></svg><svg x='310' y='0' width='300' height='250' viewBox='0 0 300 250'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='212' x2='150' y2='212' stroke='#ffd166' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='128' x2='270' y2='128' stroke='#ffd166' stroke-width='4' stroke-linecap='round'/><circle cx='150' cy='212' r='5.5' fill='#16231f' stroke='#ffd166' stroke-width='3'/><circle cx='150' cy='128' r='5.5' fill='#16231f' stroke='#ffd166' stroke-width='3'/><circle cx='150' cy='170' r='5.5' fill='#ffd166' stroke='#ffd166' stroke-width='3'/><text x='292' y='24' fill='#ffd166' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = sgn(x)</text></svg><svg x='0' y='260' width='300' height='250' viewBox='0 0 300 250'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='170' x2='150' y2='170' stroke='#7be0a0' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='44' stroke='#7be0a0' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#7be0a0' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = x⁺</text></svg><svg x='310' y='260' width='300' height='250' viewBox='0 0 300 250'><rect x='0' y='0' width='300' height='250' fill='none'/><line x1='8' y1='170' x2='292' y2='170' stroke='#9fb3aa'/><line x1='150' y1='8' x2='150' y2='244' stroke='#9fb3aa'/><line x1='70' y1='166' x2='70' y2='174' stroke='#9fb3aa'/><text x='70' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-2</text><line x1='110' y1='166' x2='110' y2='174' stroke='#9fb3aa'/><text x='110' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>-1</text><line x1='190' y1='166' x2='190' y2='174' stroke='#9fb3aa'/><text x='190' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>1</text><line x1='230' y1='166' x2='230' y2='174' stroke='#9fb3aa'/><text x='230' y='188' fill='#9fb3aa' font-size='13' text-anchor='middle'>2</text><line x1='146' y1='212' x2='154' y2='212' stroke='#9fb3aa'/><text x='142' y='217' fill='#9fb3aa' font-size='13' text-anchor='end'>-1</text><line x1='146' y1='128' x2='154' y2='128' stroke='#9fb3aa'/><text x='142' y='133' fill='#9fb3aa' font-size='13' text-anchor='end'>1</text><line x1='146' y1='86' x2='154' y2='86' stroke='#9fb3aa'/><text x='142' y='91' fill='#9fb3aa' font-size='13' text-anchor='end'>2</text><line x1='30' y1='44' x2='150' y2='170' stroke='#ff9f80' stroke-width='4' stroke-linecap='round'/><line x1='150' y1='170' x2='270' y2='170' stroke='#ff9f80' stroke-width='4' stroke-linecap='round'/><text x='292' y='24' fill='#ff9f80' font-size='17' text-anchor='end' font-family='Georgia,serif'>y = x⁻</text></svg></svg>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="与绝对值相关的函数";$('sub').textContent="总结：绝对值、符号函数、正部和负部";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
