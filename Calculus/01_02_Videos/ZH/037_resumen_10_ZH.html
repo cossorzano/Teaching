@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ 的关键结构性质</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">
+{"lang":"zh-CN",
+"meta":{"nivel": 0, "titulo": "ℝ 的关键结构性质", "enunciado": "总结：序、不等式、绝对值、上确界与下确界，以及有理数与无理数的稠密性", "datos": ["序的基本性质", "不等式与运算", "含绝对值的不等式", "上确界的刻画", "下确界的刻画", "一个基本推论"], "figura": "ultima"},
+"steps":[
+{"title": "ℝ 的关键结构性质", "sub": "总结：序、不等式、绝对值、上确界与下确界，以及有理数与无理数的稠密性", "clear": 1, "say": "我们来复习实数的关键结构性质。共有六个部分。第一，序的基本性质。第二，不等式与运算。第三，含绝对值的不等式。第四，上确界的刻画。第五，下确界的刻画。第六，一个基本推论。除了陈述每个性质，我们还会一步一步地证明它。左边会记下需要记住的内容。", "L": [["goal", "ℝ 的关键结构性质"], ["txt", "1. 序的基本性质"], ["txt", "2. 不等式与运算"], ["txt", "3. 含绝对值的不等式"], ["txt", "4. 上确界的刻画"], ["txt", "5. 下确界的刻画"], ["txt", "6. 一个基本推论"]]},
+
+{"title": "1) 序的基本性质", "sub": "三歧性与传递性", "clear": 1, "say": "我们从三歧性开始。对任意实数 a 和 b，以下三个命题恰有一个成立。要么 a 小于 b，要么 a 等于 b，要么 a 大于 b。总有一个成立，而且不可能同时有两个成立。这是定义实数序的性质之一，所以我们承认它。", "L": [["hyp", "∀ a, b ∈ ℝ"], ["res", "以下恰有一个成立："], ["res", "a &lt; b"], ["res", "a = b"], ["res", "a &gt; b"]]},
+
+{"clear": 1, "say": "第二个性质，严格传递性。假设 a 小于 b，且 b 小于 c。我们要证明 a 小于 c。a 小于 b 意味着 b 减 a 为正。b 小于 c 意味着 c 减 b 为正。把两个差相加。b 项相消，剩下 c 减 a。两个正数之和为正。所以 c 减 a 为正，即 a 小于 c。我们在左边记下三歧性和传递性。", "L": [["hyp", "a &lt; b ,   b &lt; c"], ["goal", "a &lt; c"], ["sub", "a &lt; b ⟺ b − a &gt; 0"], ["sub", "b &lt; c ⟺ c − b &gt; 0"], ["sub", "(b − a) + (c − b) = c − a"], ["res", "c − a &gt; 0，正数之和"], ["res", "a &lt; c"]], "pin": ["三歧性：a&lt;b, a=b, a&gt;b（恰有一个）<br>传递性：a&lt;b, b&lt;c ⇒ a&lt;c"]},
+
+{"title": "2) 不等式与运算", "sub": "变号、加法与乘法", "clear": 1, "say": "进入第二部分，不等式与运算。第一个性质，变号。假设 a 小于或等于 b。我们要证明负 b 小于或等于负 a。a 小于或等于 b 等价于 b 减 a 大于或等于零。而负 a 减去负 b，等于 b 减 a，它大于或等于零。这恰好说明负 b 小于或等于负 a。也就是说，变号会使不等号反向。", "L": [["hyp", "a ≤ b"], ["goal", "−b ≤ −a"], ["sub", "a ≤ b ⟺ b − a ≥ 0"], ["sub", "(−a) − (−b) = b − a ≥ 0"], ["res", "−b ≤ −a"]], "pin": ["a ≤ b ⇒ −b ≤ −a"]},
+
+{"clear": 1, "say": "第二个性质，加法。假设 a 小于或等于 b，且 c 小于或等于 d。我们要证明 a 加 c 小于或等于 b 加 d。由假设，b 减 a 大于或等于零，d 减 c 大于或等于零。而 b 加 d 减去 a 加 c，等于 b 减 a，加上 d 减 c。这是两个大于或等于零的数之和，所以大于或等于零。因此 a 加 c 小于或等于 b 加 d。", "L": [["hyp", "a ≤ b"], ["hyp", "c ≤ d"], ["goal", "a + c ≤ b + d"], ["sub", "b − a ≥ 0 ,  d − c ≥ 0"], ["sub", "(b + d) − (a + c) = (b − a) + (d − c)"], ["res", "(b − a) + (d − c) ≥ 0"], ["res", "a + c ≤ b + d"]], "pin": ["a≤b, c≤d ⇒ a+c ≤ b+d"]},
+
+{"clear": 1, "say": "第三个性质，乘以非负数。假设 a 小于或等于 b，且 c 大于或等于零。我们要证明 a 乘 c 小于或等于 b 乘 c。因为 a 小于或等于 b，所以 b 减 a 大于或等于零。而 b 乘 c 减 a 乘 c，等于 b 减 a 与 c 的乘积。这是两个大于或等于零的数之积，所以大于或等于零。因此 a 乘 c 小于或等于 b 乘 c。", "L": [["hyp", "a ≤ b"], ["hyp", "c ≥ 0"], ["goal", "ac ≤ bc"], ["sub", "b − a ≥ 0"], ["sub", "bc − ac = (b − a)·c"], ["res", "(b − a)·c ≥ 0，两个非负数之积"], ["res", "ac ≤ bc"]]},
+
+{"clear": 1, "say": "第四个性质，乘以非正数。假设 a 小于或等于 b，且 c 小于或等于零。我们要证明 a 乘 c 大于或等于 b 乘 c。由变号，负 c 大于或等于零。另外，b 减 a 大于或等于零。而 a 乘 c 减 b 乘 c，等于 b 减 a 与负 c 的乘积。这是两个大于或等于零的数之积，所以大于或等于零。因此 a 乘 c 大于或等于 b 乘 c。乘以负数会使不等号反向。我们把它和上一个性质一起记在左边。", "L": [["hyp", "a ≤ b"], ["hyp", "c ≤ 0"], ["goal", "ac ≥ bc"], ["sub", "−c ≥ 0  （变号） ，  b − a ≥ 0"], ["sub", "ac − bc = (b − a)·(−c)"], ["res", "(b − a)·(−c) ≥ 0"], ["res", "ac ≥ bc"]], "pin": ["c ≥ 0 : ac ≤ bc<br>c ≤ 0 : ac ≥ bc"]},
+
+{"title": "3) 含绝对值的不等式", "sub": "预备事实", "clear": 1, "say": "第三部分，含绝对值的不等式。首先需要一个预备事实。回顾定义。如果 x 大于或等于零，x 的绝对值是 x；如果 x 小于零，是负 x。我们要证明 x 小于或等于 x 的绝对值，且负 x 小于或等于 x 的绝对值。如果 x 大于或等于零，绝对值是 x，所以 x 小于或等于它。而由变号，负 x 小于或等于零，零又小于或等于 x，也就是绝对值。如果 x 小于零，绝对值是负 x，所以负 x 小于或等于它。而 x 小于零，零小于负 x，因为 x 是负数，而负 x 就是绝对值。两种情况下，两个不等式都成立。", "L": [["sub", "|x| = x  si x ≥ 0 ;   |x| = −x  si x &lt; 0"], ["goal", "x ≤ |x|   且   −x ≤ |x|"], ["sub", "若 x ≥ 0 ：  |x| = x ，故 x ≤ |x|"], ["sub", "且  −x ≤ 0 ≤ x = |x|  （变号）"], ["sub", "若 x &lt; 0 ：  |x| = −x ，故 −x ≤ |x|"], ["sub", "y  x &lt; 0 &lt; −x = |x|"], ["res", "两种情况下：  x ≤ |x|  且  −x ≤ |x|"]]},
+
+{"sub": "不等式 |x| ≤ M", "clear": 1, "say": "第一个不等式。x 的绝对值小于或等于 M，当且仅当 x 介于负 M 和 M 之间。先证必要性。假设 x 的绝对值小于或等于 M。由预备事实，x 小于或等于 x 的绝对值，而它小于或等于 M。同样，负 x 小于或等于 x 的绝对值，而它小于或等于 M。由负 x 小于或等于 M，变号得到负 M 小于或等于 x。合起来，负 M 小于或等于 x，x 小于或等于 M。", "L": [["goal", "|x| ≤ M ⟺ −M ≤ x ≤ M"], ["txt", "必要性  (⇒)"], ["hyp", "|x| ≤ M"], ["sub", "x ≤ |x| ≤ M"], ["sub", "−x ≤ |x| ≤ M ，  故  −x ≤ M"], ["sub", "变号：  −M ≤ x"], ["res", "−M ≤ x ≤ M"]]},
+
+{"clear": 1, "say": "现在证充分性。假设负 M 小于或等于 x，x 小于或等于 M。我们要证明 x 的绝对值小于或等于 M。如果 x 大于或等于零，绝对值是 x，由假设它小于或等于 M。如果 x 小于零，绝对值是负 x。由负 M 小于或等于 x，变号得到负 x 小于或等于 M。两种情况下，x 的绝对值都小于或等于 M。注意，这对任意实数 M 都成立。如果 M 为负，两个命题都为假，等价关系仍然成立。我们把它记在左边。", "L": [["txt", "充分性  (⇐)"], ["hyp", "−M ≤ x ≤ M"], ["goal", "|x| ≤ M"], ["sub", "Si x ≥ 0 :  |x| = x ≤ M"], ["sub", "若 x &lt; 0 ：  |x| = −x ≤ M  （由 −M ≤ x 变号）"], ["res", "|x| ≤ M"], ["txt", "对任意实数 M 成立：若 M 为负，两个命题都为假。"]], "pin": ["|x| ≤ M ⟺ −M ≤ x ≤ M"]},
+
+{"sub": "不等式 |x − a| < ε", "clear": 1, "say": "第二个不等式。x 减 a 的绝对值小于 epsilon，当且仅当 x 介于 a 减 epsilon 和 a 加 epsilon 之间。这与前面的论证相同，只是用严格不等式，作用于数 x 减 a，并用 epsilon 代替 M。于是，x 减 a 的绝对值小于 epsilon，当且仅当负 epsilon 小于 x 减 a，而 x 减 a 小于 epsilon。现在三边同时加 a。这是可逆的，因为可以再减去 a。得到 a 减 epsilon 小于 x，x 小于 a 加 epsilon。", "L": [["goal", "|x − a| &lt; ε ⟺ a − ε &lt; x &lt; a + ε"], ["sub", "同样的论证，用严格不等式，作用于  x − a ："], ["sub", "|x − a| &lt; ε ⟺ −ε &lt; x − a &lt; ε"], ["sub", "三边同时加 a（可逆）："], ["res", "a − ε &lt; x &lt; a + ε"]], "pin": ["|x−a|&lt;ε ⟺ a−ε &lt; x &lt; a+ε"]},
+
+{"clear": 1, "say": "从几何上看，这说明到 a 的距离小于 epsilon 的点 x，正是以 a 减 epsilon 和 a 加 epsilon 为端点的开区间中的点。也就是以 a 为中心、epsilon 为半径的区间。端点不属于这个区间，所以圆圈是空心的。", "L": [["txt", "|x − a| &lt; ε ：  x 属于开区间  (a − ε , a + ε)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 130' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='10' y1='70' x2='590' y2='70' stroke='#9fb3aa' stroke-width='2'/><line x1='150' y1='70' x2='450' y2='70' stroke='#7be0a0' stroke-width='6'/><circle cx='150' cy='70' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='450' cy='70' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='300' cy='70' r='5' fill='#ffd166'/><text x='150' y='105' fill='#f1efe4' font-size='20' text-anchor='middle'>a − ε</text><text x='300' y='105' fill='#ffd166' font-size='20' text-anchor='middle'>a</text><text x='450' y='105' fill='#f1efe4' font-size='20' text-anchor='middle'>a + ε</text><text x='225' y='45' fill='#7cc4ff' font-size='20' text-anchor='middle'>ε</text><text x='375' y='45' fill='#7cc4ff' font-size='20' text-anchor='middle'>ε</text></svg>"]]},
+
+{"sub": "反向三角不等式", "clear": 1, "say": "第三个不等式。x 减 y 的绝对值，大于或等于 x 的绝对值与 y 的绝对值之差的绝对值。这是反向三角不等式。为了证明它，我们先用到三角不等式，它不在总结中，所以先证明它。对两个数 u 和 v，由预备事实，负的 u 的绝对值小于或等于 u，而 u 小于或等于 u 的绝对值。对 v 也一样。相加，负的 u 的绝对值与 v 的绝对值之和，小于或等于 u 加 v，而 u 加 v 小于或等于 u 的绝对值加 v 的绝对值。用第一个不等式，取 M 等于两个绝对值之和，得到 u 加 v 的绝对值小于或等于 u 的绝对值加 v 的绝对值。", "L": [["goal", "|x − y| ≥ ||x| − |y||"], ["txt", "预备：三角不等式  （不在总结中）"], ["sub", "−|u| ≤ u ≤ |u| ,   −|v| ≤ v ≤ |v|"], ["sub", "相加：  −(|u| + |v|) ≤ u + v ≤ |u| + |v|"], ["res", "取 M = |u| + |v| ：   |u + v| ≤ |u| + |v|"]]},
+
+{"clear": 1, "say": "现在证明这个不等式。把 x 写成 x 减 y，再加 y。由三角不等式，x 的绝对值小于或等于 x 减 y 的绝对值，加上 y 的绝对值。把 y 的绝对值移到另一边，x 的绝对值减 y 的绝对值，小于或等于 x 减 y 的绝对值。", "L": [["goal", "|x − y| ≥ ||x| − |y||"], ["sub", "|x| = |(x − y) + y|"], ["sub", "|x| ≤ |x − y| + |y|"], ["res", "|x| − |y| ≤ |x − y|    (1)"]]},
+
+{"clear": 1, "say": "交换 x 和 y 的角色。用同样的论证，y 的绝对值减 x 的绝对值，小于或等于 y 减 x 的绝对值。而 y 减 x 的绝对值等于 x 减 y 的绝对值，因为变号不改变绝对值。所以 y 的绝对值减 x 的绝对值，小于或等于 x 减 y 的绝对值。由变号，负的 x 减 y 的绝对值，小于或等于 x 的绝对值减 y 的绝对值。结合不等式一，x 的绝对值减 y 的绝对值，介于负的 x 减 y 的绝对值与 x 减 y 的绝对值之间。由第一个不等式，取 M 等于 x 减 y 的绝对值，x 的绝对值与 y 的绝对值之差的绝对值，小于或等于 x 减 y 的绝对值。", "L": [["sub", "交换 x 与 y ：  |y| − |x| ≤ |y − x| = |x − y|"], ["sub", "变号：  −|x − y| ≤ |x| − |y|"], ["sub", "结合 (1)：  −|x − y| ≤ |x| − |y| ≤ |x − y|"], ["sub", "用第一个不等式，取 M = |x − y| ："], ["res", "||x| − |y|| ≤ |x − y|"]], "pin": ["|x−y| ≥ ||x|−|y||"]},
+
+{"title": "4) 上确界的刻画", "sub": "命题", "clear": 1, "say": "第四部分，上确界的刻画。设 A 是实数集的子集，非空且有上界。那么 s 是 A 的上确界，当且仅当两个条件成立。第一，对 A 中所有 a，a 小于或等于 s，即 s 是上界。第二，对任意大于零的 epsilon，A 中存在 a，使得 s 减 epsilon 小于 a。回顾一下，上确界是最小的上界。", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅"], ["hyp", "A 有上界"], ["goal", "s = sup A  ⟺"], ["res", "(i)  a ≤ s   对所有 a ∈ A"], ["res", "(ii)  ∀ ε &gt; 0 ,  ∃ a ∈ A :  s − ε &lt; a"], ["txt", "回顾：sup A 是最小的上界。"]]},
+
+{"sub": "上确界：必要性", "clear": 1, "say": "先证必要性。假设 s 是 A 的上确界。条件一是显然的，因为 s 是上界，所以对 A 中所有 a，a 小于或等于 s。对条件二，设 epsilon 大于零。那么 s 减 epsilon 小于 s。因为 s 是最小的上界，所以 s 减 epsilon 不是上界。不是上界意味着 A 中有某个元素 a 超过它。所以 A 中存在 a，使 s 减 epsilon 小于 a。", "L": [["txt", "必要性  (⇒)"], ["hyp", "s = sup A"], ["sub", "(i)  s 是上界：  a ≤ s  对所有 a ∈ A"], ["sub", "(ii)  ε &gt; 0  ⇒  s − ε &lt; s"], ["sub", "s 是最小上界 ⇒ s − ε 不是上界"], ["res", "存在  a ∈ A ：  s − ε &lt; a"]]},
+
+{"clear": 1, "say": "现在证充分性。假设条件一和条件二成立。由条件一，s 是上界。还需证明它是最小的。设 u 是 A 的另一个上界，我们要证明 s 小于或等于 u。用反证法。假设 u 小于 s。取 epsilon 等于 s 减 u，它大于零。由条件二，A 中存在 a，使 s 减 epsilon 小于 a，即 u 小于 a。但 u 是上界，所以 a 小于或等于 u。矛盾。由三歧性，s 小于或等于 u。所以 s 是最小上界，即上确界。我们把它记在左边。", "L": [["txt", "充分性  (⇐)"], ["hyp", "(i) 和 (ii) ；   (i) ⇒ s 是上界"], ["goal", "u 为任意上界 ⇒ s ≤ u"], ["sub", "假设  u &lt; s ；  ε = s − u &gt; 0"], ["sub", "(ii)：存在 a ∈ A 使  s − ε &lt; a ，  即  u &lt; a"], ["sub", "但 u 是上界：  a ≤ u 。  矛盾"], ["res", "三歧性：  s ≤ u ，  故  s = sup A"]], "pin": ["s = sup A ⟺ a ≤ s ∀a∈A  且  ∀ε&gt;0 ∃a: s−ε&lt;a"]},
+
+{"title": "5) 下确界的刻画", "sub": "命题", "clear": 1, "say": "第五部分，下确界的刻画。设 A 是实数集的子集，非空且有下界。那么 i 是 A 的下确界，当且仅当两个条件成立。第一，对 A 中所有 a，i 小于或等于 a，即 i 是下界。第二，对任意大于零的 epsilon，A 中存在 a，使得 a 小于 i 加 epsilon。回顾一下，下确界是最大的下界。", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅"], ["hyp", "A 有下界"], ["goal", "i = inf A  ⟺"], ["res", "(i)  i ≤ a   对所有 a ∈ A"], ["res", "(ii)  ∀ ε &gt; 0 ,  ∃ a ∈ A :  a &lt; i + ε"], ["txt", "回顾：inf A 是最大的下界。"]]},
+
+{"sub": "下确界：必要性", "clear": 1, "say": "先证必要性。假设 i 是 A 的下确界。条件一是显然的，因为 i 是下界，所以对 A 中所有 a，i 小于或等于 a。对条件二，设 epsilon 大于零。那么 i 小于 i 加 epsilon。因为 i 是最大的下界，所以 i 加 epsilon 不是下界。不是下界意味着 A 中有某个元素 a 在它下面。所以 A 中存在 a，使 a 小于 i 加 epsilon。", "L": [["txt", "必要性  (⇒)"], ["hyp", "i = inf A"], ["sub", "(i)  i 是下界：  i ≤ a  对所有 a ∈ A"], ["sub", "(ii)  ε &gt; 0  ⇒  i &lt; i + ε"], ["sub", "i 是最大下界 ⇒ i + ε 不是下界"], ["res", "存在  a ∈ A ：  a &lt; i + ε"]]},
+
+{"clear": 1, "say": "现在证充分性。假设条件一和条件二成立。由条件一，i 是下界。还需证明它是最大的。设 u 是 A 的另一个下界，我们要证明 u 小于或等于 i。用反证法，假设 i 小于 u。取 epsilon 等于 u 减 i，它大于零。由条件二，A 中存在 a，使 a 小于 i 加 epsilon，即 a 小于 u。但 u 是下界，所以 u 小于或等于 a。矛盾。由三歧性，u 小于或等于 i。所以 i 是最大下界，即下确界。我们把它记在左边。", "L": [["txt", "充分性  (⇐)"], ["hyp", "(i) 和 (ii) ；   (i) ⇒ i 是下界"], ["goal", "u 为任意下界 ⇒ u ≤ i"], ["sub", "假设  i &lt; u ；  ε = u − i &gt; 0"], ["sub", "(ii)：存在 a ∈ A 使  a &lt; i + ε ，  即  a &lt; u"], ["sub", "但 u 是下界：  u ≤ a 。  矛盾"], ["res", "三歧性：  u ≤ i ，  故  i = inf A"]], "pin": ["i = inf A ⟺ i ≤ a ∀a∈A  且  ∀ε&gt;0 ∃a: a&lt;i+ε"]},
+
+{"title": "6) 一个基本推论", "sub": "有理数与无理数的稠密性", "clear": 1, "say": "第六部分，也是最后一部分，一个基本推论。两个不同的实数之间，存在无穷多个有理数和无穷多个无理数。由三歧性，不妨设 a 小于 b。这个性质由实数的阿基米德性质推出，而阿基米德性质不在总结中。我们分三步证明。第一，存在一个有理数。第二，存在无穷多个有理数。第三，存在无穷多个无理数。", "L": [["goal", "两个不同的实数之间存在无穷多个有理数和无穷多个无理数"], ["hyp", "a, b ∈ ℝ ，  a &lt; b  （由三歧性）"], ["txt", "由阿基米德性质推出（不在总结中）。"], ["txt", "1) 一个有理数  ·  2) 无穷多个有理数  ·  3) 无穷多个无理数"]], "pin": ["两个不同的实数之间有无穷多个有理数和无穷多个无理数"]},
+
+{"sub": "第 1 步：一个有理数", "clear": 1, "say": "第一步，a 和 b 之间存在一个有理数。因为 b 减 a 为正，由阿基米德性质，存在自然数 n，使 n 乘以 b 减 a 大于一。设 m 是大于 n 乘 a 的最小整数。那么 m 减一小于或等于 n 乘 a，即 m 小于或等于 n 乘 a 加一。总之，n 乘 a 小于 m，m 小于或等于 n 乘 a 加一，而它小于 n 乘 b。除以正数 n，得到 a 小于 n 分之 m，n 分之 m 小于 b。而 n 分之 m 是有理数。", "L": [["hyp", "a &lt; b"], ["sub", "阿基米德性质：  存在 n ∈ ℕ ：  n(b − a) &gt; 1"], ["sub", "m = 大于 na 的最小整数 ，  故  m − 1 ≤ na"], ["sub", "na &lt; m ≤ na + 1 &lt; nb"], ["sub", "两边除以 n &gt; 0 ："], ["res", "a &lt; m/n &lt; b ,   m/n ∈ ℚ"]]},
+
+{"sub": "第 2 步：无穷多个有理数", "clear": 1, "say": "第二步，存在无穷多个有理数。由第一步，a 和 b 之间存在有理数 q 一。在 a 和 q 一之间再用第一步，得到有理数 q 二，满足 a 小于 q 二，q 二小于 q 一。重复下去，在 a 和 q 二之间得到 q 三，依此类推。这样构造出一个严格递减的有理数序列，各项互不相同，且都在 a 和 b 之间。因此 a 和 b 之间有无穷多个有理数。", "L": [["hyp", "a &lt; b"], ["sub", "在 (a, b) 上用第 1 步：  q₁ ∈ ℚ ，  a &lt; q₁ &lt; b"], ["sub", "在 (a, q₁) 上用第 1 步：  q₂ ∈ ℚ ，  a &lt; q₂ &lt; q₁"], ["sub", "在 (a, q₂) 上用第 1 步：  q₃ ∈ ℚ ，  a &lt; q₃ &lt; q₂ ，  …"], ["res", "b &gt; q₁ &gt; q₂ &gt; q₃ &gt; …  &gt; a ：  无穷多个有理数"]]},
+
+{"sub": "第 3 步：无穷多个无理数", "clear": 1, "say": "第三步，存在无穷多个无理数。我们利用根号二是无理数。考虑以 a 减根号二和 b 减根号二为端点的区间。由第二步，它包含无穷多个有理数 q。对每个 q，三边同时加根号二，得到 q 加根号二介于 a 和 b 之间。而且 q 加根号二是无理数。如果它是有理数，减去 q 就得到根号二是有理数，而事实并非如此。不同的有理数给出不同的无理数。所以 a 和 b 之间有无穷多个无理数。我们把它记在左边。", "L": [["hyp", "a &lt; b ,  √2 ∉ ℚ"], ["sub", "在 (a − √2 , b − √2) 上用第 2 步：  无穷多个 q ∈ ℚ"], ["sub", "a − √2 &lt; q &lt; b − √2  ⇒  a &lt; q + √2 &lt; b"], ["sub", "q + √2 ∈ ℚ ⇒ √2 = (q + √2) − q ∈ ℚ ，  矛盾"], ["res", "q + √2 ∉ ℚ ；  不同的 q 给出不同的 q + √2"], ["res", "a 与 b 之间有无穷多个无理数"]]},
+
+{"title": "总结", "sub": "第 1 至 3 部分", "clear": 1, "say": "最后总结，第一部分。第一，三歧性：a 小于 b、a 等于 b、a 大于 b 恰有一个成立；以及严格传递性。第二，变号使不等号反向，不等式可以相加，乘以非负数时不等号方向不变，乘以非正数时方向反转。第三，x 的绝对值小于或等于 M，当且仅当 x 介于负 M 和 M 之间。x 减 a 的绝对值小于 epsilon，当且仅当 x 介于 a 减 epsilon 和 a 加 epsilon 之间。x 减 y 的绝对值，大于或等于两个绝对值之差的绝对值。", "L": [["res", "1. a&lt;b, a=b, a&gt;b（恰有一个） ；  a&lt;b, b&lt;c ⇒ a&lt;c"], ["res", "2. a ≤ b ⇒ −b ≤ −a ;  a ≤ b, c ≤ d ⇒ a + c ≤ b + d ;  c ≥ 0: ac ≤ bc ;  c ≤ 0: ac ≥ bc"], ["res", "3. |x| ≤ M ⟺ −M ≤ x ≤ M ;  |x−a|&lt;ε ⟺ a−ε&lt;x&lt;a+ε ;  |x−y| ≥ ||x|−|y||"]]},
+
+{"sub": "第 4 至 6 部分", "clear": 1, "say": "最后总结，第二部分。第四，s 是上确界，当且仅当它是上界，并且对任意 epsilon，存在大于 s 减 epsilon 的 a。第五，i 是下确界，当且仅当它是下界，并且对任意 epsilon，存在小于 i 加 epsilon 的 a。第六，两个不同的实数之间有无穷多个有理数和无穷多个无理数。", "L": [["res", "4. s = sup A ⟺ a ≤ s ∀a∈A  且  ∀ε&gt;0 ∃a∈A: s−ε&lt;a"], ["res", "5. i = inf A ⟺ i ≤ a ∀a∈A  且  ∀ε&gt;0 ∃a∈A: a&lt;i+ε"], ["res", "6. 两个不同的实数之间：无穷多个有理数和无理数"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ 的关键结构性质";$('sub').textContent="总结：序、不等式、绝对值、上确界与下确界，以及有理数与无理数的稠密性";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
