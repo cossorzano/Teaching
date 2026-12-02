@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uniqueness of solutions in ℝ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 1, "titulo": "Uniqueness of solutions in ℝ", "enunciado": "Let a and b be real numbers. Prove that each of the following equations has a unique solution x ∈ ℝ.", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["a, b ∈ ℝ"]},
+"steps":[
+{"title": "Uniqueness of solutions in ℝ", "sub": "Exercise · Real numbers", "clear": 1, "say": "Exercise twenty-nine. Uniqueness of solutions in the real numbers. Let A and B be two real numbers. We have to prove two things. First, that the equation A plus x equals B has a unique real solution x. Second, that if A is nonzero, the equation A times x equals B has a unique real solution x. In each case we will first prove existence and then uniqueness.", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "(1)  a + x = b  has a unique solution  x ∈ ℝ"], ["goal", "(2)  If a ≠ 0 :  a · x = b  has a unique solution  x ∈ ℝ"], ["txt", "In each case:  existence  and  uniqueness"]]},
+
+{"title": "1) Equation a + x = b", "sub": "Existence", "clear": 1, "say": "First part, the equation A plus x equals B. We start with existence. We want to find a real x such that A plus x equals B. We consider x equal to B minus A. We have to check that it is a solution.", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "There exists  x ∈ ℝ :  a + x = b"], ["sub", "Candidate:   x = b − a"], ["goal", "Check:  a + (b − a) = b"]]},
+
+{"clear": 1, "say": "We check. We substitute B minus A for x. We have A plus, B minus A. We write B minus A as minus A plus B, by commutativity. We group using associativity, and we get A minus A, plus B. Since A minus A is zero, we get zero plus B. And since zero is the identity of addition, this is B. So A plus x equals B, and a solution exists. We note it down on the left.", "L": [["sub", "a + x = a + (b − a)"], ["sub", "= a + ((−a) + b)    (commutativity)"], ["sub", "= (a + (−a)) + b    (associativity)"], ["sub", "= 0 + b    (a − a = 0)"], ["res", "= b    (0 is the identity)"], ["res", "A solution exists:  x = b − a"]], "pin": ["a + x = b :  x = b − a is a solution"]},
+
+{"sub": "Uniqueness", "clear": 1, "say": "Now uniqueness. Let x one and x two be two real numbers such that A plus x one equals B, and A plus x two equals B. We want to prove that x one equals x two. We subtract A from both sides of the two equalities. We get A plus x one, minus A, equals B minus A. And A plus x two, minus A, equals B minus A.", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "Subtracting a from both sides:"], ["sub", "(a + x₁) − a = b − a"], ["sub", "(a + x₂) − a = b − a"]]},
+
+{"clear": 1, "say": "We simplify the left-hand side of the first equality. A plus x one, minus A, equals x one plus A, minus A, by commutativity. By associativity, it is x one plus, A minus A. Since A minus A is zero, it is x one plus zero. And since zero is the identity, it is x one. Therefore, x one equals B minus A.", "L": [["sub", "(a + x₁) − a = (x₁ + a) − a    (commutativity)"], ["sub", "= x₁ + (a − a)    (associativity)"], ["sub", "= x₁ + 0    (a − a = 0)"], ["sub", "= x₁    (0 is the identity)"], ["res", "x₁ = b − a"]]},
+
+{"clear": 1, "say": "We do exactly the same with x two. A plus x two, minus A, is x two plus A, minus A. By associativity, it is x two plus, A minus A, that is, x two plus zero, which is x two. Therefore, x two equals B minus A. Then x one and x two are both equal to B minus A. So x one equals x two, and the solution is unique. We note it down on the left.", "L": [["sub", "(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂"], ["res", "x₂ = b − a"], ["res", "x₁ = b − a = x₂"], ["res", "x₁ = x₂ :  the solution is unique"]], "pin": ["a + x = b :  x₁ = x₂ = b − a  (unique)"]},
+
+{"title": "2) Equation a · x = b  (a ≠ 0)", "sub": "Existence", "clear": 1, "say": "Second part, the equation A times x equals B, with A nonzero. We start with existence. Since A is nonzero, the inverse of A exists, which is a real number such that A times the inverse of A is one. We take x equal to the inverse of A times B. We have to check that it is a solution.", "L": [["hyp", "a ≠ 0  ⇒  there exists  a⁻¹ ∈ ℝ :  a · a⁻¹ = 1"], ["goal", "There exists  x ∈ ℝ :  a · x = b"], ["sub", "Candidate:   x = a⁻¹ · b"], ["goal", "Check:  a · (a⁻¹ · b) = b"]]},
+
+{"clear": 1, "say": "We check. We substitute the inverse of A times B for x. We have A times, the inverse of A times B. By associativity, it is A times the inverse of A, all times B. Since A times the inverse of A is one, we get one times B. And since one is the identity of multiplication, this is B. So A times x equals B, and a solution exists. We note it down on the left.", "L": [["sub", "a · x = a · (a⁻¹ · b)"], ["sub", "= (a · a⁻¹) · b    (associativity)"], ["sub", "= 1 · b    (a · a⁻¹ = 1)"], ["res", "= b    (1 is the identity)"], ["res", "A solution exists:  x = a⁻¹ · b"]], "pin": ["a ≠ 0, a·x = b :  x = a⁻¹·b is a solution"]},
+
+{"sub": "Uniqueness", "clear": 1, "say": "Now uniqueness. Let x one and x two be two real numbers such that A times x one equals B, and A times x two equals B. We want to prove that x one equals x two. We multiply by the inverse of A on the left, in both equalities. We get the inverse of A times, A times x one, equals the inverse of A times B. And the inverse of A times, A times x two, equals the inverse of A times B.", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "Multiplying by a⁻¹ on the left:"], ["sub", "a⁻¹ · (a · x₁) = a⁻¹ · b"], ["sub", "a⁻¹ · (a · x₂) = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "We simplify the left-hand side of the first equality. By associativity, the inverse of A times, A times x one, is the inverse of A times A, all times x one. Since multiplication is commutative, the inverse of A times A is A times the inverse of A, which is one. We get one times x one, and since one is the identity, it is x one. Therefore, x one equals the inverse of A times B.", "L": [["sub", "a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁    (associativity)"], ["sub", "a⁻¹ · a = a · a⁻¹ = 1    (commutativity)"], ["sub", "= 1 · x₁ = x₁    (1 is the identity)"], ["res", "x₁ = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "We do exactly the same with x two. By associativity, the inverse of A times, A times x two, is the inverse of A times A, all times x two. This is one times x two, that is, x two. Therefore, x two equals the inverse of A times B. Then x one and x two are both equal to the inverse of A times B. So x one equals x two, and the solution is unique. We note it down on the left.", "L": [["sub", "a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂"], ["res", "x₂ = a⁻¹ · b"], ["res", "x₁ = a⁻¹ · b = x₂"], ["res", "x₁ = x₂ :  the solution is unique"]], "pin": ["a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b  (unique)"]},
+
+{"title": "Summary", "sub": "Uniqueness of solutions", "clear": 1, "say": "Summary. For A plus x equals B, the only solution is x equal to B minus A. For A times x equals B, with A nonzero, the only solution is x equal to the inverse of A times B. In both cases existence is checked by substituting, and uniqueness is obtained by applying the inverse operation to both sides, subtracting A or multiplying by the inverse of A, and simplifying with associativity. Note that we also use commutativity, and that the hypothesis that A is nonzero is what guarantees the inverse.", "L": [["res", "a + x = b :   x = b − a   (unique)"], ["res", "a ≠ 0 ,  a · x = b :   x = a⁻¹ · b   (unique)"], ["txt", "Existence: substitute.  Uniqueness: apply the inverse operation and simplify."], ["txt", "a ≠ 0 guarantees the inverse a⁻¹"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Uniqueness of solutions in ℝ";$('sub').textContent="Exercise · Real numbers";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

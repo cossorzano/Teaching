@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ-এ সমাধানের অনন্যতা</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 1, "titulo": "ℝ-এ সমাধানের অনন্যতা", "enunciado": "ধরি a ও b বাস্তব সংখ্যা। প্রমাণ করুন যে নিচের প্রতিটি সমীকরণের একটি অনন্য সমাধান x ∈ ℝ আছে।", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["a, b ∈ ℝ"]},
+"steps":[
+{"title": "ℝ-এ সমাধানের অনন্যতা", "sub": "অনুশীলনী · বাস্তব সংখ্যা", "clear": 1, "say": "অনুশীলনী ঊনত্রিশ। বাস্তব সংখ্যায় সমাধানের অনন্যতা। ধরি, A ও B দুটি বাস্তব সংখ্যা। আমাদের দুটি বিষয় প্রমাণ করতে হবে। প্রথমত, সমীকরণ A যোগ x সমান B এর একটি অনন্য বাস্তব সমাধান x আছে। দ্বিতীয়ত, যদি A শূন্য না হয়, তবে সমীকরণ A গুণ x সমান B এর একটি অনন্য বাস্তব সমাধান x আছে। প্রতিটি ক্ষেত্রে আমরা প্রথমে অস্তিত্ব এবং পরে অনন্যতা প্রমাণ করব।", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "(1)  a + x = b  এর অনন্য সমাধান  x ∈ ℝ  আছে"], ["goal", "(2)  যদি a ≠ 0 :  a · x = b  এর অনন্য সমাধান  x ∈ ℝ  আছে"], ["txt", "প্রতিটি ক্ষেত্রে:  অস্তিত্ব  এবং  অনন্যতা"]]},
+
+{"title": "1) সমীকরণ a + x = b", "sub": "অস্তিত্ব", "clear": 1, "say": "প্রথম অংশ, সমীকরণ A যোগ x সমান B। আমরা অস্তিত্ব দিয়ে শুরু করি। আমরা এমন একটি বাস্তব x খুঁজতে চাই যাতে A যোগ x সমান B হয়। আমরা x সমান B বিয়োগ A নিই। যাচাই করতে হবে যে এটি সমাধান।", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "অস্তিত্ব:  x ∈ ℝ :  a + x = b"], ["sub", "প্রার্থী:   x = b − a"], ["goal", "যাচাই:  a + (b − a) = b"]]},
+
+{"clear": 1, "say": "আমরা যাচাই করি। x এর জায়গায় B বিয়োগ A বসাই। পাই A যোগ, B বিয়োগ A। বিনিময়যোগ্যতা থেকে, B বিয়োগ A কে আমরা মাইনাস A যোগ B লিখি। সহযোগিতা ব্যবহার করে একত্র করি, এবং পাই A বিয়োগ A, যোগ B। যেহেতু A বিয়োগ A শূন্য, পাই শূন্য যোগ B। এবং যেহেতু শূন্য যোগের অভেদ, এটি B। সুতরাং A যোগ x সমান B, এবং সমাধান আছে। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["sub", "a + x = a + (b − a)"], ["sub", "= a + ((−a) + b)    (বিনিময়যোগ্যতা)"], ["sub", "= (a + (−a)) + b    (সহযোগিতা)"], ["sub", "= 0 + b    (a − a = 0)"], ["res", "= b    (0 হলো অভেদ)"], ["res", "সমাধান আছে:  x = b − a"]], "pin": ["a + x = b :  x = b − a একটি সমাধান"]},
+
+{"sub": "অনন্যতা", "clear": 1, "say": "এবার অনন্যতা। ধরি, x এক ও x দুই এমন দুটি বাস্তব সংখ্যা যাতে A যোগ x এক সমান B, এবং A যোগ x দুই সমান B। আমরা প্রমাণ করতে চাই যে x এক সমান x দুই। দুটি সমতার উভয় পক্ষ থেকে আমরা A বিয়োগ করি। পাই A যোগ x এক, বিয়োগ A, সমান B বিয়োগ A। এবং A যোগ x দুই, বিয়োগ A, সমান B বিয়োগ A।", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "উভয় পক্ষ থেকে a বিয়োগ করে:"], ["sub", "(a + x₁) − a = b − a"], ["sub", "(a + x₂) − a = b − a"]]},
+
+{"clear": 1, "say": "আমরা প্রথম সমতার বাম পক্ষ সরল করি। বিনিময়যোগ্যতা থেকে, A যোগ x এক, বিয়োগ A, সমান x এক যোগ A, বিয়োগ A। সহযোগিতা থেকে, এটি x এক যোগ, A বিয়োগ A। যেহেতু A বিয়োগ A শূন্য, এটি x এক যোগ শূন্য। এবং যেহেতু শূন্য অভেদ, এটি x এক। অতএব, x এক সমান B বিয়োগ A।", "L": [["sub", "(a + x₁) − a = (x₁ + a) − a    (বিনিময়যোগ্যতা)"], ["sub", "= x₁ + (a − a)    (সহযোগিতা)"], ["sub", "= x₁ + 0    (a − a = 0)"], ["sub", "= x₁    (0 হলো অভেদ)"], ["res", "x₁ = b − a"]]},
+
+{"clear": 1, "say": "x দুই এর সাথে আমরা ঠিক একই কাজ করি। A যোগ x দুই, বিয়োগ A, হলো x দুই যোগ A, বিয়োগ A। সহযোগিতা থেকে, এটি x দুই যোগ, A বিয়োগ A, অর্থাৎ x দুই যোগ শূন্য, যা x দুই। অতএব, x দুই সমান B বিয়োগ A। তাহলে x এক ও x দুই উভয়ই B বিয়োগ A এর সমান। সুতরাং x এক সমান x দুই, এবং সমাধান অনন্য। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["sub", "(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂"], ["res", "x₂ = b − a"], ["res", "x₁ = b − a = x₂"], ["res", "x₁ = x₂ :  সমাধান অনন্য"]], "pin": ["a + x = b :  x₁ = x₂ = b − a  (অনন্য)"]},
+
+{"title": "2) সমীকরণ a · x = b  (a ≠ 0)", "sub": "অস্তিত্ব", "clear": 1, "say": "দ্বিতীয় অংশ, সমীকরণ A গুণ x সমান B, যেখানে A শূন্য নয়। আমরা অস্তিত্ব দিয়ে শুরু করি। যেহেতু A শূন্য নয়, A এর বিপরীতক আছে, যা এমন একটি বাস্তব সংখ্যা যাতে A গুণ A এর বিপরীতক সমান এক। আমরা x সমান, A এর বিপরীতক গুণ B নিই। যাচাই করতে হবে যে এটি সমাধান।", "L": [["hyp", "a ≠ 0  ⇒  আছে  a⁻¹ ∈ ℝ :  a · a⁻¹ = 1"], ["goal", "অস্তিত্ব:  x ∈ ℝ :  a · x = b"], ["sub", "প্রার্থী:   x = a⁻¹ · b"], ["goal", "যাচাই:  a · (a⁻¹ · b) = b"]]},
+
+{"clear": 1, "say": "আমরা যাচাই করি। x এর জায়গায় A এর বিপরীতক গুণ B বসাই। পাই A গুণ, A এর বিপরীতক গুণ B। সহযোগিতা থেকে, এটি A গুণ A এর বিপরীতক, পুরোটা গুণ B। যেহেতু A গুণ A এর বিপরীতক এক, পাই এক গুণ B। এবং যেহেতু এক গুণের অভেদ, এটি B। সুতরাং A গুণ x সমান B, এবং সমাধান আছে। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["sub", "a · x = a · (a⁻¹ · b)"], ["sub", "= (a · a⁻¹) · b    (সহযোগিতা)"], ["sub", "= 1 · b    (a · a⁻¹ = 1)"], ["res", "= b    (1 হলো অভেদ)"], ["res", "সমাধান আছে:  x = a⁻¹ · b"]], "pin": ["a ≠ 0, a·x = b :  x = a⁻¹·b একটি সমাধান"]},
+
+{"sub": "অনন্যতা", "clear": 1, "say": "এবার অনন্যতা। ধরি, x এক ও x দুই এমন দুটি বাস্তব সংখ্যা যাতে A গুণ x এক সমান B, এবং A গুণ x দুই সমান B। আমরা প্রমাণ করতে চাই যে x এক সমান x দুই। দুটি সমতায় আমরা বাঁ দিক থেকে A এর বিপরীতক দিয়ে গুণ করি। পাই A এর বিপরীতক গুণ, A গুণ x এক, সমান A এর বিপরীতক গুণ B। এবং A এর বিপরীতক গুণ, A গুণ x দুই, সমান A এর বিপরীতক গুণ B।", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "বাঁ দিক থেকে a⁻¹ দিয়ে গুণ করে:"], ["sub", "a⁻¹ · (a · x₁) = a⁻¹ · b"], ["sub", "a⁻¹ · (a · x₂) = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "আমরা প্রথম সমতার বাম পক্ষ সরল করি। সহযোগিতা থেকে, A এর বিপরীতক গুণ, A গুণ x এক, হলো A এর বিপরীতক গুণ A, পুরোটা গুণ x এক। যেহেতু গুণ বিনিময়যোগ্য, A এর বিপরীতক গুণ A হলো A গুণ A এর বিপরীতক, যা এক। পাই এক গুণ x এক, এবং যেহেতু এক অভেদ, এটি x এক। অতএব, x এক সমান A এর বিপরীতক গুণ B।", "L": [["sub", "a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁    (সহযোগিতা)"], ["sub", "a⁻¹ · a = a · a⁻¹ = 1    (বিনিময়যোগ্যতা)"], ["sub", "= 1 · x₁ = x₁    (1 হলো অভেদ)"], ["res", "x₁ = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "x দুই এর সাথে আমরা ঠিক একই কাজ করি। সহযোগিতা থেকে, A এর বিপরীতক গুণ, A গুণ x দুই, হলো A এর বিপরীতক গুণ A, পুরোটা গুণ x দুই। এটি এক গুণ x দুই, অর্থাৎ x দুই। অতএব, x দুই সমান A এর বিপরীতক গুণ B। তাহলে x এক ও x দুই উভয়ই A এর বিপরীতক গুণ B এর সমান। সুতরাং x এক সমান x দুই, এবং সমাধান অনন্য। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["sub", "a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂"], ["res", "x₂ = a⁻¹ · b"], ["res", "x₁ = a⁻¹ · b = x₂"], ["res", "x₁ = x₂ :  সমাধান অনন্য"]], "pin": ["a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b  (অনন্য)"]},
+
+{"title": "সারসংক্ষেপ", "sub": "সমাধানের অনন্যতা", "clear": 1, "say": "সারসংক্ষেপ। A যোগ x সমান B এর জন্য, একমাত্র সমাধান x সমান B বিয়োগ A। A গুণ x সমান B এর জন্য, যেখানে A শূন্য নয়, একমাত্র সমাধান x সমান A এর বিপরীতক গুণ B। দুই ক্ষেত্রেই অস্তিত্ব যাচাই হয় প্রতিস্থাপন করে, আর অনন্যতা পাওয়া যায় উভয় পক্ষে বিপরীত প্রক্রিয়া প্রয়োগ করে, অর্থাৎ A বিয়োগ করে বা A এর বিপরীতক দিয়ে গুণ করে, এবং সহযোগিতা দিয়ে সরল করে। লক্ষ করি, আমরা বিনিময়যোগ্যতাও ব্যবহার করেছি, এবং A শূন্য নয় এই অনুমানই বিপরীতক নিশ্চিত করে।", "L": [["res", "a + x = b :   x = b − a   (অনন্য)"], ["res", "a ≠ 0 ,  a · x = b :   x = a⁻¹ · b   (অনন্য)"], ["txt", "অস্তিত্ব: প্রতিস্থাপন।  অনন্যতা: বিপরীত প্রক্রিয়া প্রয়োগ করে সরল করা।"], ["txt", "a ≠ 0 বিপরীতক a⁻¹ নিশ্চিত করে"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ-এ সমাধানের অনন্যতা";$('sub').textContent="অনুশীলনী · বাস্তব সংখ্যা";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

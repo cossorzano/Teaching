@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unicidade de soluções em ℝ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Lembre-se</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Começar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidade <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo gravação (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"pt-BR",
+"meta":{"nivel": 1, "titulo": "Unicidade de soluções em ℝ", "enunciado": "Sejam a e b números reais. Demonstrar que cada uma das equações seguintes tem solução única x ∈ ℝ.", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["a, b ∈ ℝ"]},
+"steps":[
+{"title": "Unicidade de soluções em ℝ", "sub": "Exercício · Números reais", "clear": 1, "say": "Exercício vinte e nove. Unicidade de soluções nos números reais. Sejam A e B dois números reais. Temos de demonstrar duas coisas. Primeiro, que a equação A mais x igual a B tem solução única x real. Segundo, que se A é diferente de zero, a equação A vezes x igual a B tem solução única x real. Em cada caso provaremos primeiro a existência e depois a unicidade.", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "(1)  a + x = b  tem solução única  x ∈ ℝ"], ["goal", "(2)  Se a ≠ 0 :  a · x = b  tem solução única  x ∈ ℝ"], ["txt", "Em cada caso:  existência  e  unicidade"]]},
+
+{"title": "1) Equação a + x = b", "sub": "Existência", "clear": 1, "say": "Primeira parte, a equação A mais x igual a B. Começamos pela existência. Queremos encontrar um x real tal que A mais x seja igual a B. Consideramos x igual a B menos A. Temos de verificar que é solução.", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "Existe  x ∈ ℝ :  a + x = b"], ["sub", "Candidato:   x = b − a"], ["goal", "Verificar:  a + (b − a) = b"]]},
+
+{"clear": 1, "say": "Verificamos. Substituímos x por B menos A. Temos A mais, B menos A. Escrevemos B menos A como menos A mais B, pela comutatividade. Agrupamos com a associatividade, e fica A menos A, mais B. Como A menos A é zero, fica zero mais B. E como zero é o neutro da soma, isto é B. Logo A mais x é igual a B, e existe solução. Anotamos à esquerda.", "L": [["sub", "a + x = a + (b − a)"], ["sub", "= a + ((−a) + b)    (comutatividade)"], ["sub", "= (a + (−a)) + b    (associatividade)"], ["sub", "= 0 + b    (a − a = 0)"], ["res", "= b    (0 é o neutro)"], ["res", "Existe solução:  x = b − a"]], "pin": ["a + x = b :  x = b − a é solução"]},
+
+{"sub": "Unicidade", "clear": 1, "say": "Agora a unicidade. Sejam x um e x dois, dois números reais tais que A mais x um é igual a B, e A mais x dois é igual a B. Queremos provar que x um é igual a x dois. Subtraímos A dos dois lados das duas igualdades. Fica A mais x um, menos A, igual a B menos A. E A mais x dois, menos A, igual a B menos A.", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "Subtraindo a dos dois lados:"], ["sub", "(a + x₁) − a = b − a"], ["sub", "(a + x₂) − a = b − a"]]},
+
+{"clear": 1, "say": "Simplificamos o lado esquerdo da primeira igualdade. A mais x um, menos A, é igual a x um mais A, menos A, pela comutatividade. Pela associatividade, é x um mais, A menos A. Como A menos A é zero, é x um mais zero. E como zero é o neutro, é x um. Portanto, x um é igual a B menos A.", "L": [["sub", "(a + x₁) − a = (x₁ + a) − a    (comutatividade)"], ["sub", "= x₁ + (a − a)    (associatividade)"], ["sub", "= x₁ + 0    (a − a = 0)"], ["sub", "= x₁    (0 é o neutro)"], ["res", "x₁ = b − a"]]},
+
+{"clear": 1, "say": "Fazemos exatamente o mesmo com x dois. A mais x dois, menos A, é x dois mais A, menos A. Pela associatividade, é x dois mais, A menos A, ou seja, x dois mais zero, que é x dois. Portanto, x dois é igual a B menos A. Então x um e x dois são os dois iguais a B menos A. Logo x um é igual a x dois, e a solução é única. Anotamos à esquerda.", "L": [["sub", "(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂"], ["res", "x₂ = b − a"], ["res", "x₁ = b − a = x₂"], ["res", "x₁ = x₂ :  a solução é única"]], "pin": ["a + x = b :  x₁ = x₂ = b − a  (única)"]},
+
+{"title": "2) Equação a · x = b  (a ≠ 0)", "sub": "Existência", "clear": 1, "say": "Segunda parte, a equação A vezes x igual a B, com A diferente de zero. Começamos pela existência. Como A é diferente de zero, existe o inverso de A, que é um número real tal que A vezes o inverso de A é um. Tomamos x igual ao inverso de A vezes B. Temos de verificar que é solução.", "L": [["hyp", "a ≠ 0  ⇒  existe  a⁻¹ ∈ ℝ :  a · a⁻¹ = 1"], ["goal", "Existe  x ∈ ℝ :  a · x = b"], ["sub", "Candidato:   x = a⁻¹ · b"], ["goal", "Verificar:  a · (a⁻¹ · b) = b"]]},
+
+{"clear": 1, "say": "Verificamos. Substituímos x pelo inverso de A vezes B. Temos A vezes, o inverso de A vezes B. Pela associatividade, é A vezes o inverso de A, tudo vezes B. Como A vezes o inverso de A é um, fica um vezes B. E como um é o neutro do produto, isto é B. Logo A vezes x é igual a B, e existe solução. Anotamos à esquerda.", "L": [["sub", "a · x = a · (a⁻¹ · b)"], ["sub", "= (a · a⁻¹) · b    (associatividade)"], ["sub", "= 1 · b    (a · a⁻¹ = 1)"], ["res", "= b    (1 é o neutro)"], ["res", "Existe solução:  x = a⁻¹ · b"]], "pin": ["a ≠ 0, a·x = b :  x = a⁻¹·b é solução"]},
+
+{"sub": "Unicidade", "clear": 1, "say": "Agora a unicidade. Sejam x um e x dois, dois números reais tais que A vezes x um é igual a B, e A vezes x dois é igual a B. Queremos provar que x um é igual a x dois. Multiplicamos pelo inverso de A à esquerda, nas duas igualdades. Fica o inverso de A vezes, A vezes x um, igual ao inverso de A vezes B. E o inverso de A vezes, A vezes x dois, igual ao inverso de A vezes B.", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "Multiplicando por a⁻¹ à esquerda:"], ["sub", "a⁻¹ · (a · x₁) = a⁻¹ · b"], ["sub", "a⁻¹ · (a · x₂) = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "Simplificamos o lado esquerdo da primeira igualdade. Pela associatividade, o inverso de A vezes, A vezes x um, é o inverso de A vezes A, tudo vezes x um. Como o produto é comutativo, o inverso de A vezes A é A vezes o inverso de A, que é um. Fica um vezes x um, e como um é o neutro, é x um. Portanto, x um é igual ao inverso de A vezes B.", "L": [["sub", "a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁    (associatividade)"], ["sub", "a⁻¹ · a = a · a⁻¹ = 1    (comutatividade)"], ["sub", "= 1 · x₁ = x₁    (1 é o neutro)"], ["res", "x₁ = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "Fazemos exatamente o mesmo com x dois. Pela associatividade, o inverso de A vezes, A vezes x dois, é o inverso de A vezes A, tudo vezes x dois. Isto é um vezes x dois, ou seja, x dois. Portanto, x dois é igual ao inverso de A vezes B. Então x um e x dois são os dois iguais ao inverso de A vezes B. Logo x um é igual a x dois, e a solução é única. Anotamos à esquerda.", "L": [["sub", "a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂"], ["res", "x₂ = a⁻¹ · b"], ["res", "x₁ = a⁻¹ · b = x₂"], ["res", "x₁ = x₂ :  a solução é única"]], "pin": ["a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b  (única)"]},
+
+{"title": "Resumo", "sub": "Unicidade de soluções", "clear": 1, "say": "Resumo. Para A mais x igual a B, a única solução é x igual a B menos A. Para A vezes x igual a B, com A diferente de zero, a única solução é x igual ao inverso de A vezes B. Nos dois casos a existência se verifica substituindo, e a unicidade se obtém aplicando aos dois lados a operação inversa, subtrair A ou multiplicar pelo inverso de A, e simplificando com a associatividade. Observamos que também usamos a comutatividade, e que a hipótese A diferente de zero é o que garante o inverso.", "L": [["res", "a + x = b :   x = b − a   (única)"], ["res", "a ≠ 0 ,  a · x = b :   x = a⁻¹ · b   (única)"], ["txt", "Existência: substituir.  Unicidade: aplicar a operação inversa e simplificar."], ["txt", "a ≠ 0 garante o inverso a⁻¹"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' mais ').replace(/⊙/g,' vezes ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/antonio|antônio|donato|fabio|duarte|male|google português$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Unicidade de soluções em ℝ";$('sub').textContent="Exercício · Números reais";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

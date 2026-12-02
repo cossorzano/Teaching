@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ میں حلوں کی یکتائی</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>یاد رکھیں</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ شروع کریں</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>رفتار <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">ریکارڈنگ موڈ (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ur-PK",
+"meta":{"nivel": 1, "titulo": "ℝ میں حلوں کی یکتائی", "enunciado": "فرض کریں <span dir='ltr'>a</span> اور <span dir='ltr'>b</span> حقیقی اعداد ہیں۔ ثابت کریں کہ درج ذیل ہر مساوات کا یکتا حل <span dir='ltr'>x ∈ ℝ</span> ہے۔", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["<span dir='ltr'>a, b ∈ ℝ</span>"]},
+"steps":[
+{"title": "ℝ میں حلوں کی یکتائی", "sub": "مشق · حقیقی اعداد", "clear": 1, "say": "مشق انتیس۔ حقیقی اعداد میں حلوں کی یکتائی۔ فرض کریں A اور B دو حقیقی اعداد ہیں۔ ہمیں دو باتیں ثابت کرنی ہیں۔ پہلی، کہ مساوات A جمع x برابر B کا یکتا حقیقی حل x ہے۔ دوسری، کہ اگر A صفر نہ ہو، تو مساوات A ضرب x برابر B کا یکتا حقیقی حل x ہے۔ ہر صورت میں ہم پہلے وجود اور پھر یکتائی ثابت کریں گے۔", "L": [["hyp", "<span dir='ltr'>a, b ∈ ℝ</span>"], ["goal", "پہلا:  <span dir='ltr'>a + x = b</span>  کا یکتا حل  <span dir='ltr'>x ∈ ℝ</span>  ہے"], ["goal", "دوسرا: اگر  <span dir='ltr'>a ≠ 0</span>  ہو تو  <span dir='ltr'>a · x = b</span>  کا یکتا حل  <span dir='ltr'>x ∈ ℝ</span>  ہے"], ["txt", "ہر صورت میں:  وجود  اور پھر  یکتائی"]]},
+
+{"title": "پہلا حصہ: مساوات ⁦a + x = b⁩", "sub": "وجود", "clear": 1, "say": "پہلا حصہ، مساوات A جمع x برابر B۔ ہم وجود سے شروع کرتے ہیں۔ ہم ایسا حقیقی x ڈھونڈنا چاہتے ہیں کہ A جمع x برابر B ہو۔ ہم x برابر B مائنس A لیتے ہیں۔ ہمیں جانچنا ہے کہ یہ حل ہے۔", "L": [["hyp", "<span dir='ltr'>a, b ∈ ℝ</span>"], ["goal", "موجود ہے  <span dir='ltr'>x ∈ ℝ :  a + x = b</span>"], ["sub", "امیدوار:   <span dir='ltr'>x = b − a</span>"], ["goal", "جانچیں:  <span dir='ltr'>a + (b − a) = b</span>"]]},
+
+{"clear": 1, "say": "ہم جانچتے ہیں۔ x کی جگہ B مائنس A رکھتے ہیں۔ ہمارے پاس ہے A جمع، B مائنس A۔ تبادلی خاصیت سے، B مائنس A کو ہم منفی A جمع B لکھتے ہیں۔ تلازمی خاصیت سے گروہ بناتے ہیں، اور ملتا ہے A مائنس A، جمع B۔ چونکہ A مائنس A صفر ہے، ملتا ہے صفر جمع B۔ اور چونکہ صفر جمع کا شناختی عنصر ہے، یہ B ہے۔ لہٰذا A جمع x برابر B ہے، اور حل موجود ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>a + x = a + (b − a)</span>"], ["sub", "<span dir='ltr'>= a + ((−a) + b)</span>    (تبادلی خاصیت)"], ["sub", "<span dir='ltr'>= (a + (−a)) + b</span>    (تلازمی خاصیت)"], ["sub", "<span dir='ltr'>= 0 + b    (a − a = 0)</span>"], ["res", "<span dir='ltr'>= b</span>    (جمع کا شناختی عنصر)"], ["res", "حل موجود ہے:  <span dir='ltr'>x = b − a</span>"]], "pin": ["<span dir='ltr'>a + x = b :  x = b − a</span> حل ہے"]},
+
+{"sub": "یکتائی", "clear": 1, "say": "اب یکتائی۔ فرض کریں x ایک اور x دو ایسے دو حقیقی اعداد ہیں کہ A جمع x ایک برابر B ہے، اور A جمع x دو برابر B ہے۔ ہم ثابت کرنا چاہتے ہیں کہ x ایک، x دو کے برابر ہے۔ دونوں برابریوں کی دونوں طرف سے ہم A گھٹاتے ہیں۔ ملتا ہے A جمع x ایک، مائنس A، برابر B مائنس A۔ اور A جمع x دو، مائنس A، برابر B مائنس A۔", "L": [["hyp", "<span dir='ltr'>x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b</span>"], ["goal", "<span dir='ltr'>x₁ = x₂</span>"], ["sub", "دونوں طرف سے <span dir='ltr'>a</span> گھٹانے پر:"], ["sub", "<span dir='ltr'>(a + x₁) − a = b − a</span>"], ["sub", "<span dir='ltr'>(a + x₂) − a = b − a</span>"]]},
+
+{"clear": 1, "say": "ہم پہلی برابری کی بائیں طرف کو سادہ کرتے ہیں۔ تبادلی خاصیت سے، A جمع x ایک، مائنس A، برابر ہے x ایک جمع A، مائنس A کے۔ تلازمی خاصیت سے، یہ x ایک جمع، A مائنس A ہے۔ چونکہ A مائنس A صفر ہے، یہ x ایک جمع صفر ہے۔ اور چونکہ صفر شناختی عنصر ہے، یہ x ایک ہے۔ لہٰذا x ایک برابر B مائنس A ہے۔", "L": [["sub", "<span dir='ltr'>(a + x₁) − a = (x₁ + a) − a</span>    (تبادلی خاصیت)"], ["sub", "<span dir='ltr'>= x₁ + (a − a)</span>    (تلازمی خاصیت)"], ["sub", "<span dir='ltr'>= x₁ + 0    (a − a = 0)</span>"], ["sub", "<span dir='ltr'>= x₁</span>    (جمع کا شناختی عنصر)"], ["res", "<span dir='ltr'>x₁ = b − a</span>"]]},
+
+{"clear": 1, "say": "x دو کے ساتھ ہم بالکل یہی کرتے ہیں۔ A جمع x دو، مائنس A، ہے x دو جمع A، مائنس A۔ تلازمی خاصیت سے، یہ x دو جمع، A مائنس A ہے، یعنی x دو جمع صفر، جو x دو ہے۔ لہٰذا x دو برابر B مائنس A ہے۔ تب x ایک اور x دو، دونوں B مائنس A کے برابر ہیں۔ لہٰذا x ایک، x دو کے برابر ہے، اور حل یکتا ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂</span>"], ["res", "<span dir='ltr'>x₂ = b − a</span>"], ["res", "<span dir='ltr'>x₁ = b − a = x₂</span>"], ["res", "<span dir='ltr'>x₁ = x₂</span> :  حل یکتا ہے"]], "pin": ["<span dir='ltr'>a + x = b :  x₁ = x₂ = b − a</span>  (یکتا)"]},
+
+{"title": "دوسرا حصہ: مساوات ⁦a · x = b  (a ≠ 0)⁩", "sub": "وجود", "clear": 1, "say": "دوسرا حصہ، مساوات A ضرب x برابر B، جہاں A صفر نہیں ہے۔ ہم وجود سے شروع کرتے ہیں۔ چونکہ A صفر نہیں ہے، A کا معکوس موجود ہے، جو ایسا حقیقی عدد ہے کہ A ضرب A کا معکوس، ایک ہے۔ ہم x برابر، A کا معکوس ضرب B لیتے ہیں۔ ہمیں جانچنا ہے کہ یہ حل ہے۔", "L": [["hyp", "چونکہ  <span dir='ltr'>a ≠ 0</span>  ہے، موجود ہے  <span dir='ltr'>a⁻¹ ∈ ℝ :  a · a⁻¹ = 1</span>"], ["goal", "موجود ہے  <span dir='ltr'>x ∈ ℝ :  a · x = b</span>"], ["sub", "امیدوار:   <span dir='ltr'>x = a⁻¹ · b</span>"], ["goal", "جانچیں:  <span dir='ltr'>a · (a⁻¹ · b) = b</span>"]]},
+
+{"clear": 1, "say": "ہم جانچتے ہیں۔ x کی جگہ A کا معکوس ضرب B رکھتے ہیں۔ ہمارے پاس ہے A ضرب، A کا معکوس ضرب B۔ تلازمی خاصیت سے، یہ ہے A ضرب A کا معکوس، اور پورا ضرب B۔ چونکہ A ضرب A کا معکوس، ایک ہے، ملتا ہے ایک ضرب B۔ اور چونکہ ایک، ضرب کا شناختی عنصر ہے، یہ B ہے۔ لہٰذا A ضرب x برابر B ہے، اور حل موجود ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>a · x = a · (a⁻¹ · b)</span>"], ["sub", "<span dir='ltr'>= (a · a⁻¹) · b</span>    (تلازمی خاصیت)"], ["sub", "<span dir='ltr'>= 1 · b    (a · a⁻¹ = 1)</span>"], ["res", "<span dir='ltr'>= b</span>    (ضرب کا شناختی عنصر)"], ["res", "حل موجود ہے:  <span dir='ltr'>x = a⁻¹ · b</span>"]], "pin": ["<span dir='ltr'>a ≠ 0, a·x = b :  x = a⁻¹·b</span> حل ہے"]},
+
+{"sub": "یکتائی", "clear": 1, "say": "اب یکتائی۔ فرض کریں x ایک اور x دو ایسے دو حقیقی اعداد ہیں کہ A ضرب x ایک برابر B ہے، اور A ضرب x دو برابر B ہے۔ ہم ثابت کرنا چاہتے ہیں کہ x ایک، x دو کے برابر ہے۔ دونوں برابریوں میں ہم بائیں طرف سے A کے معکوس سے ضرب دیتے ہیں۔ ملتا ہے A کا معکوس ضرب، A ضرب x ایک، برابر A کا معکوس ضرب B۔ اور A کا معکوس ضرب، A ضرب x دو، برابر A کا معکوس ضرب B۔", "L": [["hyp", "<span dir='ltr'>x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b</span>"], ["goal", "<span dir='ltr'>x₁ = x₂</span>"], ["sub", "بائیں طرف سے <span dir='ltr'>a⁻¹</span> سے ضرب دینے پر:"], ["sub", "<span dir='ltr'>a⁻¹ · (a · x₁) = a⁻¹ · b</span>"], ["sub", "<span dir='ltr'>a⁻¹ · (a · x₂) = a⁻¹ · b</span>"]]},
+
+{"clear": 1, "say": "ہم پہلی برابری کی بائیں طرف کو سادہ کرتے ہیں۔ تلازمی خاصیت سے، A کا معکوس ضرب، A ضرب x ایک، ہے A کا معکوس ضرب A، اور پورا ضرب x ایک۔ چونکہ ضرب تبادلی ہے، A کا معکوس ضرب A، وہی ہے جو A ضرب A کا معکوس، جو ایک ہے۔ ملتا ہے ایک ضرب x ایک، اور چونکہ ایک شناختی عنصر ہے، یہ x ایک ہے۔ لہٰذا x ایک برابر، A کا معکوس ضرب B ہے۔", "L": [["sub", "<span dir='ltr'>a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁</span>    (تلازمی خاصیت)"], ["sub", "<span dir='ltr'>a⁻¹ · a = a · a⁻¹ = 1</span>    (تبادلی خاصیت)"], ["sub", "<span dir='ltr'>= 1 · x₁ = x₁</span>    (ضرب کا شناختی عنصر)"], ["res", "<span dir='ltr'>x₁ = a⁻¹ · b</span>"]]},
+
+{"clear": 1, "say": "x دو کے ساتھ ہم بالکل یہی کرتے ہیں۔ تلازمی خاصیت سے، A کا معکوس ضرب، A ضرب x دو، ہے A کا معکوس ضرب A، اور پورا ضرب x دو۔ یہ ایک ضرب x دو ہے، یعنی x دو۔ لہٰذا x دو برابر، A کا معکوس ضرب B ہے۔ تب x ایک اور x دو، دونوں A کا معکوس ضرب B کے برابر ہیں۔ لہٰذا x ایک، x دو کے برابر ہے، اور حل یکتا ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂</span>"], ["res", "<span dir='ltr'>x₂ = a⁻¹ · b</span>"], ["res", "<span dir='ltr'>x₁ = a⁻¹ · b = x₂</span>"], ["res", "<span dir='ltr'>x₁ = x₂</span> :  حل یکتا ہے"]], "pin": ["<span dir='ltr'>a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b</span>  (یکتا)"]},
+
+{"title": "خلاصہ", "sub": "حلوں کی یکتائی", "clear": 1, "say": "خلاصہ۔ A جمع x برابر B کے لیے، واحد حل x برابر B مائنس A ہے۔ A ضرب x برابر B کے لیے، جہاں A صفر نہیں ہے، واحد حل x برابر، A کا معکوس ضرب B ہے۔ دونوں صورتوں میں وجود کی جانچ تبدیل کر کے ہوتی ہے، اور یکتائی دونوں طرف معکوس عمل لگا کر، یعنی A گھٹا کر یا A کے معکوس سے ضرب دے کر، اور تلازمی خاصیت سے سادہ کر کے ملتی ہے۔ غور کریں کہ ہم نے تبادلی خاصیت بھی استعمال کی ہے، اور A کے صفر نہ ہونے کا مفروضہ ہی معکوس کی ضمانت دیتا ہے۔", "L": [["res", "<span dir='ltr'>a + x = b :   x = b − a</span>   (یکتا)"], ["res", "<span dir='ltr'>a ≠ 0 ,  a · x = b :   x = a⁻¹ · b</span>   (یکتا)"], ["txt", "وجود: تبدیل کر کے۔  یکتائی: معکوس عمل لگا کر سادہ کرنا۔"], ["txt", "شرط <span dir='ltr'>a ≠ 0</span> معکوس <span dir='ltr'>a⁻¹</span> کی ضمانت دیتی ہے"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' جمع ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ دوبارہ چلائیں'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ جاری رکھیں'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ وقفہ';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ur/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/asad|salman|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ میں حلوں کی یکتائی";$('sub').textContent="مشق · حقیقی اعداد";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

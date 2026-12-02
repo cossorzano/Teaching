@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ 中解的唯一性</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 1, "titulo": "ℝ 中解的唯一性", "enunciado": "设 a 和 b 为实数。证明下列每个方程都有唯一解 x ∈ ℝ。", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["a, b ∈ ℝ"]},
+"steps":[
+{"title": "ℝ 中解的唯一性", "sub": "练习 · 实数", "clear": 1, "say": "练习二十九。实数中解的唯一性。设 A 和 B 是两个实数。我们要证明两件事。第一，方程 A 加 x 等于 B 有唯一的实数解 x。第二，如果 A 不等于零，方程 A 乘以 x 等于 B 有唯一的实数解 x。在每种情形中，我们先证明存在性，再证明唯一性。", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "(1)  a + x = b  有唯一解  x ∈ ℝ"], ["goal", "(2)  若 a ≠ 0 ：  a · x = b  有唯一解  x ∈ ℝ"], ["txt", "每种情形：  存在性  和  唯一性"]]},
+
+{"title": "1) 方程 a + x = b", "sub": "存在性", "clear": 1, "say": "第一部分，方程 A 加 x 等于 B。我们从存在性开始。我们要找一个实数 x，使得 A 加 x 等于 B。考虑 x 等于 B 减 A。我们要验证它是解。", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "存在  x ∈ ℝ :  a + x = b"], ["sub", "候选：   x = b − a"], ["goal", "验证：  a + (b − a) = b"]]},
+
+{"clear": 1, "say": "我们来验证。把 x 换成 B 减 A。得到 A 加上，B 减 A。由交换律，把 B 减 A 写成负 A 加 B。用结合律重新分组，得到 A 减 A，再加 B。因为 A 减 A 是零，得到零加 B。又因为零是加法的单位元，这就是 B。所以 A 加 x 等于 B，解存在。我们把它记在左边。", "L": [["sub", "a + x = a + (b − a)"], ["sub", "= a + ((−a) + b)    (交换律)"], ["sub", "= (a + (−a)) + b    (结合律)"], ["sub", "= 0 + b    (a − a = 0)"], ["res", "= b    (0 是单位元)"], ["res", "解存在：  x = b − a"]], "pin": ["a + x = b :  x = b − a 是解"]},
+
+{"sub": "唯一性", "clear": 1, "say": "现在看唯一性。设 x 一和 x 二是两个实数，满足 A 加 x 一等于 B，并且 A 加 x 二等于 B。我们要证明 x 一等于 x 二。在两个等式的两边都减去 A。得到 A 加 x 一，再减 A，等于 B 减 A。以及 A 加 x 二，再减 A，等于 B 减 A。", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "两边减去 a ："], ["sub", "(a + x₁) − a = b − a"], ["sub", "(a + x₂) − a = b − a"]]},
+
+{"clear": 1, "say": "化简第一个等式的左边。由交换律，A 加 x 一，再减 A，等于 x 一加 A，再减 A。由结合律，它是 x 一加上，A 减 A。因为 A 减 A 是零，它是 x 一加零。又因为零是单位元，它是 x 一。因此，x 一等于 B 减 A。", "L": [["sub", "(a + x₁) − a = (x₁ + a) − a    (交换律)"], ["sub", "= x₁ + (a − a)    (结合律)"], ["sub", "= x₁ + 0    (a − a = 0)"], ["sub", "= x₁    (0 是单位元)"], ["res", "x₁ = b − a"]]},
+
+{"clear": 1, "say": "对 x 二做完全相同的事。A 加 x 二，再减 A，是 x 二加 A，再减 A。由结合律，它是 x 二加上，A 减 A，也就是 x 二加零，即 x 二。因此，x 二等于 B 减 A。于是 x 一和 x 二都等于 B 减 A。所以 x 一等于 x 二，解是唯一的。我们把它记在左边。", "L": [["sub", "(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂"], ["res", "x₂ = b − a"], ["res", "x₁ = b − a = x₂"], ["res", "x₁ = x₂ :  解是唯一的"]], "pin": ["a + x = b :  x₁ = x₂ = b − a  (唯一)"]},
+
+{"title": "2) 方程 a · x = b  (a ≠ 0)", "sub": "存在性", "clear": 1, "say": "第二部分，方程 A 乘以 x 等于 B，其中 A 不等于零。我们从存在性开始。因为 A 不等于零，所以存在 A 的逆元，它是一个实数，使得 A 乘以 A 的逆元等于一。取 x 等于 A 的逆元乘以 B。我们要验证它是解。", "L": [["hyp", "a ≠ 0  ⇒  存在  a⁻¹ ∈ ℝ :  a · a⁻¹ = 1"], ["goal", "存在  x ∈ ℝ :  a · x = b"], ["sub", "候选：   x = a⁻¹ · b"], ["goal", "验证：  a · (a⁻¹ · b) = b"]]},
+
+{"clear": 1, "say": "我们来验证。把 x 换成 A 的逆元乘以 B。得到 A 乘以，A 的逆元乘以 B。由结合律，它是 A 乘以 A 的逆元，整体再乘以 B。因为 A 乘以 A 的逆元是一，得到一乘以 B。又因为一是乘法的单位元，这就是 B。所以 A 乘以 x 等于 B，解存在。我们把它记在左边。", "L": [["sub", "a · x = a · (a⁻¹ · b)"], ["sub", "= (a · a⁻¹) · b    (结合律)"], ["sub", "= 1 · b    (a · a⁻¹ = 1)"], ["res", "= b    (1 是单位元)"], ["res", "解存在：  x = a⁻¹ · b"]], "pin": ["a ≠ 0, a·x = b :  x = a⁻¹·b 是解"]},
+
+{"sub": "唯一性", "clear": 1, "say": "现在看唯一性。设 x 一和 x 二是两个实数，满足 A 乘以 x 一等于 B，并且 A 乘以 x 二等于 B。我们要证明 x 一等于 x 二。在两个等式的左侧都乘以 A 的逆元。得到 A 的逆元乘以，A 乘以 x 一，等于 A 的逆元乘以 B。以及 A 的逆元乘以，A 乘以 x 二，等于 A 的逆元乘以 B。", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "左乘 a⁻¹ ："], ["sub", "a⁻¹ · (a · x₁) = a⁻¹ · b"], ["sub", "a⁻¹ · (a · x₂) = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "化简第一个等式的左边。由结合律，A 的逆元乘以，A 乘以 x 一，是 A 的逆元乘以 A，整体再乘以 x 一。因为乘法满足交换律，A 的逆元乘以 A 就是 A 乘以 A 的逆元，等于一。得到一乘以 x 一，又因为一是单位元，它是 x 一。因此，x 一等于 A 的逆元乘以 B。", "L": [["sub", "a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁    (结合律)"], ["sub", "a⁻¹ · a = a · a⁻¹ = 1    (交换律)"], ["sub", "= 1 · x₁ = x₁    (1 是单位元)"], ["res", "x₁ = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "对 x 二做完全相同的事。由结合律，A 的逆元乘以，A 乘以 x 二，是 A 的逆元乘以 A，整体再乘以 x 二。这是一乘以 x 二，也就是 x 二。因此，x 二等于 A 的逆元乘以 B。于是 x 一和 x 二都等于 A 的逆元乘以 B。所以 x 一等于 x 二，解是唯一的。我们把它记在左边。", "L": [["sub", "a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂"], ["res", "x₂ = a⁻¹ · b"], ["res", "x₁ = a⁻¹ · b = x₂"], ["res", "x₁ = x₂ :  解是唯一的"]], "pin": ["a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b  (唯一)"]},
+
+{"title": "小结", "sub": "解的唯一性", "clear": 1, "say": "小结。对于 A 加 x 等于 B，唯一的解是 x 等于 B 减 A。对于 A 乘以 x 等于 B，其中 A 不等于零，唯一的解是 x 等于 A 的逆元乘以 B。在两种情形中，存在性通过代入来验证，唯一性则是在两边施加逆运算，即减去 A 或乘以 A 的逆元，再用结合律化简而得到。注意，我们也用到了交换律，而 A 不等于零这个假设正是逆元存在的保证。", "L": [["res", "a + x = b :   x = b − a   (唯一)"], ["res", "a ≠ 0 ,  a · x = b :   x = a⁻¹ · b   (唯一)"], ["txt", "存在性：代入。  唯一性：施加逆运算并化简。"], ["txt", "a ≠ 0 保证逆元 a⁻¹ 存在"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ 中解的唯一性";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

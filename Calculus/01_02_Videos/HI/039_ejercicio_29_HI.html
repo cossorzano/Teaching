@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ में हलों की अद्वितीयता</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>याद रखें</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ शुरू करें</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>गति <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">रिकॉर्डिंग मोड (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"hi-IN",
+"meta":{"nivel": 1, "titulo": "ℝ में हलों की अद्वितीयता", "enunciado": "मान लीजिए a और b वास्तविक संख्याएँ हैं। सिद्ध कीजिए कि निम्न में से प्रत्येक समीकरण का अद्वितीय हल x ∈ ℝ है।", "tesis": "<span dir='ltr'>(1)  a + x = b</span><br><span dir='ltr'>(2)  a · x = b ,   a ≠ 0</span>", "datos": ["a, b ∈ ℝ"]},
+"steps":[
+{"title": "ℝ में हलों की अद्वितीयता", "sub": "अभ्यास · वास्तविक संख्याएँ", "clear": 1, "say": "अभ्यास उनतीस। वास्तविक संख्याओं में हलों की अद्वितीयता। मान लीजिए A और B दो वास्तविक संख्याएँ हैं। हमें दो बातें सिद्ध करनी हैं। पहली, कि समीकरण A प्लस x बराबर B का अद्वितीय वास्तविक हल x है। दूसरी, कि यदि A शून्य नहीं है, तो समीकरण A गुणा x बराबर B का अद्वितीय वास्तविक हल x है। प्रत्येक स्थिति में हम पहले अस्तित्व और फिर अद्वितीयता सिद्ध करेंगे।", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "(1)  a + x = b  का अद्वितीय हल  x ∈ ℝ  है"], ["goal", "(2)  यदि a ≠ 0 :  a · x = b  का अद्वितीय हल  x ∈ ℝ  है"], ["txt", "प्रत्येक स्थिति में:  अस्तित्व  और  अद्वितीयता"]]},
+
+{"title": "1) समीकरण a + x = b", "sub": "अस्तित्व", "clear": 1, "say": "पहला भाग, समीकरण A प्लस x बराबर B। हम अस्तित्व से शुरू करते हैं। हम ऐसा वास्तविक x ढूँढना चाहते हैं कि A प्लस x बराबर B हो। हम x बराबर B माइनस A लेते हैं। हमें जाँचना है कि यह हल है।", "L": [["hyp", "a, b ∈ ℝ"], ["goal", "अस्तित्व:  x ∈ ℝ :  a + x = b"], ["sub", "उम्मीदवार:   x = b − a"], ["goal", "जाँचें:  a + (b − a) = b"]]},
+
+{"clear": 1, "say": "हम जाँचते हैं। x के स्थान पर B माइनस A रखते हैं। हमारे पास है A प्लस, B माइनस A। क्रमविनिमेयता से, B माइनस A को हम माइनस A प्लस B लिखते हैं। साहचर्य से समूह बनाते हैं, और मिलता है A माइनस A, प्लस B। चूँकि A माइनस A शून्य है, मिलता है शून्य प्लस B। और चूँकि शून्य योग का तत्समक है, यह B है। अतः A प्लस x बराबर B है, और हल का अस्तित्व है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "a + x = a + (b − a)"], ["sub", "= a + ((−a) + b)    (क्रमविनिमेयता)"], ["sub", "= (a + (−a)) + b    (साहचर्य)"], ["sub", "= 0 + b    (a − a = 0)"], ["res", "= b    (0 तत्समक है)"], ["res", "हल का अस्तित्व है:  x = b − a"]], "pin": ["a + x = b :  x = b − a हल है"]},
+
+{"sub": "अद्वितीयता", "clear": 1, "say": "अब अद्वितीयता। मान लीजिए x एक और x दो ऐसी दो वास्तविक संख्याएँ हैं कि A प्लस x एक बराबर B है, और A प्लस x दो बराबर B है। हम सिद्ध करना चाहते हैं कि x एक, x दो के बराबर है। दोनों समानताओं के दोनों पक्षों से हम A घटाते हैं। मिलता है A प्लस x एक, माइनस A, बराबर B माइनस A। और A प्लस x दो, माइनस A, बराबर B माइनस A।", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a + x₁ = b ,   a + x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "दोनों पक्षों से a घटाने पर:"], ["sub", "(a + x₁) − a = b − a"], ["sub", "(a + x₂) − a = b − a"]]},
+
+{"clear": 1, "say": "हम पहली समानता का बायाँ पक्ष सरल करते हैं। क्रमविनिमेयता से, A प्लस x एक, माइनस A, बराबर है x एक प्लस A, माइनस A। साहचर्य से, यह x एक प्लस, A माइनस A है। चूँकि A माइनस A शून्य है, यह x एक प्लस शून्य है। और चूँकि शून्य तत्समक है, यह x एक है। अतः x एक बराबर B माइनस A है।", "L": [["sub", "(a + x₁) − a = (x₁ + a) − a    (क्रमविनिमेयता)"], ["sub", "= x₁ + (a − a)    (साहचर्य)"], ["sub", "= x₁ + 0    (a − a = 0)"], ["sub", "= x₁    (0 तत्समक है)"], ["res", "x₁ = b − a"]]},
+
+{"clear": 1, "say": "x दो के साथ हम ठीक वही करते हैं। A प्लस x दो, माइनस A, है x दो प्लस A, माइनस A। साहचर्य से, यह x दो प्लस, A माइनस A है, यानी x दो प्लस शून्य, जो x दो है। अतः x दो बराबर B माइनस A है। तब x एक और x दो, दोनों B माइनस A के बराबर हैं। अतः x एक, x दो के बराबर है, और हल अद्वितीय है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "(a + x₂) − a = (x₂ + a) − a = x₂ + (a − a) = x₂ + 0 = x₂"], ["res", "x₂ = b − a"], ["res", "x₁ = b − a = x₂"], ["res", "x₁ = x₂ :  हल अद्वितीय है"]], "pin": ["a + x = b :  x₁ = x₂ = b − a  (अद्वितीय)"]},
+
+{"title": "2) समीकरण a · x = b  (a ≠ 0)", "sub": "अस्तित्व", "clear": 1, "say": "दूसरा भाग, समीकरण A गुणा x बराबर B, जहाँ A शून्य नहीं है। हम अस्तित्व से शुरू करते हैं। चूँकि A शून्य नहीं है, A के प्रतिलोम का अस्तित्व है, जो ऐसी वास्तविक संख्या है कि A गुणा A का प्रतिलोम एक है। हम x बराबर, A का प्रतिलोम गुणा B लेते हैं। हमें जाँचना है कि यह हल है।", "L": [["hyp", "a ≠ 0  ⇒  अस्तित्व है:  a⁻¹ ∈ ℝ :  a · a⁻¹ = 1"], ["goal", "अस्तित्व:  x ∈ ℝ :  a · x = b"], ["sub", "उम्मीदवार:   x = a⁻¹ · b"], ["goal", "जाँचें:  a · (a⁻¹ · b) = b"]]},
+
+{"clear": 1, "say": "हम जाँचते हैं। x के स्थान पर A का प्रतिलोम गुणा B रखते हैं। हमारे पास है A गुणा, A का प्रतिलोम गुणा B। साहचर्य से, यह है A गुणा A का प्रतिलोम, पूरा गुणा B। चूँकि A गुणा A का प्रतिलोम एक है, मिलता है एक गुणा B। और चूँकि एक गुणन का तत्समक है, यह B है। अतः A गुणा x बराबर B है, और हल का अस्तित्व है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "a · x = a · (a⁻¹ · b)"], ["sub", "= (a · a⁻¹) · b    (साहचर्य)"], ["sub", "= 1 · b    (a · a⁻¹ = 1)"], ["res", "= b    (1 तत्समक है)"], ["res", "हल का अस्तित्व है:  x = a⁻¹ · b"]], "pin": ["a ≠ 0, a·x = b :  x = a⁻¹·b हल है"]},
+
+{"sub": "अद्वितीयता", "clear": 1, "say": "अब अद्वितीयता। मान लीजिए x एक और x दो ऐसी दो वास्तविक संख्याएँ हैं कि A गुणा x एक बराबर B है, और A गुणा x दो बराबर B है। हम सिद्ध करना चाहते हैं कि x एक, x दो के बराबर है। दोनों समानताओं में हम बाईं ओर से A के प्रतिलोम से गुणा करते हैं। मिलता है A का प्रतिलोम गुणा, A गुणा x एक, बराबर A का प्रतिलोम गुणा B। और A का प्रतिलोम गुणा, A गुणा x दो, बराबर A का प्रतिलोम गुणा B।", "L": [["hyp", "x₁, x₂ ∈ ℝ :   a · x₁ = b ,   a · x₂ = b"], ["goal", "x₁ = x₂"], ["sub", "बाईं ओर से a⁻¹ से गुणा करने पर:"], ["sub", "a⁻¹ · (a · x₁) = a⁻¹ · b"], ["sub", "a⁻¹ · (a · x₂) = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "हम पहली समानता का बायाँ पक्ष सरल करते हैं। साहचर्य से, A का प्रतिलोम गुणा, A गुणा x एक, है A का प्रतिलोम गुणा A, पूरा गुणा x एक। चूँकि गुणन क्रमविनिमेय है, A का प्रतिलोम गुणा A, वही है जो A गुणा A का प्रतिलोम, जो एक है। मिलता है एक गुणा x एक, और चूँकि एक तत्समक है, यह x एक है। अतः x एक बराबर, A का प्रतिलोम गुणा B है।", "L": [["sub", "a⁻¹ · (a · x₁) = (a⁻¹ · a) · x₁    (साहचर्य)"], ["sub", "a⁻¹ · a = a · a⁻¹ = 1    (क्रमविनिमेयता)"], ["sub", "= 1 · x₁ = x₁    (1 तत्समक है)"], ["res", "x₁ = a⁻¹ · b"]]},
+
+{"clear": 1, "say": "x दो के साथ हम ठीक वही करते हैं। साहचर्य से, A का प्रतिलोम गुणा, A गुणा x दो, है A का प्रतिलोम गुणा A, पूरा गुणा x दो। यह एक गुणा x दो है, यानी x दो। अतः x दो बराबर, A का प्रतिलोम गुणा B है। तब x एक और x दो, दोनों A का प्रतिलोम गुणा B के बराबर हैं। अतः x एक, x दो के बराबर है, और हल अद्वितीय है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "a⁻¹ · (a · x₂) = (a⁻¹ · a) · x₂ = 1 · x₂ = x₂"], ["res", "x₂ = a⁻¹ · b"], ["res", "x₁ = a⁻¹ · b = x₂"], ["res", "x₁ = x₂ :  हल अद्वितीय है"]], "pin": ["a ≠ 0, a·x = b :  x₁ = x₂ = a⁻¹·b  (अद्वितीय)"]},
+
+{"title": "सारांश", "sub": "हलों की अद्वितीयता", "clear": 1, "say": "सारांश। A प्लस x बराबर B के लिए, एकमात्र हल x बराबर B माइनस A है। A गुणा x बराबर B के लिए, जहाँ A शून्य नहीं है, एकमात्र हल x बराबर, A का प्रतिलोम गुणा B है। दोनों स्थितियों में अस्तित्व की जाँच प्रतिस्थापन से होती है, और अद्वितीयता दोनों पक्षों पर प्रतिलोम संक्रिया लगाकर, यानी A घटाकर या A के प्रतिलोम से गुणा करके, और साहचर्य से सरल करके मिलती है। ध्यान दें कि हमने क्रमविनिमेयता का भी उपयोग किया है, और A के शून्य न होने की परिकल्पना ही प्रतिलोम की गारंटी देती है।", "L": [["res", "a + x = b :   x = b − a   (अद्वितीय)"], ["res", "a ≠ 0 ,  a · x = b :   x = a⁻¹ · b   (अद्वितीय)"], ["txt", "अस्तित्व: प्रतिस्थापन।  अद्वितीयता: प्रतिलोम संक्रिया लगाकर सरल करना।"], ["txt", "a ≠ 0 प्रतिलोम a⁻¹ की गारंटी देता है"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' प्लस ').replace(/⊙/g,' गुणा ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ फिर से चलाएँ'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ जारी रखें'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ रोकें';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/madhur|hemant|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ में हलों की अद्वितीयता";$('sub').textContent="अभ्यास · वास्तविक संख्याएँ";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
