@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relation between supremum and infimum</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 2, "titulo": "Relation between supremum and infimum", "enunciado": "Let A be a nonempty subset of the real numbers that is bounded below. Prove the following equality.", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["A ⊆ ℝ ,  A ≠ ∅ ,  A bounded below", "−A = { −a :  a ∈ A }"], "figura": "ultima"},
+"steps":[
+{"title": "Relation between supremum and infimum", "sub": "Exercise · Real numbers", "clear": 1, "say": "Relation between supremum and infimum. Let A be a subset of the real numbers, nonempty and bounded below. We define the set minus A as the set of the opposites of the elements of A. We have to prove that the infimum of A equals minus the supremum of minus A. First we look at an example, and then at the general proof.", "L": [["hyp", "A ⊆ ℝ ,  A ≠ ∅ ,  A bounded below"], ["hyp", "−A = { −a :  a ∈ A }"], ["goal", "inf A = − sup(−A)"], ["txt", "(1) Example   ·   (2) General proof"]]},
+
+{"title": "1) Example", "sub": "A = (2, 5)", "clear": 1, "say": "First, the example. Let A be the open interval with endpoints two and five. We compute minus A. A number x is in minus A if and only if minus x is in A. That is, if and only if minus x is between two and five. Changing sign, this is equivalent to x being between minus five and minus two. So minus A is the open interval with endpoints minus five and minus two. In the figure, minus A is the mirror image of A with respect to zero.", "L": [["hyp", "A = (2, 5)"], ["sub", "x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5"], ["sub", "⟺ −5 &lt; x &lt; −2  (change of sign)"], ["res", "−A = (−5, −2)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "We compute the supremum of minus A. The number minus two is an upper bound of minus A, because all the elements of the interval are less than minus two. And it is the least upper bound. If u were an upper bound less than minus two, there would be elements of the interval, those lying between u and minus two, and between minus five and minus two, that would be greater than u. So u would not be an upper bound. Therefore the supremum of minus A is minus two. Then minus the supremum of minus A is two, which is the infimum of A. So the infimum of A equals minus the supremum of minus A. We note it down on the left.", "L": [["sub", "−2 is an upper bound of (−5, −2)"], ["sub", "If  u &lt; −2 :  there are elements of (−5, −2) greater than u ,  u is not a bound"], ["res", "sup(−A) = −2"], ["res", "inf A = − sup(−A) = 2"]], "pin": ["A=(2,5): −A=(−5,−2), sup(−A)=−2, inf A = 2 = −sup(−A)"]},
+
+{"title": "2) General proof", "sub": "First: sup(−A) exists", "clear": 1, "say": "We move on to the general proof. First of all, we have to check that the supremum of minus A exists. This does not appear in the statement, but it is needed. Minus A is nonempty, because A is nonempty, and if an element is in A, its opposite is in minus A. Moreover, since A is bounded below, there is a lower bound m zero. Then m zero is less than or equal to every element of A, and by the change of sign, the opposite of every element of A is less than or equal to minus m zero. That is, minus m zero is an upper bound of minus A. By the supremum axiom, the supremum of minus A exists. We note it down on the left.", "L": [["hyp", "A ≠ ∅  ⇒  −A ≠ ∅"], ["hyp", "m₀ lower bound of A :  m₀ ≤ a  ∀ a ∈ A"], ["sub", "change of sign:  −a ≤ −m₀  ∀ a ∈ A"], ["sub", "−m₀ is an upper bound of −A"], ["res", "Supremum axiom:  there exists  sup(−A) ∈ ℝ"]], "pin": ["−A ≠ ∅ and bounded above ⇒ sup(−A) exists"]},
+
+{"title": "Step 1", "sub": "Lower bound", "clear": 1, "say": "Step one. We are going to see that minus the supremum of minus A is a lower bound of A. Take any element of A. Then its opposite is in minus A. By definition of supremum, that opposite is less than or equal to the supremum of minus A. Multiplying by minus one, that is, changing sign, the element is greater than or equal to minus the supremum of minus A. Since this holds for every element of A, minus the supremum of minus A is a lower bound of A.", "L": [["goal", "−sup(−A) is a lower bound of A"], ["hyp", "a ∈ A  ⇒  −a ∈ −A"], ["sub", "definition of supremum:  −a ≤ sup(−A)"], ["sub", "× (−1) :  a ≥ −sup(−A)"], ["res", "−sup(−A) is a lower bound of A"]], "pin": ["Step 1: −sup(−A) is a lower bound of A"]},
+
+{"title": "Step 2", "sub": "Maximality", "clear": 1, "say": "Step two, maximality. We are going to see that no lower bound of A is greater than minus the supremum of minus A. Let m be any lower bound of A. Then m is less than or equal to every element of A. Multiplying by minus one, the opposite of every element of A is less than or equal to minus m. Since the elements of minus A are precisely those opposites, this says that minus m is an upper bound of minus A.", "L": [["goal", "m lower bound of A  ⇒  m ≤ −sup(−A)"], ["hyp", "m ≤ a   ∀ a ∈ A"], ["sub", "× (−1) :  −a ≤ −m   ∀ a ∈ A"], ["res", "−m is an upper bound of −A"]]},
+
+{"clear": 1, "say": "Since the supremum of minus A is the least of the upper bounds of minus A, and minus m is an upper bound, the supremum of minus A is less than or equal to minus m. Multiplying again by minus one, m is less than or equal to minus the supremum of minus A. Therefore, no lower bound of A is greater than minus the supremum of minus A. We note it down on the left.", "L": [["hyp", "−m is an upper bound of −A"], ["sub", "definition of supremum:  sup(−A) ≤ −m"], ["sub", "× (−1) :  m ≤ −sup(−A)"], ["res", "No lower bound of A is greater than −sup(−A)"]], "pin": ["Step 2: m lower bound of A  ⇒  m ≤ −sup(−A)"]},
+
+{"title": "Conclusion", "sub": "inf A = −sup(−A)", "clear": 1, "say": "Conclusion. By step one, minus the supremum of minus A is a lower bound of A. By step two, it is greater than or equal to any other lower bound. Therefore it is the greatest of the lower bounds of A, that is, the infimum of A. So the infimum of A equals minus the supremum of minus A. In the example, the infimum of A is two, and minus the supremum of minus A is minus, minus two, which is two.", "L": [["sub", "Step 1:  −sup(−A) is a lower bound of A"], ["sub", "Step 2:  it is greater than or equal to every lower bound"], ["res", "−sup(−A) is the greatest lower bound of A"], ["res", "inf A = − sup(−A)"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Relation between supremum and infimum";$('sub').textContent="Exercise · Real numbers";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

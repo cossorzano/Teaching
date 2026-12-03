@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العلاقة بين الحد الأعلى الأصغر والحد الأدنى الأكبر</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>تذكّر</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ ابدأ</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>السرعة <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">وضع التسجيل (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ar-SA",
+"meta":{"nivel": 2, "titulo": "العلاقة بين الحد الأعلى الأصغر والحد الأدنى الأكبر", "enunciado": "لتكن <span dir='ltr'>A</span> مجموعة جزئية غير خالية من الأعداد الحقيقية ومحدودة من الأسفل. أثبت المساواة التالية.", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["<span dir='ltr'>A ⊆ ℝ ,  A ≠ ∅</span> ،  و <span dir='ltr'>A</span> محدودة من الأسفل", "<span dir='ltr'>−A = { −a :  a ∈ A }</span>"], "figura": "ultima"},
+"steps":[
+{"title": "العلاقة بين الحد الأعلى الأصغر والحد الأدنى الأكبر", "sub": "تمرين · الأعداد الحقيقية", "clear": 1, "say": "العلاقة بين الحد الأعلى الأصغر والحد الأدنى الأكبر. لتكن A مجموعة جزئية من الأعداد الحقيقية، غير خالية ومحدودة من الأسفل. نعرّف المجموعة ناقص A بأنها مجموعة معاكسات عناصر A. وعلينا أن نثبت أن الحد الأدنى الأكبر لـ A يساوي معاكس الحد الأعلى الأصغر لـ ناقص A. نرى أولًا مثالًا، ثم البرهان العام.", "L": [["hyp", "<span dir='ltr'>A ⊆ ℝ ,  A ≠ ∅</span> ،  و <span dir='ltr'>A</span> محدودة من الأسفل"], ["hyp", "<span dir='ltr'>−A = { −a :  a ∈ A }</span>"], ["goal", "<span dir='ltr'>inf A = − sup(−A)</span>"], ["txt", "أولًا: مثال ، ثانيًا: البرهان العام"]]},
+
+{"title": "أولًا: مثال", "sub": "⁦A = (2, 5)⁩", "clear": 1, "say": "أولًا، المثال. لتكن A المجال المفتوح الذي طرفاه اثنان وخمسة. نحسب ناقص A. يكون العدد x في ناقص A إذا وفقط إذا كان ناقص x في A. أي إذا وفقط إذا كان ناقص x بين اثنين وخمسة. وبتغيير الإشارة، هذا يكافئ أن يكون x بين ناقص خمسة وناقص اثنين. إذن ناقص A هي المجال المفتوح الذي طرفاه ناقص خمسة وناقص اثنين. وفي الشكل، ناقص A هي نظيرة A بالنسبة إلى الصفر.", "L": [["hyp", "<span dir='ltr'>A = (2, 5)</span>"], ["sub", "<span dir='ltr'>x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5</span>"], ["sub", "⟺ <span dir='ltr'>−5 &lt; x &lt; −2</span>  (تغيير الإشارة)"], ["res", "<span dir='ltr'>−A = (−5, −2)</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "نحسب الحد الأعلى الأصغر لـ ناقص A. العدد ناقص اثنين حد أعلى لـ ناقص A، لأن كل عناصر المجال أصغر من ناقص اثنين. وهو أصغر الحدود العليا. فلو كان u حدًا أعلى أصغر من ناقص اثنين، لوُجدت عناصر من المجال، هي الواقعة بين u وناقص اثنين، وبين ناقص خمسة وناقص اثنين، تكون أكبر من u. وعندئذ لا يكون u حدًا أعلى. إذن الحد الأعلى الأصغر لـ ناقص A هو ناقص اثنين. فيكون معاكس الحد الأعلى الأصغر لـ ناقص A هو اثنين، وهو الحد الأدنى الأكبر لـ A. إذن الحد الأدنى الأكبر لـ A يساوي معاكس الحد الأعلى الأصغر لـ ناقص A. نسجل ذلك على الجانب.", "L": [["sub", "<span dir='ltr'>−2</span> حد أعلى للمجال <span dir='ltr'>(−5, −2)</span>"], ["sub", "إذا كان  <span dir='ltr'>u &lt; −2</span>  ففي المجال <span dir='ltr'>(−5, −2)</span> عناصر أكبر من <span dir='ltr'>u</span> ، إذن <span dir='ltr'>u</span> ليس حدًا أعلى"], ["res", "<span dir='ltr'>sup(−A) = −2</span>"], ["res", "<span dir='ltr'>inf A = − sup(−A) = 2</span>"]], "pin": ["<span dir='ltr'>A=(2,5): −A=(−5,−2)</span><br><span dir='ltr'>sup(−A)=−2, inf A = 2 = −sup(−A)</span>"]},
+
+{"title": "ثانيًا: البرهان العام", "sub": "تمهيد: وجود ⁦sup(−A)⁩", "clear": 1, "say": "ننتقل إلى البرهان العام. قبل كل شيء، علينا أن نتحقق من وجود الحد الأعلى الأصغر لـ ناقص A. هذا لا يظهر في نص التمرين، لكنه ضروري. ناقص A غير خالية، لأن A غير خالية، وإذا كان عنصر في A، فمعاكسه في ناقص A. ثم إن A محدودة من الأسفل، إذن يوجد حد أدنى m صفر. عندئذ m صفر أصغر من أو يساوي كل عنصر من A، وبتغيير الإشارة، معاكس كل عنصر من A أصغر من أو يساوي ناقص m صفر. أي إن ناقص m صفر حد أعلى لـ ناقص A. وبحسب مسلّمة الحد الأعلى الأصغر، يوجد الحد الأعلى الأصغر لـ ناقص A. نسجل ذلك على الجانب.", "L": [["hyp", "<span dir='ltr'>A ≠ ∅  ⇒  −A ≠ ∅</span>"], ["hyp", "<span dir='ltr'>m₀</span> حد أدنى للمجموعة <span dir='ltr'>A</span>، أي:  <span dir='ltr'>m₀ ≤ a  ∀ a ∈ A</span>"], ["sub", "تغيير الإشارة:  <span dir='ltr'>−a ≤ −m₀  ∀ a ∈ A</span>"], ["sub", "<span dir='ltr'>−m₀</span> حد أعلى للمجموعة <span dir='ltr'>−A</span>"], ["res", "مسلّمة الحد الأعلى الأصغر:  يوجد  <span dir='ltr'>sup(−A) ∈ ℝ</span>"]], "pin": ["<span dir='ltr'>−A ≠ ∅</span> ومحدودة من الأعلى، إذن يوجد <span dir='ltr'>sup(−A)</span>"]},
+
+{"title": "الخطوة الأولى", "sub": "حد أدنى", "clear": 1, "say": "الخطوة الأولى. سنرى أن معاكس الحد الأعلى الأصغر لـ ناقص A حد أدنى لـ A. نأخذ عنصرًا كيفيًا من A. عندئذ معاكسه في ناقص A. وبحسب تعريف الحد الأعلى الأصغر، هذا المعاكس أصغر من أو يساوي الحد الأعلى الأصغر لـ ناقص A. وبالضرب في ناقص واحد، أي بتغيير الإشارة، يكون العنصر أكبر من أو يساوي معاكس الحد الأعلى الأصغر لـ ناقص A. وبما أن هذا صحيح لكل عنصر من A، فإن معاكس الحد الأعلى الأصغر لـ ناقص A حد أدنى لـ A.", "L": [["goal", "<span dir='ltr'>−sup(−A)</span> حد أدنى للمجموعة <span dir='ltr'>A</span>"], ["hyp", "<span dir='ltr'>a ∈ A  ⇒  −a ∈ −A</span>"], ["sub", "تعريف الحد الأعلى الأصغر:  <span dir='ltr'>−a ≤ sup(−A)</span>"], ["sub", "<span dir='ltr'>× (−1) :  a ≥ −sup(−A)</span>"], ["res", "<span dir='ltr'>−sup(−A)</span> حد أدنى للمجموعة <span dir='ltr'>A</span>"]], "pin": ["الخطوة الأولى: <span dir='ltr'>−sup(−A)</span> حد أدنى للمجموعة <span dir='ltr'>A</span>"]},
+
+{"title": "الخطوة الثانية", "sub": "الأعظمية", "clear": 1, "say": "الخطوة الثانية، الأعظمية. سنرى أنه لا يوجد حد أدنى لـ A أكبر من معاكس الحد الأعلى الأصغر لـ ناقص A. ليكن m حدًا أدنى كيفيًا لـ A. عندئذ m أصغر من أو يساوي كل عنصر من A. وبالضرب في ناقص واحد، معاكس كل عنصر من A أصغر من أو يساوي ناقص m. وبما أن عناصر ناقص A هي بالضبط هذه المعاكسات، فهذا يعني أن ناقص m حد أعلى لـ ناقص A.", "L": [["goal", "إذا كان <span dir='ltr'>m</span> حدًا أدنى للمجموعة <span dir='ltr'>A</span> فإن  <span dir='ltr'>m ≤ −sup(−A)</span>"], ["hyp", "<span dir='ltr'>m ≤ a   ∀ a ∈ A</span>"], ["sub", "<span dir='ltr'>× (−1) :  −a ≤ −m   ∀ a ∈ A</span>"], ["res", "<span dir='ltr'>−m</span> حد أعلى للمجموعة <span dir='ltr'>−A</span>"]]},
+
+{"clear": 1, "say": "بما أن الحد الأعلى الأصغر لـ ناقص A هو أصغر الحدود العليا لـ ناقص A، و ناقص m حد أعلى، فإن الحد الأعلى الأصغر لـ ناقص A أصغر من أو يساوي ناقص m. وبالضرب مرة أخرى في ناقص واحد، يكون m أصغر من أو يساوي معاكس الحد الأعلى الأصغر لـ ناقص A. إذن لا يوجد حد أدنى لـ A أكبر من معاكس الحد الأعلى الأصغر لـ ناقص A. نسجل ذلك على الجانب.", "L": [["hyp", "<span dir='ltr'>−m</span> حد أعلى للمجموعة <span dir='ltr'>−A</span>"], ["sub", "تعريف الحد الأعلى الأصغر:  <span dir='ltr'>sup(−A) ≤ −m</span>"], ["sub", "<span dir='ltr'>× (−1) :  m ≤ −sup(−A)</span>"], ["res", "لا يوجد حد أدنى للمجموعة <span dir='ltr'>A</span> أكبر من <span dir='ltr'>−sup(−A)</span>"]], "pin": ["الخطوة الثانية: إذا كان <span dir='ltr'>m</span> حدًا أدنى للمجموعة <span dir='ltr'>A</span> فإن  <span dir='ltr'>m ≤ −sup(−A)</span>"]},
+
+{"title": "الخاتمة", "sub": "⁦inf A = −sup(−A)⁩", "clear": 1, "say": "الخاتمة. بحسب الخطوة الأولى، معاكس الحد الأعلى الأصغر لـ ناقص A حد أدنى لـ A. وبحسب الخطوة الثانية، هو أكبر من أو يساوي أي حد أدنى آخر. إذن هو أكبر الحدود الدنيا لـ A، أي الحد الأدنى الأكبر لـ A. ومنه، الحد الأدنى الأكبر لـ A يساوي معاكس الحد الأعلى الأصغر لـ ناقص A. وفي المثال، الحد الأدنى الأكبر لـ A هو اثنان، والحد الأعلى الأصغر لـ ناقص A هو ناقص اثنين، ومعاكسه اثنان.", "L": [["sub", "الخطوة الأولى:  <span dir='ltr'>−sup(−A)</span> حد أدنى للمجموعة <span dir='ltr'>A</span>"], ["sub", "الخطوة الثانية:  هو أكبر من أو يساوي كل حد أدنى"], ["res", "<span dir='ltr'>−sup(−A)</span> هو أكبر الحدود الدنيا للمجموعة <span dir='ltr'>A</span>"], ["res", "<span dir='ltr'>inf A = − sup(−A)</span>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' زائد ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ إعادة'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ متابعة'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ إيقاف مؤقت';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/hamed|shakir|naayf|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="العلاقة بين الحد الأعلى الأصغر والحد الأدنى الأكبر";$('sub').textContent="تمرين · الأعداد الحقيقية";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

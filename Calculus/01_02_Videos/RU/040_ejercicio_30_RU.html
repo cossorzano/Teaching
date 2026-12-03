@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Связь между точной верхней и точной нижней гранью</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Запомним</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Начать</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Скорость <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Режим записи (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ru-RU",
+"meta":{"nivel": 2, "titulo": "Связь между точной верхней и точной нижней гранью", "enunciado": "Пусть A — непустое ограниченное снизу подмножество действительных чисел. Доказать следующее равенство.", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["A ⊆ ℝ ,  A ≠ ∅ ,  A ограничено снизу", "−A = { −a :  a ∈ A }"], "figura": "ultima"},
+"steps":[
+{"title": "Связь между точной верхней и точной нижней гранью", "sub": "Упражнение · Действительные числа", "clear": 1, "say": "Связь между точной верхней и точной нижней гранью. Пусть А, подмножество действительных чисел, непустое и ограниченное снизу. Определим множество минус А как множество чисел, противоположных элементам А. Нужно доказать, что точная нижняя грань А равна минус точной верхней грани множества минус А. Сначала рассмотрим пример, а затем общее доказательство.", "L": [["hyp", "A ⊆ ℝ ,  A ≠ ∅ ,  A ограничено снизу"], ["hyp", "−A = { −a :  a ∈ A }"], ["goal", "inf A = − sup(−A)"], ["txt", "(1) Пример   ·   (2) Общее доказательство"]]},
+
+{"title": "1) Пример", "sub": "A = (2, 5)", "clear": 1, "say": "Сначала пример. Пусть А, открытый интервал с концами два и пять. Найдём минус А. Число икс лежит в минус А тогда и только тогда, когда минус икс лежит в А. То есть тогда и только тогда, когда минус икс находится между двумя и пятью. Меняя знак, получаем, что икс находится между минус пятью и минус двумя. Значит, минус А, это открытый интервал с концами минус пять и минус два. На рисунке минус А симметрично А относительно нуля.", "L": [["hyp", "A = (2, 5)"], ["sub", "x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5"], ["sub", "⟺ −5 &lt; x &lt; −2  (смена знака)"], ["res", "−A = (−5, −2)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "Найдём точную верхнюю грань минус А. Число минус два является верхней границей минус А, потому что все элементы интервала меньше, чем минус два. И это наименьшая верхняя граница. Если бы число у было верхней границей, меньшей, чем минус два, то нашлись бы элементы интервала, лежащие между у и минус двумя, и между минус пятью и минус двумя, которые больше у. Тогда у не было бы верхней границей. Следовательно, точная верхняя грань минус А равна минус двум. Тогда минус точная верхняя грань минус А равна двум, а это точная нижняя грань А. Итак, точная нижняя грань А равна минус точной верхней грани минус А. Запишем это слева.", "L": [["sub", "−2 — верхняя граница (−5, −2)"], ["sub", "Если  u &lt; −2 :  в (−5, −2) есть элементы больше u ,  u не граница"], ["res", "sup(−A) = −2"], ["res", "inf A = − sup(−A) = 2"]], "pin": ["A=(2,5): −A=(−5,−2), sup(−A)=−2, inf A = 2 = −sup(−A)"]},
+
+{"title": "2) Общее доказательство", "sub": "Предварительно: sup(−A) существует", "clear": 1, "say": "Перейдём к общему доказательству. Прежде всего нужно проверить, что точная верхняя грань минус А существует. В условии об этом не сказано, но это необходимо. Минус А непусто, потому что А непусто, и если элемент лежит в А, то противоположный ему лежит в минус А. Кроме того, так как А ограничено снизу, существует нижняя граница эм ноль. Тогда эм ноль меньше или равно каждому элементу А, и после смены знака число, противоположное каждому элементу А, меньше или равно минус эм ноль. То есть минус эм ноль является верхней границей минус А. По аксиоме точной верхней грани, точная верхняя грань минус А существует. Запишем это слева.", "L": [["hyp", "A ≠ ∅  ⇒  −A ≠ ∅"], ["hyp", "m₀ — нижняя граница A :  m₀ ≤ a  ∀ a ∈ A"], ["sub", "смена знака:  −a ≤ −m₀  ∀ a ∈ A"], ["sub", "−m₀ — верхняя граница −A"], ["res", "Аксиома точной верхней грани:  существует  sup(−A) ∈ ℝ"]], "pin": ["−A ≠ ∅ и ограничено сверху ⇒ sup(−A) существует"]},
+
+{"title": "Шаг 1", "sub": "Нижняя граница", "clear": 1, "say": "Шаг один. Покажем, что минус точная верхняя грань минус А является нижней границей А. Возьмём любой элемент А. Тогда противоположное ему число лежит в минус А. По определению точной верхней грани, это противоположное число меньше или равно точной верхней грани минус А. Умножая на минус один, то есть меняя знак, получаем, что элемент больше или равен минус точной верхней грани минус А. Так как это верно для каждого элемента А, минус точная верхняя грань минус А является нижней границей А.", "L": [["goal", "−sup(−A) — нижняя граница A"], ["hyp", "a ∈ A  ⇒  −a ∈ −A"], ["sub", "определение точной верхней грани:  −a ≤ sup(−A)"], ["sub", "× (−1) :  a ≥ −sup(−A)"], ["res", "−sup(−A) — нижняя граница A"]], "pin": ["Шаг 1: −sup(−A) — нижняя граница A"]},
+
+{"title": "Шаг 2", "sub": "Максимальность", "clear": 1, "say": "Шаг два, максимальность. Покажем, что никакая нижняя граница А не больше, чем минус точная верхняя грань минус А. Пусть эм, любая нижняя граница А. Тогда эм меньше или равно каждому элементу А. Умножая на минус один, получаем, что число, противоположное каждому элементу А, меньше или равно минус эм. Так как элементы минус А, это как раз такие противоположные числа, это означает, что минус эм является верхней границей минус А.", "L": [["goal", "m — нижняя граница A  ⇒  m ≤ −sup(−A)"], ["hyp", "m ≤ a   ∀ a ∈ A"], ["sub", "× (−1) :  −a ≤ −m   ∀ a ∈ A"], ["res", "−m — верхняя граница −A"]]},
+
+{"clear": 1, "say": "Так как точная верхняя грань минус А является наименьшей из верхних границ минус А, а минус эм является верхней границей, точная верхняя грань минус А меньше или равна минус эм. Снова умножая на минус один, получаем, что эм меньше или равно минус точной верхней грани минус А. Следовательно, никакая нижняя граница А не больше, чем минус точная верхняя грань минус А. Запишем это слева.", "L": [["hyp", "−m — верхняя граница −A"], ["sub", "определение точной верхней грани:  sup(−A) ≤ −m"], ["sub", "× (−1) :  m ≤ −sup(−A)"], ["res", "Никакая нижняя граница A не больше −sup(−A)"]], "pin": ["Шаг 2: m — нижняя граница A  ⇒  m ≤ −sup(−A)"]},
+
+{"title": "Вывод", "sub": "inf A = −sup(−A)", "clear": 1, "say": "Вывод. По шагу один, минус точная верхняя грань минус А является нижней границей А. По шагу два, она больше или равна любой другой нижней границе. Следовательно, это наибольшая из нижних границ А, то есть точная нижняя грань А. Значит, точная нижняя грань А равна минус точной верхней грани минус А. В примере точная нижняя грань А равна двум, а точная верхняя грань минус А равна минус двум, и противоположное ей число равно двум.", "L": [["sub", "Шаг 1:  −sup(−A) — нижняя граница A"], ["sub", "Шаг 2:  больше или равно любой нижней границе"], ["res", "−sup(−A) — наибольшая нижняя граница A"], ["res", "inf A = − sup(−A)"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' плюс ').replace(/⊙/g,' умножить на ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Повторить'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Продолжить'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Пауза';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/dmitry|pavel|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Связь между точной верхней и точной нижней гранью";$('sub').textContent="Упражнение · Действительные числа";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

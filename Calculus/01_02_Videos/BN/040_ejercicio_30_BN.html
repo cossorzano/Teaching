@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সুপ্রিমাম ও ইনফিমামের সম্পর্ক</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 2, "titulo": "সুপ্রিমাম ও ইনফিমামের সম্পর্ক", "enunciado": "ধরি A বাস্তব সংখ্যার একটি অশূন্য ও নিচে সীমাবদ্ধ উপসেট। নিচের সমতাটি প্রমাণ করুন।", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["A ⊆ ℝ ,  A ≠ ∅ ,  A নিচে সীমাবদ্ধ", "−A = { −a :  a ∈ A }"], "figura": "ultima"},
+"steps":[
+{"title": "সুপ্রিমাম ও ইনফিমামের সম্পর্ক", "sub": "অনুশীলনী · বাস্তব সংখ্যা", "clear": 1, "say": "সুপ্রিমাম ও ইনফিমামের সম্পর্ক। ধরি, A বাস্তব সংখ্যার একটি উপসেট, যা অশূন্য এবং নিচে সীমাবদ্ধ। সেট মাইনাস A বলতে আমরা A এর উপাদানগুলোর বিপরীত সংখ্যার সেট বুঝি। প্রমাণ করতে হবে যে A এর ইনফিমাম, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার সমান। প্রথমে আমরা একটি উদাহরণ দেখব, তারপর সাধারণ প্রমাণ।", "L": [["hyp", "A ⊆ ℝ ,  A ≠ ∅ ,  A নিচে সীমাবদ্ধ"], ["hyp", "−A = { −a :  a ∈ A }"], ["goal", "inf A = − sup(−A)"], ["txt", "(1) উদাহরণ   ·   (2) সাধারণ প্রমাণ"]]},
+
+{"title": "1) উদাহরণ", "sub": "A = (2, 5)", "clear": 1, "say": "প্রথমে, উদাহরণ। ধরি, A হলো খোলা ব্যবধি যার প্রান্ত দুই ও পাঁচ। আমরা মাইনাস A নির্ণয় করি। একটি সংখ্যা x মাইনাস A তে আছে, যদি এবং কেবল যদি মাইনাস x, A তে থাকে। অর্থাৎ, যদি এবং কেবল যদি মাইনাস x, দুই ও পাঁচের মধ্যে থাকে। চিহ্ন পরিবর্তন করলে, এটি x এর মাইনাস পাঁচ ও মাইনাস দুইয়ের মধ্যে থাকার সমতুল্য। সুতরাং মাইনাস A হলো খোলা ব্যবধি যার প্রান্ত মাইনাস পাঁচ ও মাইনাস দুই। চিত্রে, মাইনাস A হলো শূন্যের সাপেক্ষে A এর প্রতিসম।", "L": [["hyp", "A = (2, 5)"], ["sub", "x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5"], ["sub", "⟺ −5 &lt; x &lt; −2  (চিহ্ন পরিবর্তন)"], ["res", "−A = (−5, −2)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "আমরা মাইনাস A এর সুপ্রিমাম নির্ণয় করি। সংখ্যা মাইনাস দুই হলো মাইনাস A এর ঊর্ধ্বসীমা, কারণ ব্যবধির সব উপাদান মাইনাস দুইয়ের চেয়ে ছোট। এবং এটি ক্ষুদ্রতম ঊর্ধ্বসীমা। যদি u মাইনাস দুইয়ের চেয়ে ছোট কোনো ঊর্ধ্বসীমা হতো, তবে ব্যবধির যে উপাদানগুলো u ও মাইনাস দুইয়ের মধ্যে, এবং মাইনাস পাঁচ ও মাইনাস দুইয়ের মধ্যে আছে, সেগুলো u এর চেয়ে বড় হতো। তখন u ঊর্ধ্বসীমা হতো না। অতএব, মাইনাস A এর সুপ্রিমাম মাইনাস দুই। তাহলে মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যা দুই, যা A এর ইনফিমাম। সুতরাং A এর ইনফিমাম, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার সমান। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["sub", "−2 হলো (−5, −2) এর ঊর্ধ্বসীমা"], ["sub", "যদি  u &lt; −2 :  (−5, −2) তে u এর চেয়ে বড় উপাদান আছে ,  u সীমা নয়"], ["res", "sup(−A) = −2"], ["res", "inf A = − sup(−A) = 2"]], "pin": ["A=(2,5): −A=(−5,−2), sup(−A)=−2, inf A = 2 = −sup(−A)"]},
+
+{"title": "2) সাধারণ প্রমাণ", "sub": "প্রথমে: sup(−A) এর অস্তিত্ব", "clear": 1, "say": "এবার সাধারণ প্রমাণে আসি। সবার আগে যাচাই করতে হবে যে মাইনাস A এর সুপ্রিমাম আছে। এটি প্রশ্নে বলা নেই, কিন্তু প্রয়োজন। মাইনাস A অশূন্য, কারণ A অশূন্য, এবং কোনো উপাদান A তে থাকলে তার বিপরীত সংখ্যা মাইনাস A তে থাকে। তাছাড়া, যেহেতু A নিচে সীমাবদ্ধ, একটি নিম্নসীমা m শূন্য আছে। তাহলে m শূন্য, A এর প্রতিটি উপাদানের চেয়ে ছোট বা সমান, এবং চিহ্ন পরিবর্তন করে, A এর প্রতিটি উপাদানের বিপরীত সংখ্যা মাইনাস m শূন্যের চেয়ে ছোট বা সমান। অর্থাৎ, মাইনাস m শূন্য হলো মাইনাস A এর ঊর্ধ্বসীমা। সুপ্রিমাম স্বতঃসিদ্ধ অনুযায়ী, মাইনাস A এর সুপ্রিমাম আছে। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["hyp", "A ≠ ∅  ⇒  −A ≠ ∅"], ["hyp", "m₀ হলো A এর নিম্নসীমা:  m₀ ≤ a  ∀ a ∈ A"], ["sub", "চিহ্ন পরিবর্তন:  −a ≤ −m₀  ∀ a ∈ A"], ["sub", "−m₀ হলো −A এর ঊর্ধ্বসীমা"], ["res", "সুপ্রিমাম স্বতঃসিদ্ধ:  আছে  sup(−A) ∈ ℝ"]], "pin": ["−A ≠ ∅ এবং উপরে সীমাবদ্ধ ⇒ sup(−A) আছে"]},
+
+{"title": "ধাপ 1", "sub": "নিম্নসীমা", "clear": 1, "say": "ধাপ এক। আমরা দেখব যে মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যা A এর একটি নিম্নসীমা। A এর যেকোনো একটি উপাদান নিই। তাহলে তার বিপরীত সংখ্যা মাইনাস A তে আছে। সুপ্রিমামের সংজ্ঞা অনুযায়ী, সেই বিপরীত সংখ্যা মাইনাস A এর সুপ্রিমামের চেয়ে ছোট বা সমান। মাইনাস এক দিয়ে গুণ করে, অর্থাৎ চিহ্ন পরিবর্তন করে, উপাদানটি মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার চেয়ে বড় বা সমান। যেহেতু এটি A এর প্রতিটি উপাদানের জন্য সত্য, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যা A এর একটি নিম্নসীমা।", "L": [["goal", "−sup(−A) হলো A এর নিম্নসীমা"], ["hyp", "a ∈ A  ⇒  −a ∈ −A"], ["sub", "সুপ্রিমামের সংজ্ঞা:  −a ≤ sup(−A)"], ["sub", "× (−1) :  a ≥ −sup(−A)"], ["res", "−sup(−A) হলো A এর নিম্নসীমা"]], "pin": ["ধাপ 1: −sup(−A) হলো A এর নিম্নসীমা"]},
+
+{"title": "ধাপ 2", "sub": "সর্বোচ্চতা", "clear": 1, "say": "ধাপ দুই, সর্বোচ্চতা। আমরা দেখব যে A এর কোনো নিম্নসীমা মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার চেয়ে বড় নয়। ধরি, m হলো A এর যেকোনো একটি নিম্নসীমা। তাহলে m, A এর প্রতিটি উপাদানের চেয়ে ছোট বা সমান। মাইনাস এক দিয়ে গুণ করলে, A এর প্রতিটি উপাদানের বিপরীত সংখ্যা মাইনাস m এর চেয়ে ছোট বা সমান। যেহেতু মাইনাস A এর উপাদানগুলো ঠিক এই বিপরীত সংখ্যাগুলোই, এর অর্থ মাইনাস m হলো মাইনাস A এর ঊর্ধ্বসীমা।", "L": [["goal", "m যদি A এর নিম্নসীমা  ⇒  m ≤ −sup(−A)"], ["hyp", "m ≤ a   ∀ a ∈ A"], ["sub", "× (−1) :  −a ≤ −m   ∀ a ∈ A"], ["res", "−m হলো −A এর ঊর্ধ্বসীমা"]]},
+
+{"clear": 1, "say": "যেহেতু মাইনাস A এর সুপ্রিমাম হলো মাইনাস A এর ঊর্ধ্বসীমাগুলোর মধ্যে ক্ষুদ্রতম, এবং মাইনাস m একটি ঊর্ধ্বসীমা, তাই মাইনাস A এর সুপ্রিমাম মাইনাস m এর চেয়ে ছোট বা সমান। আবার মাইনাস এক দিয়ে গুণ করলে, m, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার চেয়ে ছোট বা সমান। অতএব, A এর কোনো নিম্নসীমা মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার চেয়ে বড় নয়। আমরা এটি বাঁ দিকে লিখে রাখি।", "L": [["hyp", "−m হলো −A এর ঊর্ধ্বসীমা"], ["sub", "সুপ্রিমামের সংজ্ঞা:  sup(−A) ≤ −m"], ["sub", "× (−1) :  m ≤ −sup(−A)"], ["res", "A এর কোনো নিম্নসীমা −sup(−A) এর চেয়ে বড় নয়"]], "pin": ["ধাপ 2: m যদি A এর নিম্নসীমা  ⇒  m ≤ −sup(−A)"]},
+
+{"title": "উপসংহার", "sub": "inf A = −sup(−A)", "clear": 1, "say": "উপসংহার। ধাপ এক থেকে, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যা A এর নিম্নসীমা। ধাপ দুই থেকে, এটি অন্য যেকোনো নিম্নসীমার চেয়ে বড় বা সমান। অতএব এটি A এর নিম্নসীমাগুলোর মধ্যে বৃহত্তম, অর্থাৎ A এর ইনফিমাম। সুতরাং A এর ইনফিমাম, মাইনাস A এর সুপ্রিমামের বিপরীত সংখ্যার সমান। উদাহরণে, A এর ইনফিমাম দুই, এবং মাইনাস A এর সুপ্রিমাম মাইনাস দুই, যার বিপরীত সংখ্যা দুই।", "L": [["sub", "ধাপ 1:  −sup(−A) হলো A এর নিম্নসীমা"], ["sub", "ধাপ 2:  এটি প্রতিটি নিম্নসীমার চেয়ে বড় বা সমান"], ["res", "−sup(−A) হলো A এর বৃহত্তম নিম্নসীমা"], ["res", "inf A = − sup(−A)"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="সুপ্রিমাম ও ইনফিমামের সম্পর্ক";$('sub').textContent="অনুশীলনী · বাস্তব সংখ্যা";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

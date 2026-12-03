@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hubungan antara supremum dan infimum</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Ingat</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Mulai</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Kecepatan <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode rekam (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"id-ID",
+"meta":{"nivel": 2, "titulo": "Hubungan antara supremum dan infimum", "enunciado": "Misalkan A himpunan bagian tak kosong dari bilangan real yang terbatas di bawah. Buktikan kesamaan berikut.", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["A ⊆ ℝ ,  A ≠ ∅ ,  A terbatas di bawah", "−A = { −a :  a ∈ A }"], "figura": "ultima"},
+"steps":[
+{"title": "Hubungan antara supremum dan infimum", "sub": "Latihan · Bilangan real", "clear": 1, "say": "Hubungan antara supremum dan infimum. Misalkan A himpunan bagian dari bilangan real, tak kosong dan terbatas di bawah. Kita definisikan himpunan minus A sebagai himpunan lawan dari unsur-unsur A. Kita harus membuktikan bahwa infimum dari A sama dengan minus supremum dari minus A. Pertama kita lihat sebuah contoh, lalu bukti umumnya.", "L": [["hyp", "A ⊆ ℝ ,  A ≠ ∅ ,  A terbatas di bawah"], ["hyp", "−A = { −a :  a ∈ A }"], ["goal", "inf A = − sup(−A)"], ["txt", "(1) Contoh   ·   (2) Bukti umum"]]},
+
+{"title": "1) Contoh", "sub": "A = (2, 5)", "clear": 1, "say": "Pertama, contohnya. Misalkan A adalah interval terbuka dengan ujung dua dan lima. Kita hitung minus A. Sebuah bilangan x ada di minus A jika dan hanya jika minus x ada di A. Artinya, jika dan hanya jika minus x ada di antara dua dan lima. Dengan mengubah tanda, ini setara dengan x ada di antara minus lima dan minus dua. Jadi minus A adalah interval terbuka dengan ujung minus lima dan minus dua. Pada gambar, minus A adalah cerminan A terhadap nol.", "L": [["hyp", "A = (2, 5)"], ["sub", "x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5"], ["sub", "⟺ −5 &lt; x &lt; −2  (perubahan tanda)"], ["res", "−A = (−5, −2)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "Kita hitung supremum dari minus A. Bilangan minus dua adalah batas atas dari minus A, karena semua unsur interval lebih kecil dari minus dua. Dan ini adalah batas atas terkecil. Jika u adalah batas atas yang lebih kecil dari minus dua, akan ada unsur-unsur interval, yaitu yang berada di antara u dan minus dua, serta di antara minus lima dan minus dua, yang lebih besar dari u. Maka u bukan batas atas. Jadi supremum dari minus A adalah minus dua. Maka minus supremum dari minus A adalah dua, yaitu infimum dari A. Jadi infimum dari A sama dengan minus supremum dari minus A. Kita catat di sebelah kiri.", "L": [["sub", "−2 adalah batas atas dari (−5, −2)"], ["sub", "Jika  u &lt; −2 :  ada unsur (−5, −2) yang lebih besar dari u ,  u bukan batas atas"], ["res", "sup(−A) = −2"], ["res", "inf A = − sup(−A) = 2"]], "pin": ["A=(2,5): −A=(−5,−2), sup(−A)=−2, inf A = 2 = −sup(−A)"]},
+
+{"title": "2) Bukti umum", "sub": "Awal: sup(−A) ada", "clear": 1, "say": "Kita beralih ke bukti umum. Sebelum itu, kita harus memeriksa bahwa supremum dari minus A ada. Ini tidak muncul dalam soal, tetapi diperlukan. Minus A tidak kosong, karena A tidak kosong, dan jika suatu unsur ada di A, lawannya ada di minus A. Selain itu, karena A terbatas di bawah, ada batas bawah m nol. Maka m nol lebih kecil dari atau sama dengan setiap unsur A, dan dengan perubahan tanda, lawan dari setiap unsur A lebih kecil dari atau sama dengan minus m nol. Artinya, minus m nol adalah batas atas dari minus A. Menurut aksioma supremum, supremum dari minus A ada. Kita catat di sebelah kiri.", "L": [["hyp", "A ≠ ∅  ⇒  −A ≠ ∅"], ["hyp", "m₀ batas bawah dari A :  m₀ ≤ a  ∀ a ∈ A"], ["sub", "perubahan tanda:  −a ≤ −m₀  ∀ a ∈ A"], ["sub", "−m₀ adalah batas atas dari −A"], ["res", "Aksioma supremum:  ada  sup(−A) ∈ ℝ"]], "pin": ["−A ≠ ∅ dan terbatas di atas ⇒ sup(−A) ada"]},
+
+{"title": "Langkah 1", "sub": "Batas bawah", "clear": 1, "say": "Langkah satu. Kita akan melihat bahwa minus supremum dari minus A adalah batas bawah dari A. Ambil sebarang unsur A. Maka lawannya ada di minus A. Menurut definisi supremum, lawan itu lebih kecil dari atau sama dengan supremum dari minus A. Dengan mengalikan dengan minus satu, artinya mengubah tanda, unsur itu lebih besar dari atau sama dengan minus supremum dari minus A. Karena ini berlaku untuk setiap unsur A, minus supremum dari minus A adalah batas bawah dari A.", "L": [["goal", "−sup(−A) adalah batas bawah dari A"], ["hyp", "a ∈ A  ⇒  −a ∈ −A"], ["sub", "definisi supremum:  −a ≤ sup(−A)"], ["sub", "× (−1) :  a ≥ −sup(−A)"], ["res", "−sup(−A) adalah batas bawah dari A"]], "pin": ["Langkah 1: −sup(−A) adalah batas bawah dari A"]},
+
+{"title": "Langkah 2", "sub": "Kemaksimalan", "clear": 1, "say": "Langkah dua, kemaksimalan. Kita akan melihat bahwa tidak ada batas bawah dari A yang lebih besar dari minus supremum dari minus A. Misalkan m sebarang batas bawah dari A. Maka m lebih kecil dari atau sama dengan setiap unsur A. Dengan mengalikan dengan minus satu, lawan dari setiap unsur A lebih kecil dari atau sama dengan minus m. Karena unsur-unsur minus A tepat adalah lawan-lawan itu, ini berarti minus m adalah batas atas dari minus A.", "L": [["goal", "m batas bawah dari A  ⇒  m ≤ −sup(−A)"], ["hyp", "m ≤ a   ∀ a ∈ A"], ["sub", "× (−1) :  −a ≤ −m   ∀ a ∈ A"], ["res", "−m adalah batas atas dari −A"]]},
+
+{"clear": 1, "say": "Karena supremum dari minus A adalah yang terkecil di antara batas atas dari minus A, dan minus m adalah batas atas, supremum dari minus A lebih kecil dari atau sama dengan minus m. Dengan mengalikan lagi dengan minus satu, m lebih kecil dari atau sama dengan minus supremum dari minus A. Jadi, tidak ada batas bawah dari A yang lebih besar dari minus supremum dari minus A. Kita catat di sebelah kiri.", "L": [["hyp", "−m adalah batas atas dari −A"], ["sub", "definisi supremum:  sup(−A) ≤ −m"], ["sub", "× (−1) :  m ≤ −sup(−A)"], ["res", "Tidak ada batas bawah dari A yang lebih besar dari −sup(−A)"]], "pin": ["Langkah 2: m batas bawah dari A  ⇒  m ≤ −sup(−A)"]},
+
+{"title": "Kesimpulan", "sub": "inf A = −sup(−A)", "clear": 1, "say": "Kesimpulan. Menurut langkah satu, minus supremum dari minus A adalah batas bawah dari A. Menurut langkah dua, ia lebih besar dari atau sama dengan setiap batas bawah lainnya. Jadi ia adalah batas bawah terbesar dari A, yaitu infimum dari A. Maka infimum dari A sama dengan minus supremum dari minus A. Dalam contoh, infimum dari A adalah dua, dan supremum dari minus A adalah minus dua, yang lawannya adalah dua.", "L": [["sub", "Langkah 1:  −sup(−A) adalah batas bawah dari A"], ["sub", "Langkah 2:  lebih besar dari atau sama dengan setiap batas bawah"], ["res", "−sup(−A) adalah batas bawah terbesar dari A"], ["res", "inf A = − sup(−A)"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' tambah ').replace(/⊙/g,' kali ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Ulangi'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Lanjutkan'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Jeda';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/ardi|andika|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Hubungan antara supremum dan infimum";$('sub').textContent="Latihan · Bilangan real";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

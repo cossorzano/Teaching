@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>上确界与下确界的关系</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "上确界与下确界的关系", "enunciado": "设 A 是实数集的非空子集，且有下界。证明下面的等式。", "tesis": "<span dir='ltr'>inf A = − sup(−A)</span>", "datos": ["A ⊆ ℝ ，  A ≠ ∅ ，  A 有下界", "−A = { −a :  a ∈ A }"], "figura": "ultima"},
+"steps":[
+{"title": "上确界与下确界的关系", "sub": "练习 · 实数", "clear": 1, "say": "上确界与下确界的关系。设 A 是实数集的一个子集，非空且有下界。我们把集合负 A 定义为 A 的元素的相反数所组成的集合。要证明：A 的下确界等于负 A 的上确界的相反数。我们先看一个例子，再看一般证明。", "L": [["hyp", "A ⊆ ℝ ，  A ≠ ∅ ，  A 有下界"], ["hyp", "−A = { −a :  a ∈ A }"], ["goal", "inf A = − sup(−A)"], ["txt", "(1) 例子   ·   (2) 一般证明"]]},
+
+{"title": "1) 例子", "sub": "A = (2, 5)", "clear": 1, "say": "先看例子。设 A 是端点为二和五的开区间。我们来求负 A。数 x 属于负 A，当且仅当负 x 属于 A。也就是说，当且仅当负 x 在二和五之间。变号以后，这等价于 x 在负五和负二之间。所以负 A 是端点为负五和负二的开区间。在图中，负 A 是 A 关于零的对称图形。", "L": [["hyp", "A = (2, 5)"], ["sub", "x ∈ −A ⟺ −x ∈ A ⟺ 2 &lt; −x &lt; 5"], ["sub", "⟺ −5 &lt; x &lt; −2  (变号)"], ["res", "−A = (−5, −2)"], ["txt", "<svg dir='ltr' viewBox='0 0 600 190' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='300' y1='15' x2='300' y2='175' stroke='#ff9f80' stroke-dasharray='5 5'/><line x1='10' y1='50' x2='590' y2='50' stroke='#9fb3aa' stroke-width='2'/><line x1='400' y1='50' x2='550' y2='50' stroke='#7be0a0' stroke-width='6'/><circle cx='400' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='550' cy='50' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='36' fill='#ffd166' font-size='22'>A</text><text x='400' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>2</text><text x='550' y='80' fill='#f1efe4' font-size='18' text-anchor='middle'>5</text><line x1='10' y1='135' x2='590' y2='135' stroke='#9fb3aa' stroke-width='2'/><line x1='50' y1='135' x2='200' y2='135' stroke='#7be0a0' stroke-width='6'/><circle cx='50' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><circle cx='200' cy='135' r='7' fill='#16231f' stroke='#7be0a0' stroke-width='3'/><text x='20' y='121' fill='#ffd166' font-size='22'>−A</text><text x='50' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−5</text><text x='200' y='165' fill='#f1efe4' font-size='18' text-anchor='middle'>−2</text></svg>"]]},
+
+{"clear": 1, "say": "我们求负 A 的上确界。数负二是负 A 的上界，因为区间的所有元素都小于负二。而且它是最小的上界。如果 u 是一个小于负二的上界，那么区间中位于 u 和负二之间，并且位于负五和负二之间的元素，就会大于 u。所以 u 就不是上界了。因此，负 A 的上确界是负二。于是，负 A 的上确界的相反数是二，这正是 A 的下确界。所以 A 的下确界等于负 A 的上确界的相反数。我们把它记在左边。", "L": [["sub", "−2 是 (−5, −2) 的上界"], ["sub", "若  u &lt; −2 ：  (−5, −2) 中有大于 u 的元素 ，  u 不是上界"], ["res", "sup(−A) = −2"], ["res", "inf A = − sup(−A) = 2"]], "pin": ["A=(2,5): −A=(−5,−2), sup(−A)=−2, inf A = 2 = −sup(−A)"]},
+
+{"title": "2) 一般证明", "sub": "准备：sup(−A) 存在", "clear": 1, "say": "现在来看一般证明。首先要验证负 A 的上确界存在。题目中没有提到这一点，但它是必要的。负 A 非空，因为 A 非空，而且如果一个元素属于 A，它的相反数就属于负 A。此外，因为 A 有下界，所以存在一个下界 m 零。那么 m 零小于或等于 A 的每一个元素，变号以后，A 的每一个元素的相反数都小于或等于负 m 零。也就是说，负 m 零是负 A 的上界。由上确界公理，负 A 的上确界存在。我们把它记在左边。", "L": [["hyp", "A ≠ ∅  ⇒  −A ≠ ∅"], ["hyp", "m₀ 是 A 的下界：  m₀ ≤ a  ∀ a ∈ A"], ["sub", "变号:  −a ≤ −m₀  ∀ a ∈ A"], ["sub", "−m₀ 是 −A 的上界"], ["res", "上确界公理：  存在  sup(−A) ∈ ℝ"]], "pin": ["−A ≠ ∅ 且有上界 ⇒ sup(−A) 存在"]},
+
+{"title": "第 1 步", "sub": "下界", "clear": 1, "say": "第一步。我们来证明，负 A 的上确界的相反数是 A 的下界。任取 A 的一个元素。那么它的相反数属于负 A。由上确界的定义，这个相反数小于或等于负 A 的上确界。乘以负一，也就是变号，这个元素大于或等于负 A 的上确界的相反数。因为这对 A 的每一个元素都成立，所以负 A 的上确界的相反数是 A 的下界。", "L": [["goal", "−sup(−A) 是 A 的下界"], ["hyp", "a ∈ A  ⇒  −a ∈ −A"], ["sub", "上确界的定义：  −a ≤ sup(−A)"], ["sub", "× (−1) :  a ≥ −sup(−A)"], ["res", "−sup(−A) 是 A 的下界"]], "pin": ["第 1 步: −sup(−A) 是 A 的下界"]},
+
+{"title": "第 2 步", "sub": "最大性", "clear": 1, "say": "第二步，最大性。我们来证明，A 的任何下界都不大于负 A 的上确界的相反数。设 m 是 A 的任意一个下界。那么 m 小于或等于 A 的每一个元素。乘以负一，A 的每一个元素的相反数都小于或等于负 m。因为负 A 的元素正是这些相反数，这说明负 m 是负 A 的上界。", "L": [["goal", "m 是 A 的下界  ⇒  m ≤ −sup(−A)"], ["hyp", "m ≤ a   ∀ a ∈ A"], ["sub", "× (−1) :  −a ≤ −m   ∀ a ∈ A"], ["res", "−m 是 −A 的上界"]]},
+
+{"clear": 1, "say": "因为负 A 的上确界是负 A 的上界中最小的一个，而负 m 是一个上界，所以负 A 的上确界小于或等于负 m。再乘以负一，m 小于或等于负 A 的上确界的相反数。因此，A 的任何下界都不大于负 A 的上确界的相反数。我们把它记在左边。", "L": [["hyp", "−m 是 −A 的上界"], ["sub", "上确界的定义：  sup(−A) ≤ −m"], ["sub", "× (−1) :  m ≤ −sup(−A)"], ["res", "A 的任何下界都不大于 −sup(−A)"]], "pin": ["第 2 步: m 是 A 的下界  ⇒  m ≤ −sup(−A)"]},
+
+{"title": "结论", "sub": "inf A = −sup(−A)", "clear": 1, "say": "结论。由第一步，负 A 的上确界的相反数是 A 的下界。由第二步，它大于或等于任何其他下界。因此它是 A 的下界中最大的一个，也就是 A 的下确界。所以 A 的下确界等于负 A 的上确界的相反数。在例子中，A 的下确界是二，而负 A 的上确界是负二，它的相反数是二。", "L": [["sub", "第 1 步:  −sup(−A) 是 A 的下界"], ["sub", "第 2 步:  它大于或等于每一个下界"], ["res", "−sup(−A) 是 A 的最大下界"], ["res", "inf A = − sup(−A)"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="上确界与下确界的关系";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
