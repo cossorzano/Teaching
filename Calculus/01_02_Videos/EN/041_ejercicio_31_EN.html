@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archimedes' theorem</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 2, "titulo": "Archimedes' theorem", "enunciado": "Let a and b be two real numbers, with a greater than zero. Prove that there exists a natural number n satisfying the following inequality.", "tesis": "<span dir='ltr'>n · a &gt; b</span>", "datos": ["a, b ∈ ℝ ,   a &gt; 0"]},
+"steps":[
+{"title": "Archimedes' theorem", "sub": "Exercise · Real numbers", "clear": 1, "say": "Archimedes' theorem. We have to prove that for any real numbers a and b, with a greater than zero, there exists a natural number n such that n times a is greater than b. We will do it by contradiction, in three steps. First, the contrary assumption. Second, the existence of a supremum. Third, the contradiction.", "L": [["hyp", "a, b ∈ ℝ ,   a &gt; 0"], ["goal", "There exists  n ∈ ℕ :  n · a &gt; b"], ["txt", "By contradiction"], ["txt", "Step 1: contrary assumption  ·  Step 2: supremum  ·  Step 3: contradiction"]]},
+
+{"title": "Step 1: contrary assumption", "sub": "Proof by contradiction", "clear": 1, "say": "Step one, the contrary assumption. Suppose, for the sake of contradiction, that there is no natural number n with n times a greater than b. By trichotomy, this means that n times a is less than or equal to b, for every natural number n.", "L": [["hyp", "a &gt; 0"], ["sub", "Suppose there is NO  n ∈ ℕ :  n · a &gt; b"], ["res", "n · a ≤ b   for all n ∈ ℕ   (trichotomy)"]], "pin": ["Assumption:  n·a ≤ b  ∀ n ∈ ℕ"]},
+
+{"clear": 1, "say": "We consider the set capital A formed by the numbers n times a, with n natural. By the assumption, b is greater than or equal to every element of A. That is, A is bounded above by b. Moreover, A is not empty, because one is a natural number, and so one times a, which is a, belongs to A. This is needed in order to apply the supremum axiom. We note it down on the left.", "L": [["sub", "A = { n · a :  n ∈ ℕ }"], ["res", "n · a ≤ b  ∀ n ∈ ℕ  ⇒  A bounded above by b"], ["res", "A ≠ ∅ :   1 · a = a ∈ A"]], "pin": ["A = { n·a : n ∈ ℕ } ≠ ∅, bounded above by b"]},
+
+{"title": "Step 2: existence of the supremum", "sub": "Supremum axiom", "clear": 1, "say": "Step two, existence of the supremum. A is a subset of the real numbers, nonempty and bounded above. By the supremum axiom, there exists s equal to the supremum of A.", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅ ,  A bounded above"], ["sub", "Supremum axiom:"], ["res", "there exists  s = sup A"]], "pin": ["There exists s = sup A"]},
+
+{"title": "Step 3: contradiction", "sub": "s − a is not an upper bound", "clear": 1, "say": "Step three, the contradiction. Since s is the supremum of A, it is the least upper bound, so no number strictly less than s is an upper bound of A. Since a is greater than zero, s minus a is less than s. Therefore s minus a is not an upper bound of A. Not being an upper bound means that some element of A exceeds it. So there exists a natural number n such that n times a is greater than s minus a.", "L": [["hyp", "s = sup A :  no number less than s is an upper bound of A"], ["sub", "a &gt; 0  ⇒  s − a &lt; s"], ["sub", "s − a is not an upper bound of A"], ["res", "There exists  n ∈ ℕ :   n · a &gt; s − a"]]},
+
+{"clear": 1, "say": "We add a to both sides of the inequality. On the left, n times a plus a is n plus one, times a, by distributivity. On the right, s minus a plus a is s. We get n plus one, times a, greater than s. But n plus one is a natural number, so n plus one times a is an element of A. Then we have an element of A greater than s, and this contradicts the fact that s is an upper bound of A. We note it down on the left.", "L": [["hyp", "n · a &gt; s − a"], ["sub", "Adding a :   n · a + a = (n + 1) · a    (distributivity)"], ["res", "(n + 1) · a &gt; s"], ["sub", "n + 1 ∈ ℕ  ⇒  (n + 1) · a ∈ A"], ["warn", "Contradiction: s is an upper bound of A"]], "pin": ["n·a > s−a ⇒ (n+1)·a > s ,  (n+1)·a ∈ A :  contradiction"]},
+
+{"title": "Conclusion", "sub": "Archimedes' theorem", "clear": 1, "say": "Conclusion. The contradiction shows that the initial assumption is false. Therefore there exists a natural number n such that n times a is greater than b. This proves Archimedes' theorem.", "L": [["sub", "The assumption  n · a ≤ b  ∀ n  is false"], ["res", "There exists  n ∈ ℕ :  n · a &gt; b"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Archimedes' theorem";$('sub').textContent="Exercise · Real numbers";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

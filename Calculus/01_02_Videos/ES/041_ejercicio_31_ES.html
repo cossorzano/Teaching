@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teorema de Arquímedes</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Recuerda</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Empezar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidad <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo grabación (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"es-ES",
+"meta":{"nivel": 2, "titulo": "Teorema de Arquímedes", "enunciado": "Sean a y b dos números reales, con a mayor que cero. Demostrar que existe un número natural n que cumple la siguiente desigualdad.", "tesis": "<span dir='ltr'>n · a &gt; b</span>", "datos": ["a, b ∈ ℝ ,   a &gt; 0"]},
+"steps":[
+{"title": "Teorema de Arquímedes", "sub": "Ejercicio · Números reales", "clear": 1, "say": "Teorema de Arquímedes. Hay que demostrar que para cualesquiera números reales a y b, con a mayor que cero, existe un número natural n tal que n por a es mayor que b. Lo haremos por reducción al absurdo, en tres pasos. Primero, la suposición contraria. Segundo, la existencia de un supremo. Tercero, la contradicción.", "L": [["hyp", "a, b ∈ ℝ ,   a &gt; 0"], ["goal", "Existe  n ∈ ℕ :  n · a &gt; b"], ["txt", "Por reducción al absurdo"], ["txt", "Paso 1: suposición contraria  ·  Paso 2: supremo  ·  Paso 3: contradicción"]]},
+
+{"title": "Paso 1: suposición contraria", "sub": "Reducción al absurdo", "clear": 1, "say": "Paso uno, la suposición contraria. Supongamos, por reducción al absurdo, que no existe ningún número natural n con n por a mayor que b. Por la tricotomía, esto significa que n por a es menor o igual que b, para todo n natural.", "L": [["hyp", "a &gt; 0"], ["sub", "Supongamos que NO existe  n ∈ ℕ :  n · a &gt; b"], ["res", "n · a ≤ b   para todo n ∈ ℕ   (tricotomía)"]], "pin": ["Suposición: n·a ≤ b  ∀ n ∈ ℕ"]},
+
+{"clear": 1, "say": "Consideramos el conjunto A formado por los números n por a, con n natural. Por la suposición, b es mayor o igual que todos los elementos de A. Es decir, A está acotado superiormente por b. Además, A no es vacío, porque uno es un número natural, y por tanto uno por a, que es a, está en A. Esto hace falta para poder aplicar el axioma del supremo. Lo anotamos a la izquierda.", "L": [["sub", "A = { n · a :  n ∈ ℕ }"], ["res", "n · a ≤ b  ∀ n ∈ ℕ  ⇒  A acotado superiormente por b"], ["res", "A ≠ ∅ :   1 · a = a ∈ A"]], "pin": ["A = { n·a : n ∈ ℕ } ≠ ∅, acotado superiormente por b"]},
+
+{"title": "Paso 2: existencia del supremo", "sub": "Axioma del supremo", "clear": 1, "say": "Paso dos, existencia del supremo. A es un subconjunto de los números reales, no vacío y acotado superiormente. Por el axioma del supremo, existe s igual al supremo de A.", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅ ,  A acotado superiormente"], ["sub", "Axioma del supremo:"], ["res", "existe  s = sup A"]], "pin": ["Existe s = sup A"]},
+
+{"title": "Paso 3: contradicción", "sub": "s − a no es cota superior", "clear": 1, "say": "Paso tres, la contradicción. Como s es el supremo de A, es la menor cota superior, luego ningún número estrictamente menor que s es cota superior de A. Como a es mayor que cero, s menos a es menor que s. Por tanto s menos a no es cota superior de A. Que no sea cota superior significa que algún elemento de A lo supera. Luego existe un natural n tal que n por a es mayor que s menos a.", "L": [["hyp", "s = sup A :  ningún número menor que s es cota superior de A"], ["sub", "a &gt; 0  ⇒  s − a &lt; s"], ["sub", "s − a no es cota superior de A"], ["res", "existe  n ∈ ℕ :   n · a &gt; s − a"]]},
+
+{"clear": 1, "say": "Sumamos a en ambos lados de la desigualdad. A la izquierda, n por a más a es n más uno, por a, por la distributividad. A la derecha, s menos a más a es s. Queda n más uno, por a, mayor que s. Pero n más uno es un número natural, luego n más uno por a es un elemento de A. Entonces tenemos un elemento de A mayor que s, y esto contradice que s sea cota superior de A. Lo anotamos a la izquierda.", "L": [["hyp", "n · a &gt; s − a"], ["sub", "Sumando a :   n · a + a = (n + 1) · a    (distributividad)"], ["res", "(n + 1) · a &gt; s"], ["sub", "n + 1 ∈ ℕ  ⇒  (n + 1) · a ∈ A"], ["warn", "Contradicción: s es cota superior de A"]], "pin": ["n·a > s−a ⇒ (n+1)·a > s ,  (n+1)·a ∈ A :  contradicción"]},
+
+{"title": "Conclusión", "sub": "Teorema de Arquímedes", "clear": 1, "say": "Conclusión. La contradicción muestra que la suposición inicial es falsa. Por tanto existe un número natural n tal que n por a es mayor que b. Esto prueba el teorema de Arquímedes.", "L": [["sub", "La suposición  n · a ≤ b  ∀ n  es falsa"], ["res", "Existe  n ∈ ℕ :  n · a &gt; b"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' más ').replace(/⊙/g,' por ').replace(/∼/g,' complementario de ').replace(/≤/g,' menor o igual que ').replace(/[()]/g,', ').replace(/\b1\b/g,' uno ').replace(/\b0\b/g,' cero ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pablo|jorge|diego|enrique|miguel|alvaro|álvaro|male|google español$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent='Teorema de Arquímedes';$('sub').textContent='Ejercicio · Cálculo';
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

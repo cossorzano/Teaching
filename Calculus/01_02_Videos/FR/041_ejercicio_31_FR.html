@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Théorème d'Archimède</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>À retenir</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Commencer</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Vitesse <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode enregistrement (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"fr-FR",
+"meta":{"nivel": 2, "titulo": "Théorème d'Archimède", "enunciado": "Soient a et b deux nombres réels, avec a strictement positif. Démontrer qu'il existe un entier naturel n vérifiant l'inégalité suivante.", "tesis": "<span dir='ltr'>n · a &gt; b</span>", "datos": ["a, b ∈ ℝ ,   a &gt; 0"]},
+"steps":[
+{"title": "Théorème d'Archimède", "sub": "Exercice · Nombres réels", "clear": 1, "say": "Théorème d'Archimède. Il faut démontrer que, pour tous nombres réels a et b, avec a strictement positif, il existe un entier naturel n tel que n fois a soit strictement supérieur à b. Nous allons raisonner par l'absurde, en trois étapes. D'abord, l'hypothèse contraire. Ensuite, l'existence d'une borne supérieure. Enfin, la contradiction.", "L": [["hyp", "a, b ∈ ℝ ,   a &gt; 0"], ["goal", "Il existe  n ∈ ℕ :  n · a &gt; b"], ["txt", "Par l'absurde"], ["txt", "Étape 1 : hypothèse contraire  ·  Étape 2 : borne sup  ·  Étape 3 : contradiction"]]},
+
+{"title": "Étape 1 : hypothèse contraire", "sub": "Raisonnement par l'absurde", "clear": 1, "say": "Étape un, l'hypothèse contraire. Supposons, par l'absurde, qu'il n'existe aucun entier naturel n tel que n fois a soit strictement supérieur à b. Par la trichotomie, cela signifie que n fois a est inférieur ou égal à b, pour tout entier naturel n.", "L": [["hyp", "a &gt; 0"], ["sub", "Supposons qu'il n'existe PAS  n ∈ ℕ :  n · a &gt; b"], ["res", "n · a ≤ b   pour tout n ∈ ℕ   (trichotomie)"]], "pin": ["Hypothèse :  n·a ≤ b  ∀ n ∈ ℕ"]},
+
+{"clear": 1, "say": "On considère l'ensemble grand A formé des nombres n fois a, avec n entier naturel. D'après l'hypothèse, b est supérieur ou égal à tous les éléments de A. Autrement dit, A est majoré par b. De plus, A n'est pas vide, car un est un entier naturel, donc un fois a, c'est-à-dire a, appartient à A. C'est nécessaire pour pouvoir appliquer l'axiome de la borne supérieure. On le note à gauche.", "L": [["sub", "A = { n · a :  n ∈ ℕ }"], ["res", "n · a ≤ b  ∀ n ∈ ℕ  ⇒  A majoré par b"], ["res", "A ≠ ∅ :   1 · a = a ∈ A"]], "pin": ["A = { n·a : n ∈ ℕ } ≠ ∅, majoré par b"]},
+
+{"title": "Étape 2 : existence de la borne supérieure", "sub": "Axiome de la borne supérieure", "clear": 1, "say": "Étape deux, existence de la borne supérieure. A est une partie des nombres réels, non vide et majorée. D'après l'axiome de la borne supérieure, il existe s égal à la borne supérieure de A.", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅ ,  A majoré"], ["sub", "Axiome de la borne supérieure:"], ["res", "il existe  s = sup A"]], "pin": ["Il existe s = sup A"]},
+
+{"title": "Étape 3 : contradiction", "sub": "s − a n'est pas un majorant", "clear": 1, "say": "Étape trois, la contradiction. Comme s est la borne supérieure de A, c'est le plus petit majorant, donc aucun nombre strictement inférieur à s n'est un majorant de A. Comme a est strictement positif, s moins a est strictement inférieur à s. Par conséquent, s moins a n'est pas un majorant de A. Ne pas être un majorant signifie qu'un élément de A le dépasse. Il existe donc un entier naturel n tel que n fois a soit strictement supérieur à s moins a.", "L": [["hyp", "s = sup A :  aucun nombre inférieur à s n'est un majorant de A"], ["sub", "a &gt; 0  ⇒  s − a &lt; s"], ["sub", "s − a n'est pas un majorant de A"], ["res", "Il existe  n ∈ ℕ :   n · a &gt; s − a"]]},
+
+{"clear": 1, "say": "On ajoute a aux deux membres de l'inégalité. À gauche, n fois a plus a vaut n plus un, fois a, par distributivité. À droite, s moins a plus a vaut s. On obtient n plus un, fois a, strictement supérieur à s. Mais n plus un est un entier naturel, donc n plus un fois a est un élément de A. On a alors un élément de A strictement supérieur à s, ce qui contredit le fait que s soit un majorant de A. On le note à gauche.", "L": [["hyp", "n · a &gt; s − a"], ["sub", "En ajoutant a :   n · a + a = (n + 1) · a    (distributivité)"], ["res", "(n + 1) · a &gt; s"], ["sub", "n + 1 ∈ ℕ  ⇒  (n + 1) · a ∈ A"], ["warn", "Contradiction : s est un majorant de A"]], "pin": ["n·a > s−a ⇒ (n+1)·a > s ,  (n+1)·a ∈ A :  contradiction"]},
+
+{"title": "Conclusion", "sub": "Théorème d'Archimède", "clear": 1, "say": "Conclusion. La contradiction montre que l'hypothèse de départ est fausse. Il existe donc un entier naturel n tel que n fois a soit strictement supérieur à b. Cela démontre le théorème d'Archimède.", "L": [["sub", "L'hypothèse  n · a ≤ b  ∀ n  est fausse"], ["res", "Il existe  n ∈ ℕ :  n · a &gt; b"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' fois ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Rejouer'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Reprendre'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/henri|paul|claude|remy|rémy|male|google français$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Théorème d'Archimède";$('sub').textContent="Exercice · Nombres réels";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

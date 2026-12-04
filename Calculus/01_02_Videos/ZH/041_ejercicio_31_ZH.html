@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿基米德定理</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "阿基米德定理", "enunciado": "设 a 和 b 是两个实数，且 a 大于零。证明存在自然数 n 满足下面的不等式。", "tesis": "<span dir='ltr'>n · a &gt; b</span>", "datos": ["a, b ∈ ℝ ,   a &gt; 0"]},
+"steps":[
+{"title": "阿基米德定理", "sub": "练习 · 实数", "clear": 1, "say": "阿基米德定理。我们要证明：对任意实数 a 和 b，只要 a 大于零，就存在自然数 n，使得 n 乘以 a 大于 b。我们用反证法，分三步来证明。第一，反设。第二，上确界的存在性。第三，导出矛盾。", "L": [["hyp", "a, b ∈ ℝ ,   a &gt; 0"], ["goal", "存在  n ∈ ℕ :  n · a &gt; b"], ["txt", "用反证法"], ["txt", "第一步：反设  ·  第二步：上确界  ·  第三步：矛盾"]]},
+
+{"title": "第一步：反设", "sub": "反证法", "clear": 1, "say": "第一步，反设。用反证法，假设不存在自然数 n 使得 n 乘以 a 大于 b。由三歧性，这意味着对所有自然数 n，n 乘以 a 都小于或等于 b。", "L": [["hyp", "a &gt; 0"], ["sub", "假设不存在  n ∈ ℕ :  n · a &gt; b"], ["res", "n · a ≤ b   对所有 n ∈ ℕ   (三歧性)"]], "pin": ["假设：  n·a ≤ b  ∀ n ∈ ℕ"]},
+
+{"clear": 1, "say": "考虑由所有 n 乘以 a 组成的集合，大写 A，其中 n 是自然数。由假设，b 大于或等于 A 的所有元素。也就是说，A 以 b 为上界。另外，A 不是空集，因为一是自然数，所以一乘以 a，也就是 a，属于 A。这一点是应用上确界公理所必需的。我们把它记在左边。", "L": [["sub", "A = { n · a :  n ∈ ℕ }"], ["res", "n · a ≤ b  ∀ n ∈ ℕ  ⇒  A 以 b 为上界"], ["res", "A ≠ ∅ :   1 · a = a ∈ A"]], "pin": ["A = { n·a : n ∈ ℕ } ≠ ∅，以 b 为上界"]},
+
+{"title": "第二步：上确界的存在性", "sub": "上确界公理", "clear": 1, "say": "第二步，上确界的存在性。A 是实数集的子集，非空且有上界。由上确界公理，存在 s 等于 A 的上确界。", "L": [["hyp", "A ⊂ ℝ ,  A ≠ ∅ ,  A 有上界"], ["sub", "上确界公理:"], ["res", "存在  s = sup A"]], "pin": ["存在 s = sup A"]},
+
+{"title": "第三步：矛盾", "sub": "s − a 不是上界", "clear": 1, "say": "第三步，导出矛盾。因为 s 是 A 的上确界，也就是最小上界，所以任何严格小于 s 的数都不是 A 的上界。因为 a 大于零，s 减 a 小于 s。所以 s 减 a 不是 A 的上界。不是上界，意味着 A 中有某个元素比它大。于是存在自然数 n，使得 n 乘以 a 大于 s 减 a。", "L": [["hyp", "s = sup A :  小于 s 的数都不是 A 的上界"], ["sub", "a &gt; 0  ⇒  s − a &lt; s"], ["sub", "s − a 不是 A 的上界"], ["res", "存在  n ∈ ℕ :   n · a &gt; s − a"]]},
+
+{"clear": 1, "say": "在不等式两边同时加上 a。左边，n 乘以 a 加 a，由分配律等于 n 加一的和乘以 a。右边，s 减 a 加 a 等于 s。于是 n 加一的和乘以 a 大于 s。但 n 加一是自然数，所以 n 加一的和乘以 a 是 A 的元素。这样我们得到了 A 中一个大于 s 的元素，这与 s 是 A 的上界相矛盾。我们把它记在左边。", "L": [["hyp", "n · a &gt; s − a"], ["sub", "两边加 a :   n · a + a = (n + 1) · a    (分配律)"], ["res", "(n + 1) · a &gt; s"], ["sub", "n + 1 ∈ ℕ  ⇒  (n + 1) · a ∈ A"], ["warn", "矛盾：s 是 A 的上界"]], "pin": ["n·a > s−a ⇒ (n+1)·a > s ,  (n+1)·a ∈ A :  矛盾"]},
+
+{"title": "结论", "sub": "阿基米德定理", "clear": 1, "say": "结论。这个矛盾说明最初的假设不成立。因此存在自然数 n，使得 n 乘以 a 大于 b。这就证明了阿基米德定理。", "L": [["sub", "假设  n · a ≤ b  ∀ n  不成立"], ["res", "存在  n ∈ ℕ :  n · a &gt; b"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="阿基米德定理";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
