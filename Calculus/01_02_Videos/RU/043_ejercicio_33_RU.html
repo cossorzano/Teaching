@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Плотность ℚ в ℝ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Запомним</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Начать</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Скорость <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Режим записи (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ru-RU",
+"meta":{"nivel": 2, "titulo": "Плотность ℚ в ℝ", "enunciado": "Пусть a и b — действительные числа, причём a меньше b. Доказать, что существует рациональное число q, удовлетворяющее следующему неравенству.", "tesis": "<span dir='ltr'>a &lt; q &lt; b</span>", "datos": ["a, b ∈ ℝ ,   a &lt; b"]},
+"steps":[
+{"title": "Плотность ℚ в ℝ", "sub": "Упражнение · Действительные числа", "clear": 1, "say": "Плотность рациональных чисел в действительных числах. Нужно доказать, что для любых действительных чисел а и бэ, где а меньше бэ, существует рациональное число ку, такое что а меньше ку, а ку меньше бэ. Идея в том, чтобы построить ку как целое число, делённое на эн, где эн достаточно велико, чтобы числа, кратные единице, делённой на эн, не перескочили через интервал.", "L": [["hyp", "a, b ∈ ℝ ,   a &lt; b"], ["goal", "Существует  q ∈ ℚ :   a &lt; q &lt; b"]]},
+
+{"title": "Шаг 1: выбор n", "sub": "1/n меньше b − a", "clear": 1, "say": "Пусть а меньше бэ, и пусть эпсилон равно бэ минус а, что больше нуля. Выберем натуральное число эн, такое что единица, делённая на эн, меньше, чем эпсилон, то есть меньше, чем бэ минус а. Назовём это неравенством один. Запишем это слева.", "L": [["hyp", "a &lt; b"], ["sub", "ε = b − a &gt; 0"], ["res", "n ∈ ℕ :   1/n &lt; ε = b − a        (1)"]], "pin": ["n ∈ ℕ :  1/n &lt; b − a      (1)"]},
+
+{"title": "Шаг 2: оценка x = n·a", "sub": "Архимед", "clear": 1, "say": "Рассмотрим число икс, равное эн, умноженному на а. По теореме Архимеда существует натуральное число эм, большее модуля икс. В частности, икс лежит между минус эм и эм.", "L": [["sub", "x = n · a"], ["sub", "Архимед:  существует  m ∈ ℕ :   m &gt; |x|"], ["res", "−m &lt; x &lt; m"]]},
+
+{"title": "Шаг 3: множество S", "sub": "Целые числа, не превосходящие x", "clear": 1, "say": "Пусть эс, множество целых чисел зэт, меньших или равных икс. Это множество непусто, потому что минус эм, целое число, меньшее икс, значит, минус эм принадлежит множеству. Кроме того, множество ограничено сверху, например числом эм, так как каждое зэт из множества меньше или равно икс, а икс меньше эм. Непустое ограниченное сверху подмножество целых чисел имеет максимум.", "L": [["sub", "S = { z ∈ ℤ :  z ≤ x }"], ["sub", "S ≠ ∅ :   −m ∈ ℤ ,  −m &lt; x  ⇒  −m ∈ S"], ["sub", "S ограничено сверху:  z ≤ x &lt; m  ∀ z ∈ S"], ["res", "S ⊂ ℤ ,  S ≠ ∅ ,  ограничено сверху ⇒ у S есть максимум"]]},
+
+{"title": "Шаг 4: максимум k", "sub": "k ≤ na < k + 1", "clear": 1, "say": "Пусть ка, максимум множества эс. Это целое число, и так как оно лежит в множестве, ка меньше или равно икс. С другой стороны, ка плюс один, целое число, большее ка, поэтому оно не лежит в множестве, ведь ка, максимум. То, что оно не лежит в множестве, означает, что неверно, что ка плюс один меньше или равно икс. По трихотомии, икс меньше, чем ка плюс один. Итак, ка меньше или равно икс, а икс меньше, чем ка плюс один. Так как икс равно эн, умноженному на а, получаем: ка меньше или равно эн, умноженному на а, а это меньше, чем ка плюс один. Назовём это неравенством два. Запишем это слева.", "L": [["sub", "k = max S ∈ ℤ ,   k ≤ x"], ["sub", "k + 1 ∉ S  (k — максимум) :  неверно, что  k + 1 ≤ x"], ["sub", "Трихотомия:  x &lt; k + 1"], ["res", "k ≤ x &lt; k + 1 ,   то есть   k ≤ na &lt; k + 1        (2)"]], "pin": ["k ∈ ℤ :  k ≤ na &lt; k+1      (2)"]},
+
+{"title": "Шаг 5: оценка k + 1", "sub": "na < k + 1 ≤ na + 1", "clear": 1, "say": "Из неравенства два, эн, умноженное на а, меньше, чем ка плюс один. А так как ка меньше или равно эн, умноженному на а, прибавляя единицу, получаем, что ка плюс один меньше или равно эн, умноженному на а, плюс один. Объединяя оба, эн, умноженное на а, меньше, чем ка плюс один, а это меньше или равно эн, умноженному на а, плюс один.", "L": [["hyp", "k ≤ na &lt; k + 1        (2)"], ["sub", "na &lt; k + 1"], ["sub", "k ≤ na  ⇒  k + 1 ≤ na + 1"], ["res", "na &lt; k + 1 ≤ na + 1"]]},
+
+{"title": "Шаг 6: деление на n", "sub": "a < (k+1)/n ≤ a + 1/n", "clear": 1, "say": "Делим на эн, которое больше нуля, поэтому знаки неравенств сохраняются. Получаем: а меньше, чем ка плюс один, делённое на эн, а это меньше или равно а плюс единица, делённая на эн. Назовём это неравенством три. Запишем это слева.", "L": [["hyp", "na &lt; k + 1 ≤ na + 1"], ["sub", "Деля на  n &gt; 0 :"], ["res", "a &lt; (k + 1)/n ≤ a + 1/n        (3)"]], "pin": ["a &lt; (k+1)/n ≤ a + 1/n      (3)"]},
+
+{"title": "Шаг 7: рациональное q", "sub": "q = (k + 1)/n", "clear": 1, "say": "Положим ку равным ка плюс один, делённому на эн. Это частное целого числа и натурального, поэтому ку, рациональное число. По неравенству один, а плюс единица, делённая на эн, меньше, чем а плюс, бэ минус а, то есть меньше бэ. Вместе с неравенством три получаем, что ку меньше бэ. А по неравенству три, а меньше ку. Объединяя, а меньше ку, а ку меньше бэ.", "L": [["sub", "q = (k + 1)/n ∈ ℚ"], ["sub", "(1):  a + 1/n &lt; a + (b − a) = b"], ["sub", "(3):  q ≤ a + 1/n &lt; b   ⇒   q &lt; b"], ["sub", "(3):  a &lt; q"], ["res", "a &lt; q &lt; b"]]},
+
+{"title": "Вывод", "sub": "ℚ плотно в ℝ", "clear": 1, "say": "Вывод. Между двумя действительными числами а и бэ, где а меньше бэ, всегда найдётся рациональное число ку, такое что а меньше ку, а ку меньше бэ. Иными словами, рациональные числа плотны в действительных.", "L": [["res", "∀ a, b ∈ ℝ ,  a &lt; b :   ∃ q ∈ ℚ ,   a &lt; q &lt; b"], ["txt", "ℚ плотно в ℝ"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' плюс ').replace(/⊙/g,' умножить на ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Повторить'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Продолжить'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Пауза';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/dmitry|pavel|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Плотность ℚ в ℝ";$('sub').textContent="Упражнение · Действительные числа";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

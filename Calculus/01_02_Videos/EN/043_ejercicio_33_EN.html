@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Density of ℚ in ℝ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 2, "titulo": "Density of ℚ in ℝ", "enunciado": "Let a and b be two real numbers, with a less than b. Prove that there exists a rational number q satisfying the following inequality.", "tesis": "<span dir='ltr'>a &lt; q &lt; b</span>", "datos": ["a, b ∈ ℝ ,   a &lt; b"]},
+"steps":[
+{"title": "Density of ℚ in ℝ", "sub": "Exercise · Real numbers", "clear": 1, "say": "Density of the rational numbers in the real numbers. We have to prove that for any real numbers a and b, with a less than b, there exists a rational number q such that a is less than q, which is less than b. The idea is to build q as an integer divided by n, with n large enough so that the multiples of one over n do not skip the interval.", "L": [["hyp", "a, b ∈ ℝ ,   a &lt; b"], ["goal", "There exists  q ∈ ℚ :   a &lt; q &lt; b"]]},
+
+{"title": "Step 1: choose n", "sub": "1/n less than b − a", "clear": 1, "say": "Let a be less than b, and let epsilon be b minus a, which is greater than zero. We choose a natural number n such that one over n is less than epsilon, that is, less than b minus a. We call this inequality one. We note it down on the left.", "L": [["hyp", "a &lt; b"], ["sub", "ε = b − a &gt; 0"], ["res", "n ∈ ℕ :   1/n &lt; ε = b − a        (1)"]], "pin": ["n ∈ ℕ :  1/n &lt; b − a      (1)"]},
+
+{"title": "Step 2: bound x = n·a", "sub": "Archimedes", "clear": 1, "say": "We consider the number x equal to n times a. By Archimedes' theorem, there exists a natural number m greater than the absolute value of x. In particular, x lies between minus m and m.", "L": [["sub", "x = n · a"], ["sub", "Archimedes:  there exists  m ∈ ℕ :   m &gt; |x|"], ["res", "−m &lt; x &lt; m"]]},
+
+{"title": "Step 3: the set S", "sub": "Integers less than or equal to x", "clear": 1, "say": "Let S be the set of integers z less than or equal to x. S is not empty, because minus m is an integer and it is less than x, so minus m belongs to S. Moreover, S is bounded above, for example by m, since every z in S is less than or equal to x, which is less than m. A subset of the integers that is nonempty and bounded above has a maximum.", "L": [["sub", "S = { z ∈ ℤ :  z ≤ x }"], ["sub", "S ≠ ∅ :   −m ∈ ℤ ,  −m &lt; x  ⇒  −m ∈ S"], ["sub", "S bounded above:  z ≤ x &lt; m  ∀ z ∈ S"], ["res", "S ⊂ ℤ ,  S ≠ ∅ ,  bounded above ⇒ S has a maximum"]]},
+
+{"title": "Step 4: the maximum k", "sub": "k ≤ na < k + 1", "clear": 1, "say": "Let k be the maximum of S. It is an integer, and since it belongs to S, k is less than or equal to x. On the other hand, k plus one is an integer greater than k, so it is not in S, because k is the maximum. Not being in S means that k plus one less than or equal to x does not hold. By trichotomy, x is less than k plus one. In short, k is less than or equal to x, which is less than k plus one. Since x is n times a, this says k is less than or equal to n times a, which is less than k plus one. We call this inequality two. We note it down on the left.", "L": [["sub", "k = max S ∈ ℤ ,   k ≤ x"], ["sub", "k + 1 ∉ S  (k is the maximum) :  k + 1 ≤ x  does not hold"], ["sub", "Trichotomy:  x &lt; k + 1"], ["res", "k ≤ x &lt; k + 1 ,   that is   k ≤ na &lt; k + 1        (2)"]], "pin": ["k ∈ ℤ :  k ≤ na &lt; k+1      (2)"]},
+
+{"title": "Step 5: bound k + 1", "sub": "na < k + 1 ≤ na + 1", "clear": 1, "say": "From inequality two, n times a is less than k plus one. And since k is less than or equal to n times a, adding one, k plus one is less than or equal to n times a plus one. Putting both together, n times a is less than k plus one, which is less than or equal to n times a plus one.", "L": [["hyp", "k ≤ na &lt; k + 1        (2)"], ["sub", "na &lt; k + 1"], ["sub", "k ≤ na  ⇒  k + 1 ≤ na + 1"], ["res", "na &lt; k + 1 ≤ na + 1"]]},
+
+{"title": "Step 6: divide by n", "sub": "a < (k+1)/n ≤ a + 1/n", "clear": 1, "say": "We divide by n, which is greater than zero, so the inequalities keep their direction. We get a less than k plus one over n, which is less than or equal to a plus one over n. We call this inequality three. We note it down on the left.", "L": [["hyp", "na &lt; k + 1 ≤ na + 1"], ["sub", "Dividing by  n &gt; 0 :"], ["res", "a &lt; (k + 1)/n ≤ a + 1/n        (3)"]], "pin": ["a &lt; (k+1)/n ≤ a + 1/n      (3)"]},
+
+{"title": "Step 7: the rational q", "sub": "q = (k + 1)/n", "clear": 1, "say": "We define q as k plus one, over n. It is a quotient of an integer by a natural number, so q is a rational number. By inequality one, a plus one over n is less than a plus, b minus a, which is b. Together with inequality three, q is less than b. And by inequality three, a is less than q. Combining, a is less than q, which is less than b.", "L": [["sub", "q = (k + 1)/n ∈ ℚ"], ["sub", "(1):  a + 1/n &lt; a + (b − a) = b"], ["sub", "(3):  q ≤ a + 1/n &lt; b   ⇒   q &lt; b"], ["sub", "(3):  a &lt; q"], ["res", "a &lt; q &lt; b"]]},
+
+{"title": "Conclusion", "sub": "ℚ is dense in ℝ", "clear": 1, "say": "Conclusion. Between two real numbers a and b, with a less than b, there is always a rational number q such that a is less than q, which is less than b. In other words, the rationals are dense in the reals.", "L": [["res", "∀ a, b ∈ ℝ ,  a &lt; b :   ∃ q ∈ ℚ ,   a &lt; q &lt; b"], ["txt", "ℚ is dense in ℝ"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Density of ℚ in ℝ";$('sub').textContent="Exercise · Real numbers";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⁦ℝ⁩ میں ⁦ℚ⁩ کی کثافت</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>یاد رکھیں</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ شروع کریں</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>رفتار <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">ریکارڈنگ موڈ (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ur-PK",
+"meta":{"nivel": 2, "titulo": "⁦ℝ⁩ میں ⁦ℚ⁩ کی کثافت", "enunciado": "فرض کریں <span dir='ltr'>a</span> اور <span dir='ltr'>b</span> دو حقیقی اعداد ہیں، اور <span dir='ltr'>a</span>، <span dir='ltr'>b</span> سے چھوٹا ہے۔ ثابت کریں کہ ایک ناطق عدد <span dir='ltr'>q</span> موجود ہے جو درج ذیل نامساوات کو پورا کرتا ہے۔", "tesis": "<span dir='ltr'>a &lt; q &lt; b</span>", "datos": ["<span dir='ltr'>a, b ∈ ℝ ,   a &lt; b</span>"]},
+"steps":[
+{"title": "⁦ℝ⁩ میں ⁦ℚ⁩ کی کثافت", "sub": "مشق · حقیقی اعداد", "clear": 1, "say": "حقیقی اعداد میں ناطق اعداد کی کثافت۔ ہمیں ثابت کرنا ہے کہ کسی بھی حقیقی اعداد a اور b کے لیے، جہاں a، b سے چھوٹا ہو، ایک ناطق عدد q موجود ہے، جس کے لیے a، q سے چھوٹا ہو، اور q، b سے چھوٹا ہو۔ خیال یہ ہے کہ q کو ایک صحیح عدد بٹا n کی شکل میں بنایا جائے، جہاں n اتنا بڑا ہو کہ ایک بٹا n کے مضاعف وقفے کو پھلانگ نہ جائیں۔", "L": [["hyp", "<span dir='ltr'>a, b ∈ ℝ ,   a &lt; b</span>"], ["goal", "موجود ہے  <span dir='ltr'>q ∈ ℚ :   a &lt; q &lt; b</span>"]]},
+
+{"title": "پہلا قدم: n کا انتخاب", "sub": "⁦1/n⁩ چھوٹا ہے ⁦b − a⁩ سے", "clear": 1, "say": "فرض کریں a، b سے چھوٹا ہے، اور ایپسیلون برابر b منفی a ہے، جو صفر سے بڑا ہے۔ ہم ایک قدرتی عدد n چنتے ہیں، جس کے لیے ایک بٹا n، ایپسیلون سے چھوٹا ہو، یعنی b منفی a سے چھوٹا ہو۔ اسے ہم نامساوات ایک کہتے ہیں۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>a &lt; b</span>"], ["sub", "<span dir='ltr'>ε = b − a &gt; 0</span>"], ["res", "<span dir='ltr'>n ∈ ℕ :   1/n &lt; ε = b − a        (1)</span>"]], "pin": ["<span dir='ltr'>n ∈ ℕ :  1/n &lt; b − a      (1)</span>"]},
+
+{"title": "دوسرا قدم: ⁦x = n·a⁩ کی حد بندی", "sub": "ارشمیدس", "clear": 1, "say": "ہم عدد x برابر n ضرب a لیتے ہیں۔ ارشمیدس کے مسئلے سے، ایک قدرتی عدد m موجود ہے جو x کی مطلق قیمت سے بڑا ہے۔ خاص طور پر، x، منفی m اور m کے درمیان ہے۔", "L": [["sub", "<span dir='ltr'>x = n · a</span>"], ["sub", "ارشمیدس:  موجود ہے  <span dir='ltr'>m ∈ ℕ :   m &gt; |x|</span>"], ["res", "<span dir='ltr'>−m &lt; x &lt; m</span>"]]},
+
+{"title": "تیسرا قدم: سیٹ S", "sub": "x سے چھوٹے یا برابر صحیح اعداد", "clear": 1, "say": "فرض کریں S ان صحیح اعداد z کا سیٹ ہے جو x سے چھوٹے یا برابر ہیں۔ S خالی نہیں، کیونکہ منفی m ایک صحیح عدد ہے اور x سے چھوٹا ہے، لہٰذا منفی m، S میں ہے۔ مزید یہ کہ S اوپر سے محدود ہے، مثلاً m سے، کیونکہ S کا ہر z، x سے چھوٹا یا برابر ہے، اور x، m سے چھوٹا ہے۔ صحیح اعداد کا ہر غیر خالی اور اوپر سے محدود ذیلی سیٹ ایک اعظم رکن رکھتا ہے۔", "L": [["sub", "<span dir='ltr'>S = { z ∈ ℤ :  z ≤ x }</span>"], ["sub", "<span dir='ltr'>S ≠ ∅ :   −m ∈ ℤ ,  −m &lt; x  ⇒  −m ∈ S</span>"], ["sub", "<span dir='ltr'>S</span> اوپر سے محدود:  <span dir='ltr'>z ≤ x &lt; m  ∀ z ∈ S</span>"], ["res", "<span dir='ltr'>S ⊂ ℤ ,  S ≠ ∅</span> ،  اور اوپر سے محدود، لہٰذا <span dir='ltr'>S</span> کا اعظم رکن ہے"]]},
+
+{"title": "چوتھا قدم: اعظم رکن k", "sub": "⁦k ≤ na < k + 1⁩", "clear": 1, "say": "فرض کریں k، S کا اعظم رکن ہے۔ یہ ایک صحیح عدد ہے، اور چونکہ یہ S میں ہے، k، x سے چھوٹا یا برابر ہے۔ دوسری طرف، k جمع ایک، k سے بڑا صحیح عدد ہے، لہٰذا یہ S میں نہیں، کیونکہ k اعظم رکن ہے۔ S میں نہ ہونے کا مطلب ہے کہ k جمع ایک، x سے چھوٹا یا برابر نہیں۔ سہ گانہ خاصیت سے، x، k جمع ایک سے چھوٹا ہے۔ مختصراً، k، x سے چھوٹا یا برابر ہے، اور x، k جمع ایک سے چھوٹا ہے۔ چونکہ x برابر n ضرب a ہے، اس کا مطلب ہے کہ k، n ضرب a سے چھوٹا یا برابر ہے، اور n ضرب a، k جمع ایک سے چھوٹا ہے۔ اسے ہم نامساوات دو کہتے ہیں۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>k = max S ∈ ℤ ,   k ≤ x</span>"], ["sub", "<span dir='ltr'>k + 1 ∉ S</span>  (کیونکہ <span dir='ltr'>k</span> اعظم ہے) :  <span dir='ltr'>k + 1 ≤ x</span>  درست نہیں"], ["sub", "سہ گانہ خاصیت:  <span dir='ltr'>x &lt; k + 1</span>"], ["res", "<span dir='ltr'>k ≤ x &lt; k + 1</span> ،   یعنی   <span dir='ltr'>k ≤ na &lt; k + 1</span>        <span dir='ltr'>(2)</span>"]], "pin": ["<span dir='ltr'>k ∈ ℤ :  k ≤ na &lt; k+1      (2)</span>"]},
+
+{"title": "پانچواں قدم: ⁦k + 1⁩ کی حد بندی", "sub": "⁦na < k + 1 ≤ na + 1⁩", "clear": 1, "say": "نامساوات دو سے، n ضرب a، k جمع ایک سے چھوٹا ہے۔ اور چونکہ k، n ضرب a سے چھوٹا یا برابر ہے، ایک جمع کرنے سے، k جمع ایک، n ضرب a جمع ایک سے چھوٹا یا برابر ہے۔ دونوں کو ملا کر، n ضرب a، k جمع ایک سے چھوٹا ہے، اور k جمع ایک، n ضرب a جمع ایک سے چھوٹا یا برابر ہے۔", "L": [["hyp", "<span dir='ltr'>k ≤ na &lt; k + 1        (2)</span>"], ["sub", "<span dir='ltr'>na &lt; k + 1</span>"], ["sub", "<span dir='ltr'>k ≤ na  ⇒  k + 1 ≤ na + 1</span>"], ["res", "<span dir='ltr'>na &lt; k + 1 ≤ na + 1</span>"]]},
+
+{"title": "چھٹا قدم: n سے تقسیم", "sub": "⁦a < (k+1)/n ≤ a + 1/n⁩", "clear": 1, "say": "ہم n سے تقسیم کرتے ہیں، جو صفر سے بڑا ہے، اس لیے نامساواتوں کی سمت نہیں بدلتی۔ ہمیں ملتا ہے کہ a، k جمع ایک بٹا n سے چھوٹا ہے، اور یہ a جمع ایک بٹا n سے چھوٹا یا برابر ہے۔ اسے ہم نامساوات تین کہتے ہیں۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>na &lt; k + 1 ≤ na + 1</span>"], ["sub", "تقسیم کرنے پر، جہاں  <span dir='ltr'>n &gt; 0</span> :"], ["res", "<span dir='ltr'>a &lt; (k + 1)/n ≤ a + 1/n        (3)</span>"]], "pin": ["<span dir='ltr'>a &lt; (k+1)/n ≤ a + 1/n      (3)</span>"]},
+
+{"title": "ساتواں قدم: ناطق عدد q", "sub": "⁦q = (k + 1)/n⁩", "clear": 1, "say": "ہم q کی تعریف k جمع ایک، بٹا n کے طور پر کرتے ہیں۔ یہ ایک صحیح عدد اور ایک قدرتی عدد کا حاصل تقسیم ہے، لہٰذا q ناطق عدد ہے۔ نامساوات ایک سے، a جمع ایک بٹا n، a جمع، b منفی a سے چھوٹا ہے، جو b ہے۔ نامساوات تین کے ساتھ، q، b سے چھوٹا ہے۔ اور نامساوات تین سے، a، q سے چھوٹا ہے۔ ملا کر، a، q سے چھوٹا ہے، اور q، b سے چھوٹا ہے۔", "L": [["sub", "<span dir='ltr'>q = (k + 1)/n ∈ ℚ</span>"], ["sub", "<span dir='ltr'>(1):  a + 1/n &lt; a + (b − a) = b</span>"], ["sub", "<span dir='ltr'>(3):  q ≤ a + 1/n &lt; b   ⇒   q &lt; b</span>"], ["sub", "<span dir='ltr'>(3):  a &lt; q</span>"], ["res", "<span dir='ltr'>a &lt; q &lt; b</span>"]]},
+
+{"title": "نتیجہ", "sub": "⁦ℚ⁩ کثیف ہے ⁦ℝ⁩ میں", "clear": 1, "say": "نتیجہ۔ دو حقیقی اعداد a اور b کے درمیان، جہاں a، b سے چھوٹا ہو، ہمیشہ ایک ناطق عدد q ہوتا ہے، جس کے لیے a، q سے چھوٹا ہو، اور q، b سے چھوٹا ہو۔ یعنی ناطق اعداد حقیقی اعداد میں کثیف ہیں۔", "L": [["res", "<span dir='ltr'>∀ a, b ∈ ℝ ,  a &lt; b :   ∃ q ∈ ℚ ,   a &lt; q &lt; b</span>"], ["txt", "<span dir='ltr'>⁦ℚ⁩</span> کثیف ہے <span dir='ltr'>⁦ℝ⁩</span> میں"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' جمع ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ دوبارہ چلائیں'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ جاری رکھیں'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ وقفہ';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ur/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/asad|salman|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="⁦ℝ⁩ میں ⁦ℚ⁩ کی کثافت";$('sub').textContent="مشق · حقیقی اعداد";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℝ এ ℚ এর ঘনত্ব</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 2, "titulo": "ℝ এ ℚ এর ঘনত্ব", "enunciado": "ধরি a ও b দুটি বাস্তব সংখ্যা, যেখানে a, b এর চেয়ে ছোট। প্রমাণ করো যে এমন একটি মূলদ সংখ্যা q আছে যা নিচের অসমতাটি সিদ্ধ করে।", "tesis": "<span dir='ltr'>a &lt; q &lt; b</span>", "datos": ["a, b ∈ ℝ ,   a &lt; b"]},
+"steps":[
+{"title": "ℝ এ ℚ এর ঘনত্ব", "sub": "অনুশীলনী · বাস্তব সংখ্যা", "clear": 1, "say": "বাস্তব সংখ্যায় মূলদ সংখ্যার ঘনত্ব। আমাদের প্রমাণ করতে হবে যে, যেকোনো বাস্তব সংখ্যা a ও b এর জন্য, যেখানে a, b এর চেয়ে ছোট, এমন একটি মূলদ সংখ্যা q আছে যাতে a, q এর চেয়ে ছোট, এবং q, b এর চেয়ে ছোট। ধারণাটি হলো q কে একটি পূর্ণসংখ্যা বাই n হিসেবে গঠন করা, যেখানে n এত বড় যে এক বাই n এর গুণিতকগুলো ব্যবধানটি টপকে না যায়।", "L": [["hyp", "a, b ∈ ℝ ,   a &lt; b"], ["goal", "অস্তিত্ব আছে:  q ∈ ℚ :   a &lt; q &lt; b"]]},
+
+{"title": "ধাপ 1: n নির্বাচন", "sub": "1/n, b − a এর চেয়ে ছোট", "clear": 1, "say": "ধরি a, b এর চেয়ে ছোট, এবং এপসাইলন সমান b বিয়োগ a, যা শূন্যের চেয়ে বড়। আমরা এমন একটি স্বাভাবিক সংখ্যা n বেছে নিই যাতে এক বাই n, এপসাইলনের চেয়ে ছোট, অর্থাৎ b বিয়োগ a এর চেয়ে ছোট। একে আমরা অসমতা এক বলি। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "a &lt; b"], ["sub", "ε = b − a &gt; 0"], ["res", "n ∈ ℕ :   1/n &lt; ε = b − a        (1)"]], "pin": ["n ∈ ℕ :  1/n &lt; b − a      (1)"]},
+
+{"title": "ধাপ 2: x = n·a সীমিত করা", "sub": "আর্কিমিডিস", "clear": 1, "say": "আমরা সংখ্যা x সমান n গুণ a বিবেচনা করি। আর্কিমিডিসের উপপাদ্য অনুযায়ী, এমন একটি স্বাভাবিক সংখ্যা m আছে যা x এর পরম মানের চেয়ে বড়। বিশেষ করে, x রয়েছে ঋণাত্মক m ও m এর মধ্যে।", "L": [["sub", "x = n · a"], ["sub", "আর্কিমিডিস:  অস্তিত্ব আছে:  m ∈ ℕ :   m &gt; |x|"], ["res", "−m &lt; x &lt; m"]]},
+
+{"title": "ধাপ 3: সেট S", "sub": "x এর চেয়ে ছোট বা সমান পূর্ণসংখ্যা", "clear": 1, "say": "ধরি S হলো x এর চেয়ে ছোট বা সমান পূর্ণসংখ্যা z গুলোর সেট। S ফাঁকা নয়, কারণ ঋণাত্মক m একটি পূর্ণসংখ্যা এবং x এর চেয়ে ছোট, তাই ঋণাত্মক m, S এ আছে। তাছাড়া S ঊর্ধ্বসীমিত, যেমন m দ্বারা, কারণ S এর প্রতিটি z, x এর চেয়ে ছোট বা সমান, আর x, m এর চেয়ে ছোট। পূর্ণসংখ্যার একটি অশূন্য ও ঊর্ধ্বসীমিত উপসেটের সর্বোচ্চ উপাদান থাকে।", "L": [["sub", "S = { z ∈ ℤ :  z ≤ x }"], ["sub", "S ≠ ∅ :   −m ∈ ℤ ,  −m &lt; x  ⇒  −m ∈ S"], ["sub", "S ঊর্ধ্বসীমিত:  z ≤ x &lt; m  ∀ z ∈ S"], ["res", "S ⊂ ℤ ,  S ≠ ∅ ,  ঊর্ধ্বসীমিত ⇒ S এর সর্বোচ্চ আছে"]]},
+
+{"title": "ধাপ 4: সর্বোচ্চ k", "sub": "k ≤ na < k + 1", "clear": 1, "say": "ধরি k হলো S এর সর্বোচ্চ। এটি একটি পূর্ণসংখ্যা, এবং যেহেতু এটি S এ আছে, k, x এর চেয়ে ছোট বা সমান। অন্যদিকে, k যোগ এক হলো k এর চেয়ে বড় একটি পূর্ণসংখ্যা, তাই এটি S এ নেই, কারণ k সর্বোচ্চ। S এ না থাকার অর্থ হলো k যোগ এক, x এর চেয়ে ছোট বা সমান নয়। ত্রিবিভাজন অনুযায়ী, x, k যোগ এক এর চেয়ে ছোট। সংক্ষেপে, k, x এর চেয়ে ছোট বা সমান, আর x, k যোগ এক এর চেয়ে ছোট। যেহেতু x সমান n গুণ a, এর অর্থ k, n গুণ a এর চেয়ে ছোট বা সমান, আর n গুণ a, k যোগ এক এর চেয়ে ছোট। একে আমরা অসমতা দুই বলি। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["sub", "k = max S ∈ ℤ ,   k ≤ x"], ["sub", "k + 1 ∉ S  (k সর্বোচ্চ) :  k + 1 ≤ x  সত্য নয়"], ["sub", "ত্রিবিভাজন:  x &lt; k + 1"], ["res", "k ≤ x &lt; k + 1 ,   অর্থাৎ   k ≤ na &lt; k + 1        (2)"]], "pin": ["k ∈ ℤ :  k ≤ na &lt; k+1      (2)"]},
+
+{"title": "ধাপ 5: k + 1 সীমিত করা", "sub": "na < k + 1 ≤ na + 1", "clear": 1, "say": "অসমতা দুই থেকে, n গুণ a, k যোগ এক এর চেয়ে ছোট। আর যেহেতু k, n গুণ a এর চেয়ে ছোট বা সমান, এক যোগ করে, k যোগ এক, n গুণ a যোগ এক এর চেয়ে ছোট বা সমান। দুটি মিলিয়ে, n গুণ a, k যোগ এক এর চেয়ে ছোট, আর k যোগ এক, n গুণ a যোগ এক এর চেয়ে ছোট বা সমান।", "L": [["hyp", "k ≤ na &lt; k + 1        (2)"], ["sub", "na &lt; k + 1"], ["sub", "k ≤ na  ⇒  k + 1 ≤ na + 1"], ["res", "na &lt; k + 1 ≤ na + 1"]]},
+
+{"title": "ধাপ 6: n দিয়ে ভাগ", "sub": "a < (k+1)/n ≤ a + 1/n", "clear": 1, "say": "আমরা n দিয়ে ভাগ করি, যা শূন্যের চেয়ে বড়, তাই অসমতাগুলোর দিক বদলায় না। পাই, a, k যোগ এক বাই n এর চেয়ে ছোট, আর সেটি a যোগ এক বাই n এর চেয়ে ছোট বা সমান। একে আমরা অসমতা তিন বলি। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "na &lt; k + 1 ≤ na + 1"], ["sub", "ভাগ, যেখানে  n &gt; 0 :"], ["res", "a &lt; (k + 1)/n ≤ a + 1/n        (3)"]], "pin": ["a &lt; (k+1)/n ≤ a + 1/n      (3)"]},
+
+{"title": "ধাপ 7: মূলদ q", "sub": "q = (k + 1)/n", "clear": 1, "say": "আমরা q কে সংজ্ঞায়িত করি k যোগ এক, বাই n হিসেবে। এটি একটি পূর্ণসংখ্যা ও একটি স্বাভাবিক সংখ্যার ভাগফল, তাই q একটি মূলদ সংখ্যা। অসমতা এক অনুযায়ী, a যোগ এক বাই n, a যোগ, b বিয়োগ a এর চেয়ে ছোট, যা b। অসমতা তিনের সাথে মিলিয়ে, q, b এর চেয়ে ছোট। আর অসমতা তিন অনুযায়ী, a, q এর চেয়ে ছোট। একত্রে, a, q এর চেয়ে ছোট, আর q, b এর চেয়ে ছোট।", "L": [["sub", "q = (k + 1)/n ∈ ℚ"], ["sub", "(1):  a + 1/n &lt; a + (b − a) = b"], ["sub", "(3):  q ≤ a + 1/n &lt; b   ⇒   q &lt; b"], ["sub", "(3):  a &lt; q"], ["res", "a &lt; q &lt; b"]]},
+
+{"title": "উপসংহার", "sub": "ℚ, ℝ এ ঘন", "clear": 1, "say": "উপসংহার। দুটি বাস্তব সংখ্যা a ও b এর মধ্যে, যেখানে a, b এর চেয়ে ছোট, সবসময় একটি মূলদ সংখ্যা q থাকে যাতে a, q এর চেয়ে ছোট, আর q, b এর চেয়ে ছোট। অর্থাৎ মূলদ সংখ্যাগুলো বাস্তব সংখ্যায় ঘন।", "L": [["res", "∀ a, b ∈ ℝ ,  a &lt; b :   ∃ q ∈ ℚ ,   a &lt; q &lt; b"], ["txt", "ℚ, ℝ এ ঘন"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℝ এ ℚ এর ঘনত্ব";$('sub').textContent="অনুশীলনী · বাস্তব সংখ্যা";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

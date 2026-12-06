@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ℚ 在 ℝ 中的稠密性</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "ℚ 在 ℝ 中的稠密性", "enunciado": "设 a 和 b 是两个实数，且 a 小于 b。证明存在有理数 q 满足下面的不等式。", "tesis": "<span dir='ltr'>a &lt; q &lt; b</span>", "datos": ["a, b ∈ ℝ ,   a &lt; b"]},
+"steps":[
+{"title": "ℚ 在 ℝ 中的稠密性", "sub": "练习 · 实数", "clear": 1, "say": "有理数在实数中的稠密性。我们要证明：对任意实数 a 和 b，只要 a 小于 b，就存在有理数 q，使得 a 小于 q，并且 q 小于 b。思路是把 q 构造成一个整数除以 n，其中 n 足够大，使得 n 分之一的倍数不会跳过这个区间。", "L": [["hyp", "a, b ∈ ℝ ,   a &lt; b"], ["goal", "存在  q ∈ ℚ :   a &lt; q &lt; b"]]},
+
+{"title": "第一步：选取 n", "sub": "1/n 小于 b − a", "clear": 1, "say": "设 a 小于 b，令 epsilon 等于 b 减 a，它大于零。我们选取自然数 n，使得 n 分之一小于 epsilon，也就是小于 b 减 a。我们称之为不等式一。我们把它记在左边。", "L": [["hyp", "a &lt; b"], ["sub", "ε = b − a &gt; 0"], ["res", "n ∈ ℕ :   1/n &lt; ε = b − a        (1)"]], "pin": ["n ∈ ℕ :  1/n &lt; b − a      (1)"]},
+
+{"title": "第二步：估计 x = n·a", "sub": "阿基米德", "clear": 1, "say": "考虑数 x 等于 n 乘以 a。由阿基米德定理，存在自然数 m 大于 x 的绝对值。特别地，x 介于负 m 和 m 之间。", "L": [["sub", "x = n · a"], ["sub", "阿基米德:  存在  m ∈ ℕ :   m &gt; |x|"], ["res", "−m &lt; x &lt; m"]]},
+
+{"title": "第三步：集合 S", "sub": "小于或等于 x 的整数", "clear": 1, "say": "设 S 是所有小于或等于 x 的整数 z 组成的集合。S 不是空集，因为负 m 是整数，并且小于 x，所以负 m 属于 S。另外，S 有上界，例如 m，因为 S 中每个 z 都小于或等于 x，而 x 小于 m。整数集的非空且有上界的子集必有最大值。", "L": [["sub", "S = { z ∈ ℤ :  z ≤ x }"], ["sub", "S ≠ ∅ :   −m ∈ ℤ ,  −m &lt; x  ⇒  −m ∈ S"], ["sub", "S 有上界：  z ≤ x &lt; m  ∀ z ∈ S"], ["res", "S ⊂ ℤ ,  S ≠ ∅ ,  有上界 ⇒ S 有最大值"]]},
+
+{"title": "第四步：最大值 k", "sub": "k ≤ na < k + 1", "clear": 1, "say": "设 k 是 S 的最大值。它是整数，并且因为它属于 S，所以 k 小于或等于 x。另一方面，k 加一是比 k 大的整数，所以它不在 S 中，因为 k 是最大值。不在 S 中，意味着 k 加一小于或等于 x 不成立。由三歧性，x 小于 k 加一。总之，k 小于或等于 x，而 x 小于 k 加一。因为 x 等于 n 乘以 a，这就是 k 小于或等于 n 乘以 a，而 n 乘以 a 小于 k 加一。我们称之为不等式二。我们把它记在左边。", "L": [["sub", "k = max S ∈ ℤ ,   k ≤ x"], ["sub", "k + 1 ∉ S  (k 是最大值) :  k + 1 ≤ x  不成立"], ["sub", "三歧性:  x &lt; k + 1"], ["res", "k ≤ x &lt; k + 1 ,   即   k ≤ na &lt; k + 1        (2)"]], "pin": ["k ∈ ℤ :  k ≤ na &lt; k+1      (2)"]},
+
+{"title": "第五步：估计 k + 1", "sub": "na < k + 1 ≤ na + 1", "clear": 1, "say": "由不等式二，n 乘以 a 小于 k 加一。又因为 k 小于或等于 n 乘以 a，两边加一，得到 k 加一小于或等于 n 乘以 a 加一。合起来，n 乘以 a 小于 k 加一，而 k 加一小于或等于 n 乘以 a 加一。", "L": [["hyp", "k ≤ na &lt; k + 1        (2)"], ["sub", "na &lt; k + 1"], ["sub", "k ≤ na  ⇒  k + 1 ≤ na + 1"], ["res", "na &lt; k + 1 ≤ na + 1"]]},
+
+{"title": "第六步：除以 n", "sub": "a < (k+1)/n ≤ a + 1/n", "clear": 1, "say": "两边除以 n。n 大于零，所以不等号方向不变。得到 a 小于 n 分之 k 加一，而它小于或等于 a 加 n 分之一。我们称之为不等式三。我们把它记在左边。", "L": [["hyp", "na &lt; k + 1 ≤ na + 1"], ["sub", "两边除以  n &gt; 0 :"], ["res", "a &lt; (k + 1)/n ≤ a + 1/n        (3)"]], "pin": ["a &lt; (k+1)/n ≤ a + 1/n      (3)"]},
+
+{"title": "第七步：有理数 q", "sub": "q = (k + 1)/n", "clear": 1, "say": "令 q 等于 n 分之 k 加一。它是整数除以自然数的商，所以 q 是有理数。由不等式一，a 加 n 分之一小于 a 加上 b 减 a，也就是 b。结合不等式三，q 小于 b。再由不等式三，a 小于 q。合起来，a 小于 q，并且 q 小于 b。", "L": [["sub", "q = (k + 1)/n ∈ ℚ"], ["sub", "(1):  a + 1/n &lt; a + (b − a) = b"], ["sub", "(3):  q ≤ a + 1/n &lt; b   ⇒   q &lt; b"], ["sub", "(3):  a &lt; q"], ["res", "a &lt; q &lt; b"]]},
+
+{"title": "结论", "sub": "ℚ 在 ℝ 中稠密", "clear": 1, "say": "结论。在两个实数 a 和 b 之间，只要 a 小于 b，总存在有理数 q，使得 a 小于 q，并且 q 小于 b。也就是说，有理数在实数中是稠密的。", "L": [["res", "∀ a, b ∈ ℝ ,  a &lt; b :   ∃ q ∈ ℚ ,   a &lt; q &lt; b"], ["txt", "ℚ 在 ℝ 中稠密"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ℚ 在 ℝ 中的稠密性";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
