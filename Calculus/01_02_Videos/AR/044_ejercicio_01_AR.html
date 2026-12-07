@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>من قائمة إلى مثال مضاد</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>تذكّر</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ ابدأ</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>السرعة <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">وضع التسجيل (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ar-SA",
+"meta":{"nivel": 1, "titulo": "من قائمة إلى مثال مضاد", "enunciado": "في <span dir='ltr'>U</span>، تدّعي طالبة صحة التكافؤ التالي. اكتب <span dir='ltr'>A</span> و <span dir='ltr'>B</span> بسرد عناصرهما، وحدّد أيّ الاستلزامين صحيح، وأعطِ مثالًا مضادًا للخاطئ منهما، واكتب نفيه بالمكمّمات.", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["<span dir='ltr'>U = { −2, −1, 0, 1, 2 }</span>", "<span dir='ltr'>A = { x ∈ U :  x² = 1 }</span>", "<span dir='ltr'>B = { x ∈ U :  x ≤ 1 }</span>"], "figura": "ultima"},
+"steps":[
+{"title": "من قائمة إلى مثال مضاد", "sub": "تمرين · جبر المجموعات", "clear": 1, "say": "من قائمة إلى مثال مضاد. نعمل في المجموعة الشاملة U، المكوّنة من الأعداد ناقص اثنين، وناقص واحد، والصفر، وواحد، واثنين. نعرّف مجموعتين جزئيتين. A، وهي عناصر x من U التي يكون مربعها مساويًا لواحد. و B، وهي عناصر x من U التي تكون أصغر من أو تساوي واحدًا. تدّعي طالبة أن مربع x يساوي واحدًا يكافئ أن x أصغر من أو يساوي واحدًا. سنقوم بأربعة أمور. أولًا، نكتب A و B بسرد عناصرهما. ثانيًا، نحدّد أيّ الاستلزامين صحيح. ثالثًا، نجد مثالًا مضادًا للاستلزام الخاطئ. ورابعًا، نكتب نفي ذلك الاستلزام بالمكمّمات.", "L": [["hyp", "<span dir='ltr'>U = { −2, −1, 0, 1, 2 }</span>"], ["hyp", "<span dir='ltr'>A = { x ∈ U :  x² = 1 }</span>"], ["hyp", "<span dir='ltr'>B = { x ∈ U :  x ≤ 1 }</span>"], ["goal", "تقول الطالبة:   <span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>   في <span dir='ltr'>U</span>"], ["txt", "أولًا: <span dir='ltr'>A</span> و <span dir='ltr'>B</span> بسرد العناصر ، ثانيًا: أيّ استلزام صحيح ، ثالثًا: مثال مضاد ، رابعًا: النفي بالمكمّمات"]], "pin": ["<span dir='ltr'>U = {−2, −1, 0, 1, 2}</span>"]},
+
+{"title": "أولًا: A و B بسرد العناصر", "sub": "⁦A = { x ∈ U : x² = 1 }⁩", "clear": 1, "say": "أولًا، نكتب A بسرد عناصرها. لذلك نفحص عناصر U الخمسة واحدًا واحدًا، ونتحقق هل مربعها يساوي واحدًا. ناقص اثنين، مربعه أربعة، لا يساوي واحدًا. ناقص واحد، مربعه واحد، نعم. الصفر، مربعه صفر، لا. واحد، مربعه واحد، نعم. اثنان، مربعه أربعة، لا. إذن للمجموعة A عنصران فقط، ناقص واحد وواحد.", "L": [["sub", "<span dir='ltr'>x = −2 :   x² = 4   ≠ 1    ✗</span>"], ["sub", "<span dir='ltr'>x = −1 :   x² = 1   = 1    ✓</span>"], ["sub", "<span dir='ltr'>x = 0 :   x² = 0   ≠ 1    ✗</span>"], ["sub", "<span dir='ltr'>x = 1 :   x² = 1   = 1    ✓</span>"], ["sub", "<span dir='ltr'>x = 2 :   x² = 4   ≠ 1    ✗</span>"], ["res", "<span dir='ltr'>A = { −1, 1 }</span>"]], "pin": ["<span dir='ltr'>A = { x ∈ U : x² = 1 } = { −1, 1 }</span>"]},
+
+{"sub": "⁦B = { x ∈ U : x ≤ 1 }⁩", "clear": 1, "say": "والآن نكتب B بسرد عناصرها بالطريقة نفسها. نتحقق هل كل عنصر من U أصغر من أو يساوي واحدًا. ناقص اثنين، نعم. ناقص واحد، نعم. الصفر، نعم. واحد، نعم، لأنه يساوي واحدًا. اثنان، لا، لأنه أكبر من واحد. إذن للمجموعة B أربعة عناصر، ناقص اثنين، وناقص واحد، والصفر، وواحد.", "L": [["sub", "<span dir='ltr'>x = −2 :   −2 ≤ 1    ✓</span>"], ["sub", "<span dir='ltr'>x = −1 :   −1 ≤ 1    ✓</span>"], ["sub", "<span dir='ltr'>x = 0 :   0 ≤ 1    ✓</span>"], ["sub", "<span dir='ltr'>x = 1 :   1 ≤ 1    ✓</span>"], ["sub", "<span dir='ltr'>x = 2 :   2 ≤ 1</span>  خطأ    <span dir='ltr'>✗</span>"], ["res", "<span dir='ltr'>B = { −2, −1, 0, 1 }</span>"]], "pin": ["<span dir='ltr'>B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }</span>"]},
+
+{"sub": "رسم A و B داخل U", "clear": 1, "say": "لننظر إلى المجموعتين مرسومتين على U. باللون الأخضر عناصر A، ناقص واحد وواحد. وباللون الأزرق عناصر B، كلها ما عدا الاثنين. نرى أن A تقع داخل B، لكن في B عنصرين إضافيين، ناقص اثنين والصفر.", "L": [["res", "<span dir='ltr'>A = { −1, 1 }      B = { −2, −1, 0, 1 }</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "ثانيًا: أيّ الاستلزامين صحيح؟", "sub": "الاستلزامات والاحتواءات", "clear": 1, "say": "ثانيًا، ماذا يعني ادعاء الطالبة. القول بأن مربع x يساوي واحدًا يكافئ أن x أصغر من أو يساوي واحدًا، يعني أن الاستلزامين كليهما صحيحان. الاستلزام المباشر يقول إنه لكل x من U، إذا كان مربع x يساوي واحدًا، فإن x أصغر من أو يساوي واحدًا. وهذا هو نفسه القول بأن A محتواة في B. والعكس يقول إنه لكل x من U، إذا كان x أصغر من أو يساوي واحدًا، فإن مربع x يساوي واحدًا. وهذا هو نفسه القول بأن B محتواة في A. فيكون التكافؤ عندئذ أن A تساوي B. لنحدّد أيّ الاستلزامين صحيح.", "L": [["goal", "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>   تعني الاستلزامين معًا:"], ["sub", "<span dir='ltr'>(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1</span>   أي   <span dir='ltr'>A ⊆ B</span>"], ["sub", "<span dir='ltr'>(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1</span>   أي   <span dir='ltr'>B ⊆ A</span>"], ["txt", "التكافؤ يعني  <span dir='ltr'>A = B</span>"]]},
+
+{"sub": "الاستلزام المباشر صحيح: ⁦A ⊆ B⁩", "clear": 1, "say": "الاستلزام المباشر صحيح. لإثبات أن A محتواة في B، يكفي التحقق من أن كل عنصر من A ينتمي إلى B، وللمجموعة A عنصران فقط. ناقص واحد ينتمي إلى B، لأنه يظهر في قائمتها. وواحد ينتمي إلى B أيضًا. إذن A محتواة في B. وبالمكمّمات، لكل x من U، إذا كان مربع x يساوي واحدًا، فإن x أصغر من أو يساوي واحدًا. نسجل ذلك على الجانب.", "L": [["hyp", "<span dir='ltr'>A = { −1, 1 } ,    B = { −2, −1, 0, 1 }</span>"], ["sub", "<span dir='ltr'>−1 ∈ B</span>"], ["sub", "<span dir='ltr'>1 ∈ B</span>"], ["res", "<span dir='ltr'>A ⊆ B</span>"], ["res", "<span dir='ltr'>∀ x ∈ U :  x² = 1 ⇒ x ≤ 1</span>     صحيح"]], "pin": ["<span dir='ltr'>(⇒) x² = 1 ⇒ x ≤ 1</span> صحيح: <span dir='ltr'>A ⊆ B</span>"]},
+
+{"title": "ثالثًا: مثال مضاد للعكس", "sub": "شاهد في ⁦B ∖ A⁩", "clear": 1, "say": "العكس خاطئ. لدحض أن B محتواة في A، يكفي إيجاد عنصر من B لا ينتمي إلى A. يسمّى هذا العنصر شاهدًا. نبحث بين عناصر B التي لا تنتمي إلى A، أي في الفرق B ناقص A. لهذه المجموعة عنصران، ناقص اثنين والصفر. وأيّ منهما يصلح. نختار الصفر. الصفر أصغر من أو يساوي واحدًا، إذن ينتمي إلى B. لكن مربع الصفر صفر، وهو لا يساوي واحدًا، إذن لا ينتمي إلى A. وبالتالي B ليست محتواة في A، والعكس خاطئ. الصفر مثال مضاد. نسجل ذلك على الجانب.", "L": [["goal", "دحض  <span dir='ltr'>B ⊆ A</span> :  نبحث عن شاهد في  <span dir='ltr'>B ∖ A</span>"], ["sub", "<span dir='ltr'>B ∖ A = { −2, 0 }</span>"], ["sub", "نختار  <span dir='ltr'>x = 0</span>"], ["sub", "<span dir='ltr'>0 ≤ 1  ⇒  0 ∈ B</span>"], ["sub", "<span dir='ltr'>0² = 0 ≠ 1  ⇒  0 ∉ A</span>"], ["res", "<span dir='ltr'>B ⊄ A :   (⇐)</span> خاطئ ،  مثال مضاد  <span dir='ltr'>x = 0</span>"]], "pin": ["<span dir='ltr'>(⇐) x ≤ 1 ⇒ x² = 1</span> خاطئ: الشاهد <span dir='ltr'>x = 0 ∈ B ∖ A</span>"]},
+
+{"title": "رابعًا: النفي بالمكمّمات", "sub": "نفي الاستلزام الخاطئ", "clear": 1, "say": "رابعًا، النفي بالمكمّمات. الاستلزام الخاطئ هو، لكل x من U، إذا كان x أصغر من أو يساوي واحدًا، فإن مربع x يساوي واحدًا. نحصل على نفيه في خطوتين. أولًا، نفي لكل هو يوجد، وننفي ما بداخله. فنحصل على، يوجد x في U بحيث ليس صحيحًا أنه إذا كان x أصغر من أو يساوي واحدًا، فإن مربع x يساوي واحدًا. ثانيًا، نفي الاستلزام P يستلزم Q هو P و ليس Q. أي إن P تتحقق، و Q لا تتحقق. وهكذا، يوجد x في U بحيث يكون x أصغر من أو يساوي واحدًا، ومربع x لا يساوي واحدًا. وهذا هو المثال المضاد الذي وجدناه. نسجل ذلك على الجانب.", "L": [["hyp", "<span dir='ltr'>∀ x ∈ U :  x ≤ 1 ⇒ x² = 1</span>"], ["sub", "<span dir='ltr'>¬ ∀</span>  يصبح  <span dir='ltr'>∃ ¬</span> :"], ["sub", "<span dir='ltr'>∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )</span>"], ["sub", "<span dir='ltr'>¬ ( P ⇒ Q )</span>  يكافئ  <span dir='ltr'>P ∧ ¬Q</span> :"], ["res", "<span dir='ltr'>∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1</span>"]], "pin": ["<span dir='ltr'>¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1</span>"]},
+
+{"title": "الخاتمة", "sub": "ادعاء الطالبة خاطئ", "clear": 1, "say": "الخاتمة. ادعاء الطالبة خاطئ، لأن التكافؤ يتطلب الاستلزامين كليهما، وواحد منهما فقط صحيح. الاستلزام المباشر صحيح، فمربع x يساوي واحدًا يستلزم أن x أصغر من أو يساوي واحدًا، لأن A محتواة في B. أما العكس فخاطئ، ونفيه هو، يوجد x في U بحيث يكون x أصغر من أو يساوي واحدًا، ومربع x لا يساوي واحدًا. والصفر شاهد على ذلك. إذن A لا تساوي B.", "L": [["res", "<span dir='ltr'>A ⊆ B  :  x² = 1 ⇒ x ≤ 1</span>  صحيح"], ["res", "<span dir='ltr'>B ⊄ A  :  x ≤ 1 ⇒ x² = 1</span>  خاطئ"], ["res", "النفي:  <span dir='ltr'>∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1</span>      (الشاهد  <span dir='ltr'>x = 0</span>)"], ["txt", "التكافؤ خاطئ:  <span dir='ltr'>A ≠ B</span>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' زائد ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ إعادة'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ متابعة'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ إيقاف مؤقت';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/hamed|shakir|naayf|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="من قائمة إلى مثال مضاد";$('sub').textContent="تمرين · جبر المجموعات";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

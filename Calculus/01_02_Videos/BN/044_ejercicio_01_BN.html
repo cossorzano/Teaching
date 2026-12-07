@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>তালিকা থেকে বিপরীত উদাহরণে</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 1, "titulo": "তালিকা থেকে বিপরীত উদাহরণে", "enunciado": "একজন ছাত্রী U তে নিচের সমতুল্যতা দাবি করে। A ও B কে তালিকা আকারে লেখো, কোন অন্তর্ভাবটি সত্য তা নির্ধারণ করো, মিথ্যাটির জন্য একটি বিপরীত উদাহরণ দাও এবং পরিমাপকসহ তার নেতিকরণ লেখো।", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["U = { −2, −1, 0, 1, 2 }", "A = { x ∈ U :  x² = 1 }", "B = { x ∈ U :  x ≤ 1 }"], "figura": "ultima"},
+"steps":[
+{"title": "তালিকা থেকে বিপরীত উদাহরণে", "sub": "অনুশীলনী · সেটের বীজগণিত", "clear": 1, "say": "তালিকা থেকে বিপরীত উদাহরণে। আমরা সার্বিক সেট U তে কাজ করি, যা ঋণাত্মক দুই, ঋণাত্মক এক, শূন্য, এক ও দুই নিয়ে গঠিত। আমরা দুটি উপসেট সংজ্ঞায়িত করি। A, অর্থাৎ U এর সেই x গুলো যাদের বর্গ একের সমান। আর B, অর্থাৎ U এর সেই x গুলো যারা একের চেয়ে ছোট বা সমান। একজন ছাত্রী দাবি করে যে x এর বর্গ এক হওয়া, x একের চেয়ে ছোট বা সমান হওয়ার সমতুল্য। আমরা চারটি কাজ করব। প্রথম, A ও B কে তালিকা আকারে লেখা। দ্বিতীয়, কোন অন্তর্ভাবটি সত্য তা নির্ধারণ করা। তৃতীয়, মিথ্যাটির জন্য একটি বিপরীত উদাহরণ খোঁজা। আর চতুর্থ, সেই অন্তর্ভাবের নেতিকরণ পরিমাপকসহ লেখা।", "L": [["hyp", "U = { −2, −1, 0, 1, 2 }"], ["hyp", "A = { x ∈ U :  x² = 1 }"], ["hyp", "B = { x ∈ U :  x ≤ 1 }"], ["goal", "ছাত্রী বলে:   x² = 1  ⟺  x ≤ 1   U তে"], ["txt", "1. A ও B তালিকা আকারে   2. কোন অন্তর্ভাব সত্য   3. বিপরীত উদাহরণ   4. পরিমাপকসহ নেতিকরণ"]], "pin": ["U = {−2, −1, 0, 1, 2}"]},
+
+{"title": "1) A ও B তালিকা আকারে", "sub": "A = { x ∈ U : x² = 1 }", "clear": 1, "say": "প্রথমে, আমরা A কে তালিকা আকারে লিখি। এজন্য U এর পাঁচটি উপাদান একে একে দেখি, আর যাচাই করি তাদের বর্গ এক কি না। ঋণাত্মক দুইয়ের বর্গ চার, এক নয়। ঋণাত্মক একের বর্গ এক, হ্যাঁ। শূন্যের বর্গ শূন্য, না। একের বর্গ এক, হ্যাঁ। দুইয়ের বর্গ চার, না। সুতরাং A তে শুধু দুটি উপাদান, ঋণাত্মক এক ও এক।", "L": [["sub", "x = −2 :   x² = 4   ≠ 1    ✗"], ["sub", "x = −1 :   x² = 1   = 1    ✓"], ["sub", "x = 0 :   x² = 0   ≠ 1    ✗"], ["sub", "x = 1 :   x² = 1   = 1    ✓"], ["sub", "x = 2 :   x² = 4   ≠ 1    ✗"], ["res", "A = { −1, 1 }"]], "pin": ["A = { x ∈ U : x² = 1 } = { −1, 1 }"]},
+
+{"sub": "B = { x ∈ U : x ≤ 1 }", "clear": 1, "say": "এবার একইভাবে B কে তালিকা আকারে লিখি। যাচাই করি U এর প্রতিটি উপাদান একের চেয়ে ছোট বা সমান কি না। ঋণাত্মক দুই, হ্যাঁ। ঋণাত্মক এক, হ্যাঁ। শূন্য, হ্যাঁ। এক, হ্যাঁ, কারণ এটি একের সমান। দুই, না, কারণ এটি একের চেয়ে বড়। সুতরাং B তে চারটি উপাদান, ঋণাত্মক দুই, ঋণাত্মক এক, শূন্য ও এক।", "L": [["sub", "x = −2 :   −2 ≤ 1    ✓"], ["sub", "x = −1 :   −1 ≤ 1    ✓"], ["sub", "x = 0 :   0 ≤ 1    ✓"], ["sub", "x = 1 :   1 ≤ 1    ✓"], ["sub", "x = 2 :   2 ≤ 1  মিথ্যা    ✗"], ["res", "B = { −2, −1, 0, 1 }"]], "pin": ["B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }"]},
+
+{"sub": "U এর ভেতরে A ও B এর চিত্র", "clear": 1, "say": "চলো U এর ওপর আঁকা দুটি সেট দেখি। সবুজে A এর উপাদান, ঋণাত্মক এক ও এক। নীলে B এর উপাদান, দুই ছাড়া সবগুলো। দেখা যাচ্ছে A আছে B এর ভেতরে, কিন্তু B তে আরও দুটি উপাদান আছে, ঋণাত্মক দুই ও শূন্য।", "L": [["res", "A = { −1, 1 }      B = { −2, −1, 0, 1 }"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "2) কোন অন্তর্ভাব সত্য?", "sub": "অন্তর্ভাব ও অন্তর্ভুক্তি", "clear": 1, "say": "দ্বিতীয়, ছাত্রীর দাবির অর্থ কী। x এর বর্গ এক হওয়া x একের চেয়ে ছোট বা সমান হওয়ার সমতুল্য, এ কথা বলার অর্থ দুটি অন্তর্ভাবই সত্য। সরাসরি অন্তর্ভাব বলে, U এর প্রতিটি x এর জন্য, যদি x এর বর্গ এক হয়, তবে x একের চেয়ে ছোট বা সমান। এটি বলার সমান যে A, B তে অন্তর্ভুক্ত। বিপরীত অন্তর্ভাব বলে, U এর প্রতিটি x এর জন্য, যদি x একের চেয়ে ছোট বা সমান হয়, তবে x এর বর্গ এক। এটি বলার সমান যে B, A তে অন্তর্ভুক্ত। তাহলে সমতুল্যতার অর্থ হতো A সমান B। চলো ঠিক করি দুটির মধ্যে কোনটি সত্য।", "L": [["goal", "x² = 1  ⟺  x ≤ 1   এর অর্থ দুটি অন্তর্ভাবই:"], ["sub", "(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1        অর্থাৎ   A ⊆ B"], ["sub", "(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1        অর্থাৎ   B ⊆ A"], ["txt", "তাহলে সমতুল্যতার অর্থ হতো  A = B"]]},
+
+{"sub": "সরাসরি অন্তর্ভাব সত্য: A ⊆ B", "clear": 1, "say": "সরাসরি অন্তর্ভাব সত্য। A, B তে অন্তর্ভুক্ত তা প্রমাণ করতে, A এর প্রতিটি উপাদান B তে আছে কি না যাচাই করাই যথেষ্ট, আর A তে মাত্র দুটি উপাদান। ঋণাত্মক এক B তে আছে, কারণ এটি তার তালিকায় আছে। একও B তে আছে। সুতরাং A, B তে অন্তর্ভুক্ত। পরিমাপকসহ বললে, U এর প্রতিটি x এর জন্য, যদি x এর বর্গ এক হয়, তবে x একের চেয়ে ছোট বা সমান। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "A = { −1, 1 } ,    B = { −2, −1, 0, 1 }"], ["sub", "−1 ∈ B"], ["sub", "1 ∈ B"], ["res", "A ⊆ B"], ["res", "∀ x ∈ U :  x² = 1 ⇒ x ≤ 1     সত্য"]], "pin": ["(⇒) x² = 1 ⇒ x ≤ 1 সত্য: A ⊆ B"]},
+
+{"title": "3) বিপরীত অন্তর্ভাবের বিপরীত উদাহরণ", "sub": "B ∖ A তে একটি সাক্ষী", "clear": 1, "say": "বিপরীত অন্তর্ভাব মিথ্যা। B, A তে অন্তর্ভুক্ত এই দাবি খণ্ডন করতে, B এর এমন একটি উপাদান খুঁজে পাওয়াই যথেষ্ট যা A তে নেই। এমন উপাদানকে সাক্ষী বলে। আমরা B এর সেই উপাদানগুলোর মধ্যে খুঁজি যারা A তে নেই, অর্থাৎ B বিয়োগ A তে। এই সেটে দুটি উপাদান, ঋণাত্মক দুই ও শূন্য। যেকোনোটিই চলবে। আমরা শূন্য নিই। শূন্য একের চেয়ে ছোট বা সমান, তাই এটি B তে আছে। কিন্তু শূন্যের বর্গ শূন্য, যা একের সমান নয়, তাই এটি A তে নেই। সুতরাং B, A তে অন্তর্ভুক্ত নয়, আর বিপরীত অন্তর্ভাব মিথ্যা। শূন্য একটি বিপরীত উদাহরণ। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["goal", "B ⊆ A  খণ্ডন:  B ∖ A  তে সাক্ষী খুঁজি"], ["sub", "B ∖ A = { −2, 0 }"], ["sub", "আমরা নিই  x = 0"], ["sub", "0 ≤ 1  ⇒  0 ∈ B"], ["sub", "0² = 0 ≠ 1  ⇒  0 ∉ A"], ["res", "B ⊄ A :   (⇐) মিথ্যা ,  বিপরীত উদাহরণ  x = 0"]], "pin": ["(⇐) x ≤ 1 ⇒ x² = 1 মিথ্যা: সাক্ষী x = 0 ∈ B ∖ A"]},
+
+{"title": "4) পরিমাপকসহ নেতিকরণ", "sub": "মিথ্যা অন্তর্ভাবের নেতিকরণ", "clear": 1, "say": "চতুর্থ, পরিমাপকসহ নেতিকরণ। মিথ্যা অন্তর্ভাবটি হলো, U এর প্রতিটি x এর জন্য, যদি x একের চেয়ে ছোট বা সমান হয়, তবে x এর বর্গ এক। এর নেতিকরণ দুই ধাপে পাওয়া যায়। প্রথমে, সকলের জন্য এর নেতিকরণ হয়ে যায় অস্তিত্ব আছে, আর ভেতরের অংশটির নেতিকরণ করা হয়। পাই, U তে এমন একটি x আছে যার জন্য এ কথা সত্য নয় যে, যদি x একের চেয়ে ছোট বা সমান হয়, তবে x এর বর্গ এক। দ্বিতীয়ত, P হলে Q, এই অন্তর্ভাবের নেতিকরণ হলো P এবং Q নয়। অর্থাৎ P সত্য, আর Q সত্য নয়। এভাবে, U তে এমন একটি x আছে যা একের চেয়ে ছোট বা সমান, আর x এর বর্গ একের সমান নয়। এটিই আমাদের পাওয়া বিপরীত উদাহরণ। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "∀ x ∈ U :  x ≤ 1 ⇒ x² = 1"], ["sub", "¬ ∀  হয়ে যায়  ∃ ¬ :"], ["sub", "∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )"], ["sub", "¬ ( P ⇒ Q )  সমতুল্য  P ∧ ¬Q :"], ["res", "∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1"]], "pin": ["¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1"]},
+
+{"title": "উপসংহার", "sub": "ছাত্রীর দাবি মিথ্যা", "clear": 1, "say": "উপসংহার। ছাত্রীর দাবি মিথ্যা, কারণ সমতুল্যতার জন্য দুটি অন্তর্ভাবই দরকার, আর কেবল একটি সত্য। সরাসরি অন্তর্ভাব সত্য, x এর বর্গ এক হলে x একের চেয়ে ছোট বা সমান, কারণ A, B তে অন্তর্ভুক্ত। বিপরীত অন্তর্ভাব মিথ্যা, আর তার নেতিকরণ হলো, U তে এমন একটি x আছে যা একের চেয়ে ছোট বা সমান, আর x এর বর্গ একের সমান নয়। শূন্য একটি সাক্ষী। সুতরাং A, B এর সমান নয়।", "L": [["res", "A ⊆ B  :  x² = 1 ⇒ x ≤ 1  সত্য"], ["res", "B ⊄ A  :  x ≤ 1 ⇒ x² = 1  মিথ্যা"], ["res", "নেতিকরণ:  ∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1      (সাক্ষী  x = 0)"], ["txt", "সমতুল্যতা মিথ্যা:  A ≠ B"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="তালিকা থেকে বিপরীত উদাহরণে";$('sub').textContent="অনুশীলনী · সেটের বীজগণিত";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

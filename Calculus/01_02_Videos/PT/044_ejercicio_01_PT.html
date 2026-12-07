@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De uma lista a um contraexemplo</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Lembre-se</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Começar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidade <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo gravação (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"pt-BR",
+"meta":{"nivel": 1, "titulo": "De uma lista a um contraexemplo", "enunciado": "Uma aluna afirma a seguinte equivalência em U. Escrever A e B por extensão, decidir que implicação é válida, dar um contraexemplo para a que falha e escrever a sua negação com quantificadores.", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["U = { −2, −1, 0, 1, 2 }", "A = { x ∈ U :  x² = 1 }", "B = { x ∈ U :  x ≤ 1 }"], "figura": "ultima"},
+"steps":[
+{"title": "De uma lista a um contraexemplo", "sub": "Exercício · Álgebra de conjuntos", "clear": 1, "say": "De uma lista a um contraexemplo. Trabalhamos no conjunto universal U, formado pelos números menos dois, menos um, zero, um e dois. Definimos dois subconjuntos. A, os x de U tais que x ao quadrado é igual a um. E B, os x de U tais que x é menor ou igual a um. Uma aluna afirma que x ao quadrado igual a um equivale a x menor ou igual a um. Vamos fazer quatro coisas. Primeiro, escrever A e B por extensão. Segundo, decidir que implicação é válida. Terceiro, encontrar um contraexemplo para a que falha. E quarto, escrever com quantificadores a negação dessa implicação.", "L": [["hyp", "U = { −2, −1, 0, 1, 2 }"], ["hyp", "A = { x ∈ U :  x² = 1 }"], ["hyp", "B = { x ∈ U :  x ≤ 1 }"], ["goal", "A aluna diz:   x² = 1  ⟺  x ≤ 1   em U"], ["txt", "1. A e B por extensão   2. Que implicação é válida   3. Contraexemplo   4. Negação com quantificadores"]], "pin": ["U = {−2, −1, 0, 1, 2}"]},
+
+{"title": "1) A e B por extensão", "sub": "A = { x ∈ U : x² = 1 }", "clear": 1, "say": "Primeiro, escrevemos A por extensão. Para isso, olhamos um a um os cinco elementos de U, e verificamos se o seu quadrado vale um. Menos dois, ao quadrado, é quatro, não vale um. Menos um, ao quadrado, é um, sim. Zero, ao quadrado, é zero, não. Um, ao quadrado, é um, sim. Dois, ao quadrado, é quatro, não. Portanto, A tem só dois elementos, menos um e um.", "L": [["sub", "x = −2 :   x² = 4   ≠ 1    ✗"], ["sub", "x = −1 :   x² = 1   = 1    ✓"], ["sub", "x = 0 :   x² = 0   ≠ 1    ✗"], ["sub", "x = 1 :   x² = 1   = 1    ✓"], ["sub", "x = 2 :   x² = 4   ≠ 1    ✗"], ["res", "A = { −1, 1 }"]], "pin": ["A = { x ∈ U : x² = 1 } = { −1, 1 }"]},
+
+{"sub": "B = { x ∈ U : x ≤ 1 }", "clear": 1, "say": "Agora escrevemos B por extensão, da mesma forma. Verificamos se cada elemento de U é menor ou igual a um. Menos dois, sim. Menos um, sim. Zero, sim. Um, sim, porque é igual a um. Dois, não, porque é maior que um. Portanto, B tem quatro elementos, menos dois, menos um, zero e um.", "L": [["sub", "x = −2 :   −2 ≤ 1    ✓"], ["sub", "x = −1 :   −1 ≤ 1    ✓"], ["sub", "x = 0 :   0 ≤ 1    ✓"], ["sub", "x = 1 :   1 ≤ 1    ✓"], ["sub", "x = 2 :   2 ≤ 1  é falso    ✗"], ["res", "B = { −2, −1, 0, 1 }"]], "pin": ["B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }"]},
+
+{"sub": "Desenho de A e B dentro de U", "clear": 1, "say": "Vejamos os dois conjuntos desenhados sobre U. A verde, os elementos de A, menos um e um. A azul, os elementos de B, todos menos o dois. Vê-se que A está dentro de B, mas B tem mais dois elementos, menos dois e zero.", "L": [["res", "A = { −1, 1 }      B = { −2, −1, 0, 1 }"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "2) Que implicação é válida?", "sub": "Implicações e inclusões", "clear": 1, "say": "Segundo, o que significa a afirmação da aluna. Dizer que x ao quadrado igual a um equivale a x menor ou igual a um, é dizer que se cumprem as duas implicações. A ida diz que, para todo x de U, se x ao quadrado é um, então x é menor ou igual a um. Isso é o mesmo que dizer que A está contido em B. A volta diz que, para todo x de U, se x é menor ou igual a um, então x ao quadrado é um. Isso é o mesmo que dizer que B está contido em A. A equivalência seria então que A é igual a B. Decidimos qual das duas implicações é válida.", "L": [["goal", "x² = 1  ⟺  x ≤ 1   significa as duas implicações:"], ["sub", "(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1        é   A ⊆ B"], ["sub", "(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1        é   B ⊆ A"], ["txt", "A equivalência seria  A = B"]]},
+
+{"sub": "A ida é válida: A ⊆ B", "clear": 1, "say": "A ida é válida. Para provar que A está contido em B, basta verificar que cada elemento de A está em B, e A só tem dois elementos. Menos um está em B, porque aparece na sua lista. Um está em B, também. Logo A está contido em B. Dito com quantificadores, para todo x de U, se x ao quadrado é um, então x é menor ou igual a um. Anotamos isto à esquerda.", "L": [["hyp", "A = { −1, 1 } ,    B = { −2, −1, 0, 1 }"], ["sub", "−1 ∈ B"], ["sub", "1 ∈ B"], ["res", "A ⊆ B"], ["res", "∀ x ∈ U :  x² = 1 ⇒ x ≤ 1     é VÁLIDA"]], "pin": ["(⇒) x² = 1 ⇒ x ≤ 1 é VÁLIDA: A ⊆ B"]},
+
+{"title": "3) Contraexemplo para a recíproca", "sub": "Uma testemunha em B ∖ A", "clear": 1, "say": "A volta falha. Para refutar que B está contido em A, basta encontrar um elemento de B que não esteja em A. Esse elemento chama-se testemunha. Procuramos entre os elementos de B que não estão em A, ou seja, em B menos A. Este conjunto tem dois elementos, menos dois e zero. Qualquer um dos dois serve. Escolhemos zero. Zero é menor ou igual a um, logo está em B. Mas zero ao quadrado é zero, que é diferente de um, logo não está em A. Portanto, B não está contido em A, e a volta é falsa. O zero é um contraexemplo. Anotamos isto à esquerda.", "L": [["goal", "Refutar  B ⊆ A :  procurar uma testemunha em  B ∖ A"], ["sub", "B ∖ A = { −2, 0 }"], ["sub", "Escolhemos  x = 0"], ["sub", "0 ≤ 1  ⇒  0 ∈ B"], ["sub", "0² = 0 ≠ 1  ⇒  0 ∉ A"], ["res", "B ⊄ A :   (⇐) é FALSA ,  contraexemplo  x = 0"]], "pin": ["(⇐) x ≤ 1 ⇒ x² = 1 é FALSA: testemunha x = 0 ∈ B ∖ A"]},
+
+{"title": "4) Negação com quantificadores", "sub": "Negar a implicação que falha", "clear": 1, "say": "Quarto, a negação com quantificadores. A implicação que falha é, para todo x de U, se x é menor ou igual a um, então x ao quadrado é um. A sua negação obtém-se em dois passos. Primeiro, a negação de um para todo é um existe, e nega-se o que está dentro. Fica, existe x em U tal que não é verdade que, se x é menor ou igual a um, então x ao quadrado é um. Segundo, a negação de uma implicação P implica Q é P e não Q. Ou seja, cumpre-se P, e não se cumpre Q. Assim, existe x em U tal que x é menor ou igual a um, e x ao quadrado é diferente de um. Este é o contraexemplo que encontrámos. Anotamos isto à esquerda.", "L": [["hyp", "∀ x ∈ U :  x ≤ 1 ⇒ x² = 1"], ["sub", "¬ ∀  passa a ser  ∃ ¬ :"], ["sub", "∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )"], ["sub", "¬ ( P ⇒ Q )  equivale a  P ∧ ¬Q :"], ["res", "∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1"]], "pin": ["¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1"]},
+
+{"title": "Conclusão", "sub": "A afirmação da aluna é falsa", "clear": 1, "say": "Conclusão. A afirmação da aluna é falsa, porque a equivalência exige as duas implicações, e só uma é válida. É válida a ida, x ao quadrado igual a um implica x menor ou igual a um, porque A está contido em B. Falha a volta, e a sua negação é, existe x em U tal que x é menor ou igual a um e x ao quadrado é diferente de um. O zero é uma testemunha. Portanto A é diferente de B.", "L": [["res", "A ⊆ B  :  x² = 1 ⇒ x ≤ 1  é válida"], ["res", "B ⊄ A  :  x ≤ 1 ⇒ x² = 1  é falsa"], ["res", "Negação:  ∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1      (testemunha  x = 0)"], ["txt", "A equivalência é falsa:  A ≠ B"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' mais ').replace(/⊙/g,' vezes ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/antonio|antônio|donato|fabio|duarte|male|google português$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="De uma lista a um contraexemplo";$('sub').textContent="Exercício · Álgebra de conjuntos";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

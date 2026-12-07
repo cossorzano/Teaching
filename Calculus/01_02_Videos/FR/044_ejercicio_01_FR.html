@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D'une liste à un contre-exemple</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>À retenir</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Commencer</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Vitesse <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode enregistrement (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"fr-FR",
+"meta":{"nivel": 1, "titulo": "D'une liste à un contre-exemple", "enunciado": "Une élève affirme l'équivalence suivante dans U. Écrire A et B en extension, décider quelle implication est vraie, donner un contre-exemple pour celle qui échoue et écrire sa négation avec des quantificateurs.", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["U = { −2, −1, 0, 1, 2 }", "A = { x ∈ U :  x² = 1 }", "B = { x ∈ U :  x ≤ 1 }"], "figura": "ultima"},
+"steps":[
+{"title": "D'une liste à un contre-exemple", "sub": "Exercice · Algèbre des ensembles", "clear": 1, "say": "D'une liste à un contre-exemple. On travaille dans l'ensemble universel U, formé des nombres moins deux, moins un, zéro, un et deux. On définit deux sous-ensembles. A, les x de U tels que x au carré est égal à un. Et B, les x de U tels que x est inférieur ou égal à un. Une élève affirme que x au carré égal à un équivaut à x inférieur ou égal à un. Nous allons faire quatre choses. D'abord, écrire A et B en extension. Ensuite, décider quelle implication est vraie. Puis, trouver un contre-exemple pour celle qui échoue. Et enfin, écrire avec des quantificateurs la négation de cette implication.", "L": [["hyp", "U = { −2, −1, 0, 1, 2 }"], ["hyp", "A = { x ∈ U :  x² = 1 }"], ["hyp", "B = { x ∈ U :  x ≤ 1 }"], ["goal", "L'élève affirme :   x² = 1  ⟺  x ≤ 1   dans U"], ["txt", "1. A et B en extension   2. Quelle implication est vraie   3. Contre-exemple   4. Négation avec quantificateurs"]], "pin": ["U = {−2, −1, 0, 1, 2}"]},
+
+{"title": "1) A et B en extension", "sub": "A = { x ∈ U : x² = 1 }", "clear": 1, "say": "D'abord, on écrit A en extension. Pour cela, on examine un par un les cinq éléments de U, et on vérifie si leur carré vaut un. Moins deux, au carré, fait quatre, ce n'est pas un. Moins un, au carré, fait un, oui. Zéro, au carré, fait zéro, non. Un, au carré, fait un, oui. Deux, au carré, fait quatre, non. Donc A n'a que deux éléments, moins un et un.", "L": [["sub", "x = −2 :   x² = 4   ≠ 1    ✗"], ["sub", "x = −1 :   x² = 1   = 1    ✓"], ["sub", "x = 0 :   x² = 0   ≠ 1    ✗"], ["sub", "x = 1 :   x² = 1   = 1    ✓"], ["sub", "x = 2 :   x² = 4   ≠ 1    ✗"], ["res", "A = { −1, 1 }"]], "pin": ["A = { x ∈ U : x² = 1 } = { −1, 1 }"]},
+
+{"sub": "B = { x ∈ U : x ≤ 1 }", "clear": 1, "say": "Maintenant, on écrit B en extension, de la même façon. On vérifie si chaque élément de U est inférieur ou égal à un. Moins deux, oui. Moins un, oui. Zéro, oui. Un, oui, car il est égal à un. Deux, non, car il est strictement supérieur à un. Donc B a quatre éléments, moins deux, moins un, zéro et un.", "L": [["sub", "x = −2 :   −2 ≤ 1    ✓"], ["sub", "x = −1 :   −1 ≤ 1    ✓"], ["sub", "x = 0 :   0 ≤ 1    ✓"], ["sub", "x = 1 :   1 ≤ 1    ✓"], ["sub", "x = 2 :   2 ≤ 1  est faux    ✗"], ["res", "B = { −2, −1, 0, 1 }"]], "pin": ["B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }"]},
+
+{"sub": "A et B dessinés dans U", "clear": 1, "say": "Regardons les deux ensembles dessinés sur U. En vert, les éléments de A, moins un et un. En bleu, les éléments de B, tous sauf deux. On voit que A est à l'intérieur de B, mais que B a deux éléments de plus, moins deux et zéro.", "L": [["res", "A = { −1, 1 }      B = { −2, −1, 0, 1 }"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "2) Quelle implication est vraie ?", "sub": "Implications et inclusions", "clear": 1, "say": "Ensuite, que signifie l'affirmation de l'élève. Dire que x au carré égal à un équivaut à x inférieur ou égal à un, c'est dire que les deux implications sont vraies. Le sens direct dit que, pour tout x de U, si x au carré vaut un, alors x est inférieur ou égal à un. Cela revient à dire que A est inclus dans B. La réciproque dit que, pour tout x de U, si x est inférieur ou égal à un, alors x au carré vaut un. Cela revient à dire que B est inclus dans A. L'équivalence signifierait alors que A est égal à B. Décidons laquelle des deux implications est vraie.", "L": [["goal", "x² = 1  ⟺  x ≤ 1   signifie les deux implications :"], ["sub", "(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1        c'est   A ⊆ B"], ["sub", "(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1        c'est   B ⊆ A"], ["txt", "L'équivalence serait  A = B"]]},
+
+{"sub": "Le sens direct est vrai : A ⊆ B", "clear": 1, "say": "Le sens direct est vrai. Pour prouver que A est inclus dans B, il suffit de vérifier que chaque élément de A est dans B, et A n'a que deux éléments. Moins un est dans B, car il figure dans sa liste. Un est dans B, aussi. Donc A est inclus dans B. Avec des quantificateurs, pour tout x de U, si x au carré vaut un, alors x est inférieur ou égal à un. On le note à gauche.", "L": [["hyp", "A = { −1, 1 } ,    B = { −2, −1, 0, 1 }"], ["sub", "−1 ∈ B"], ["sub", "1 ∈ B"], ["res", "A ⊆ B"], ["res", "∀ x ∈ U :  x² = 1 ⇒ x ≤ 1     est VRAIE"]], "pin": ["(⇒) x² = 1 ⇒ x ≤ 1 est VRAIE: A ⊆ B"]},
+
+{"title": "3) Contre-exemple pour la réciproque", "sub": "Un témoin dans B ∖ A", "clear": 1, "say": "La réciproque échoue. Pour réfuter que B est inclus dans A, il suffit de trouver un élément de B qui n'est pas dans A. Un tel élément s'appelle un témoin. On cherche parmi les éléments de B qui ne sont pas dans A, c'est-à-dire dans B privé de A. Cet ensemble a deux éléments, moins deux et zéro. L'un ou l'autre convient. On choisit zéro. Zéro est inférieur ou égal à un, donc il est dans B. Mais zéro au carré vaut zéro, qui est différent de un, donc il n'est pas dans A. Par conséquent, B n'est pas inclus dans A, et la réciproque est fausse. Zéro est un contre-exemple. On le note à gauche.", "L": [["goal", "Réfuter  B ⊆ A :  chercher un témoin dans  B ∖ A"], ["sub", "B ∖ A = { −2, 0 }"], ["sub", "On choisit  x = 0"], ["sub", "0 ≤ 1  ⇒  0 ∈ B"], ["sub", "0² = 0 ≠ 1  ⇒  0 ∉ A"], ["res", "B ⊄ A :   (⇐) est FAUSSE ,  contre-exemple  x = 0"]], "pin": ["(⇐) x ≤ 1 ⇒ x² = 1 est FAUSSE: témoin x = 0 ∈ B ∖ A"]},
+
+{"title": "4) Négation avec quantificateurs", "sub": "Nier l'implication qui échoue", "clear": 1, "say": "Enfin, la négation avec des quantificateurs. L'implication qui échoue est, pour tout x de U, si x est inférieur ou égal à un, alors x au carré vaut un. Sa négation s'obtient en deux étapes. D'abord, la négation d'un pour tout est un il existe, et on nie ce qui est à l'intérieur. On obtient, il existe x dans U tel qu'il est faux que, si x est inférieur ou égal à un, alors x au carré vaut un. Ensuite, la négation d'une implication P implique Q est P et non Q. C'est-à-dire, P est vraie, et Q est fausse. Ainsi, il existe x dans U tel que x est inférieur ou égal à un, et x au carré est différent de un. C'est le contre-exemple que nous avons trouvé. On le note à gauche.", "L": [["hyp", "∀ x ∈ U :  x ≤ 1 ⇒ x² = 1"], ["sub", "¬ ∀  devient  ∃ ¬ :"], ["sub", "∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )"], ["sub", "¬ ( P ⇒ Q )  équivaut à  P ∧ ¬Q :"], ["res", "∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1"]], "pin": ["¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1"]},
+
+{"title": "Conclusion", "sub": "L'affirmation de l'élève est fausse", "clear": 1, "say": "Conclusion. L'affirmation de l'élève est fausse, car l'équivalence exige les deux implications, et une seule est vraie. Le sens direct est vrai, x au carré égal à un implique x inférieur ou égal à un, car A est inclus dans B. La réciproque échoue, et sa négation est, il existe x dans U tel que x est inférieur ou égal à un et x au carré est différent de un. Zéro est un témoin. Donc A est différent de B.", "L": [["res", "A ⊆ B  :  x² = 1 ⇒ x ≤ 1  est vraie"], ["res", "B ⊄ A  :  x ≤ 1 ⇒ x² = 1  est fausse"], ["res", "Négation:  ∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1      (témoin  x = 0)"], ["txt", "L'équivalence est fausse:  A ≠ B"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' fois ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Rejouer'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Reprendre'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/henri|paul|claude|remy|rémy|male|google français$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="D'une liste à un contre-exemple";$('sub').textContent="Exercice · Algèbre des ensembles";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>从列举到反例</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 1, "titulo": "从列举到反例", "enunciado": "一位学生断言在 U 中下面的等价成立。用列举法写出 A 和 B，判断哪个蕴涵成立，为不成立的那个给出反例，并用量词写出它的否定。", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["U = { −2, −1, 0, 1, 2 }", "A = { x ∈ U :  x² = 1 }", "B = { x ∈ U :  x ≤ 1 }"], "figura": "ultima"},
+"steps":[
+{"title": "从列举到反例", "sub": "练习 · 集合代数", "clear": 1, "say": "从列举到反例。我们在全集 U 中讨论，U 由负二、负一、零、一和二这五个数组成。我们定义两个子集。A，是 U 中满足 x 的平方等于一的 x。B，是 U 中满足 x 小于或等于一的 x。一位学生断言，x 的平方等于一，等价于 x 小于或等于一。我们要做四件事。第一，用列举法写出 A 和 B。第二，判断哪个蕴涵成立。第三，为不成立的那个找一个反例。第四，用量词写出这个蕴涵的否定。", "L": [["hyp", "U = { −2, −1, 0, 1, 2 }"], ["hyp", "A = { x ∈ U :  x² = 1 }"], ["hyp", "B = { x ∈ U :  x ≤ 1 }"], ["goal", "学生说：   x² = 1  ⟺  x ≤ 1   在 U 中"], ["txt", "1. 用列举法写出 A 和 B   2. 哪个蕴涵成立   3. 反例   4. 用量词写出否定"]], "pin": ["U = {−2, −1, 0, 1, 2}"]},
+
+{"title": "1) 用列举法写出 A 和 B", "sub": "A = { x ∈ U : x² = 1 }", "clear": 1, "say": "首先，用列举法写出 A。为此，我们逐一检查 U 的五个元素，看它们的平方是否等于一。负二的平方是四，不等于一。负一的平方是一，是。零的平方是零，不是。一的平方是一，是。二的平方是四，不是。所以 A 只有两个元素，负一和一。", "L": [["sub", "x = −2 :   x² = 4   ≠ 1    ✗"], ["sub", "x = −1 :   x² = 1   = 1    ✓"], ["sub", "x = 0 :   x² = 0   ≠ 1    ✗"], ["sub", "x = 1 :   x² = 1   = 1    ✓"], ["sub", "x = 2 :   x² = 4   ≠ 1    ✗"], ["res", "A = { −1, 1 }"]], "pin": ["A = { x ∈ U : x² = 1 } = { −1, 1 }"]},
+
+{"sub": "B = { x ∈ U : x ≤ 1 }", "clear": 1, "say": "现在用同样的方法写出 B。我们检查 U 的每个元素是否小于或等于一。负二，是。负一，是。零，是。一，是，因为它等于一。二，不是，因为它大于一。所以 B 有四个元素，负二、负一、零和一。", "L": [["sub", "x = −2 :   −2 ≤ 1    ✓"], ["sub", "x = −1 :   −1 ≤ 1    ✓"], ["sub", "x = 0 :   0 ≤ 1    ✓"], ["sub", "x = 1 :   1 ≤ 1    ✓"], ["sub", "x = 2 :   2 ≤ 1  不成立    ✗"], ["res", "B = { −2, −1, 0, 1 }"]], "pin": ["B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }"]},
+
+{"sub": "在 U 中画出 A 和 B", "clear": 1, "say": "我们看看画在 U 上的这两个集合。绿色的是 A 的元素，负一和一。蓝色的是 B 的元素，除了二以外的所有元素。可以看到 A 在 B 里面，但 B 多出两个元素，负二和零。", "L": [["res", "A = { −1, 1 }      B = { −2, −1, 0, 1 }"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "2) 哪个蕴涵成立？", "sub": "蕴涵与包含", "clear": 1, "say": "第二，这位学生的说法是什么意思。说 x 的平方等于一等价于 x 小于或等于一，就是说两个蕴涵都成立。正向蕴涵是说，对 U 中所有的 x，如果 x 的平方等于一，那么 x 小于或等于一。这就等于说 A 包含于 B。逆向蕴涵是说，对 U 中所有的 x，如果 x 小于或等于一，那么 x 的平方等于一。这就等于说 B 包含于 A。于是等价就意味着 A 等于 B。我们来判断这两个蕴涵中哪个成立。", "L": [["goal", "x² = 1  ⟺  x ≤ 1   表示两个蕴涵都成立："], ["sub", "(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1        即   A ⊆ B"], ["sub", "(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1        即   B ⊆ A"], ["txt", "等价就意味着  A = B"]]},
+
+{"sub": "正向蕴涵成立：A ⊆ B", "clear": 1, "say": "正向蕴涵成立。要证明 A 包含于 B，只需检查 A 的每个元素都在 B 中，而 A 只有两个元素。负一在 B 中，因为它出现在 B 的列表里。一也在 B 中。所以 A 包含于 B。用量词来说，对 U 中所有的 x，如果 x 的平方等于一，那么 x 小于或等于一。我们把它记在左边。", "L": [["hyp", "A = { −1, 1 } ,    B = { −2, −1, 0, 1 }"], ["sub", "−1 ∈ B"], ["sub", "1 ∈ B"], ["res", "A ⊆ B"], ["res", "∀ x ∈ U :  x² = 1 ⇒ x ≤ 1     成立"]], "pin": ["(⇒) x² = 1 ⇒ x ≤ 1 成立: A ⊆ B"]},
+
+{"title": "3) 逆命题的反例", "sub": "B ∖ A 中的见证", "clear": 1, "say": "逆向蕴涵不成立。要否定 B 包含于 A，只需找到 B 中一个不在 A 中的元素。这样的元素叫做见证。我们在 B 中不属于 A 的元素里找，也就是在 B 减 A 中找。这个集合有两个元素，负二和零。任取一个都可以。我们取零。零小于或等于一，所以它在 B 中。但零的平方是零，不等于一，所以它不在 A 中。因此 B 不包含于 A，逆向蕴涵不成立。零就是一个反例。我们把它记在左边。", "L": [["goal", "否定  B ⊆ A ：  在  B ∖ A  中找一个见证"], ["sub", "B ∖ A = { −2, 0 }"], ["sub", "取  x = 0"], ["sub", "0 ≤ 1  ⇒  0 ∈ B"], ["sub", "0² = 0 ≠ 1  ⇒  0 ∉ A"], ["res", "B ⊄ A :   (⇐) 不成立 ,  反例  x = 0"]], "pin": ["(⇐) x ≤ 1 ⇒ x² = 1 不成立: 见证 x = 0 ∈ B ∖ A"]},
+
+{"title": "4) 用量词写出否定", "sub": "否定不成立的蕴涵", "clear": 1, "say": "第四，用量词写出否定。不成立的蕴涵是：对 U 中所有的 x，如果 x 小于或等于一，那么 x 的平方等于一。它的否定分两步得到。第一步，对所有的否定是存在，并且要否定里面的部分。得到：存在 U 中的 x，使得如果 x 小于或等于一，那么 x 的平方等于一，这句话不成立。第二步，蕴涵 P 推出 Q 的否定是 P 并且非 Q。也就是说，P 成立，而 Q 不成立。于是，存在 U 中的 x，使得 x 小于或等于一，并且 x 的平方不等于一。这正是我们找到的反例。我们把它记在左边。", "L": [["hyp", "∀ x ∈ U :  x ≤ 1 ⇒ x² = 1"], ["sub", "¬ ∀  变为  ∃ ¬ :"], ["sub", "∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )"], ["sub", "¬ ( P ⇒ Q )  等价于  P ∧ ¬Q :"], ["res", "∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1"]], "pin": ["¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1"]},
+
+{"title": "结论", "sub": "这位学生的说法是错的", "clear": 1, "say": "结论。这位学生的说法是错的，因为等价要求两个蕴涵都成立，而只有一个成立。正向蕴涵成立，x 的平方等于一推出 x 小于或等于一，因为 A 包含于 B。逆向蕴涵不成立，它的否定是：存在 U 中的 x，使得 x 小于或等于一，并且 x 的平方不等于一。零是一个见证。所以 A 不等于 B。", "L": [["res", "A ⊆ B  :  x² = 1 ⇒ x ≤ 1  成立"], ["res", "B ⊄ A  :  x ≤ 1 ⇒ x² = 1  不成立"], ["res", "否定:  ∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1      (见证  x = 0)"], ["txt", "等价不成立:  A ≠ B"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="从列举到反例";$('sub').textContent="练习 · 集合代数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

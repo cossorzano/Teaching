@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From a list to a counterexample</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 1, "titulo": "From a list to a counterexample", "enunciado": "A student claims the following equivalence in U. Write A and B by listing their elements, decide which implication holds, give a counterexample for the one that fails and write its negation with quantifiers.", "tesis": "<span dir='ltr'>x² = 1  ⟺  x ≤ 1</span>", "datos": ["U = { −2, −1, 0, 1, 2 }", "A = { x ∈ U :  x² = 1 }", "B = { x ∈ U :  x ≤ 1 }"], "figura": "ultima"},
+"steps":[
+{"title": "From a list to a counterexample", "sub": "Exercise · Algebra of sets", "clear": 1, "say": "From a list to a counterexample. We work in the universal set U, made up of the numbers minus two, minus one, zero, one and two. We define two subsets. A, the x in U such that x squared equals one. And B, the x in U such that x is less than or equal to one. A student claims that x squared equal to one is equivalent to x less than or equal to one. We are going to do four things. First, write A and B by listing their elements. Second, decide which implication holds. Third, find a counterexample for the one that fails. And fourth, write the negation of that implication with quantifiers.", "L": [["hyp", "U = { −2, −1, 0, 1, 2 }"], ["hyp", "A = { x ∈ U :  x² = 1 }"], ["hyp", "B = { x ∈ U :  x ≤ 1 }"], ["goal", "The student says:   x² = 1  ⟺  x ≤ 1   in U"], ["txt", "1. A and B by listing   2. Which implication holds   3. Counterexample   4. Negation with quantifiers"]], "pin": ["U = {−2, −1, 0, 1, 2}"]},
+
+{"title": "1) A and B by listing", "sub": "A = { x ∈ U : x² = 1 }", "clear": 1, "say": "First, we write A by listing its elements. To do so, we look at the five elements of U one by one, and check whether their square equals one. Minus two, squared, is four, not one. Minus one, squared, is one, yes. Zero, squared, is zero, no. One, squared, is one, yes. Two, squared, is four, no. So A has only two elements, minus one and one.", "L": [["sub", "x = −2 :   x² = 4   ≠ 1    ✗"], ["sub", "x = −1 :   x² = 1   = 1    ✓"], ["sub", "x = 0 :   x² = 0   ≠ 1    ✗"], ["sub", "x = 1 :   x² = 1   = 1    ✓"], ["sub", "x = 2 :   x² = 4   ≠ 1    ✗"], ["res", "A = { −1, 1 }"]], "pin": ["A = { x ∈ U : x² = 1 } = { −1, 1 }"]},
+
+{"sub": "B = { x ∈ U : x ≤ 1 }", "clear": 1, "say": "Now we write B by listing its elements, in the same way. We check whether each element of U is less than or equal to one. Minus two, yes. Minus one, yes. Zero, yes. One, yes, because it is equal to one. Two, no, because it is greater than one. So B has four elements, minus two, minus one, zero and one.", "L": [["sub", "x = −2 :   −2 ≤ 1    ✓"], ["sub", "x = −1 :   −1 ≤ 1    ✓"], ["sub", "x = 0 :   0 ≤ 1    ✓"], ["sub", "x = 1 :   1 ≤ 1    ✓"], ["sub", "x = 2 :   2 ≤ 1  is false    ✗"], ["res", "B = { −2, −1, 0, 1 }"]], "pin": ["B = { x ∈ U : x ≤ 1 } = { −2, −1, 0, 1 }"]},
+
+{"sub": "A and B drawn inside U", "clear": 1, "say": "Let us look at the two sets drawn on U. In green, the elements of A, minus one and one. In blue, the elements of B, all except two. We can see that A lies inside B, but B has two more elements, minus two and zero.", "L": [["res", "A = { −1, 1 }      B = { −2, −1, 0, 1 }"], ["txt", "<svg dir='ltr' viewBox='0 0 600 150' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='50' y='38' width='392' height='80' rx='28' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='60' y='32' fill='#7cc4ff' font-size='20'>B</text><circle cx='190' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><circle cx='410' cy='78' r='25' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='190' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><text x='410' y='20' fill='#7be0a0' font-size='20' text-anchor='middle'>A</text><circle cx='80' cy='78' r='4' fill='#f1efe4'/><text x='80' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−2</text><circle cx='190' cy='78' r='4' fill='#f1efe4'/><text x='190' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>−1</text><circle cx='300' cy='78' r='4' fill='#f1efe4'/><text x='300' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>0</text><circle cx='410' cy='78' r='4' fill='#f1efe4'/><text x='410' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>1</text><circle cx='520' cy='78' r='4' fill='#f1efe4'/><text x='520' y='140' fill='#f1efe4' font-size='22' text-anchor='middle'>2</text></svg>"]]},
+
+{"title": "2) Which implication holds?", "sub": "Implications and inclusions", "clear": 1, "say": "Second, what the student's claim means. Saying that x squared equal to one is equivalent to x less than or equal to one means that both implications hold. The forward direction says that, for every x in U, if x squared is one, then x is less than or equal to one. That is the same as saying that A is contained in B. The converse says that, for every x in U, if x is less than or equal to one, then x squared is one. That is the same as saying that B is contained in A. The equivalence would then mean that A equals B. Let us decide which of the two implications holds.", "L": [["goal", "x² = 1  ⟺  x ≤ 1   means both implications:"], ["sub", "(⇒)  ∀ x ∈ U :  x² = 1 ⇒ x ≤ 1        is   A ⊆ B"], ["sub", "(⇐)  ∀ x ∈ U :  x ≤ 1 ⇒ x² = 1        is   B ⊆ A"], ["txt", "The equivalence would be  A = B"]]},
+
+{"sub": "The forward direction holds: A ⊆ B", "clear": 1, "say": "The forward direction holds. To prove that A is contained in B, it is enough to check that each element of A is in B, and A has only two elements. Minus one is in B, because it appears in its list. One is in B, too. So A is contained in B. In terms of quantifiers, for every x in U, if x squared is one, then x is less than or equal to one. We note it down on the left.", "L": [["hyp", "A = { −1, 1 } ,    B = { −2, −1, 0, 1 }"], ["sub", "−1 ∈ B"], ["sub", "1 ∈ B"], ["res", "A ⊆ B"], ["res", "∀ x ∈ U :  x² = 1 ⇒ x ≤ 1     HOLDS"]], "pin": ["(⇒) x² = 1 ⇒ x ≤ 1 HOLDS: A ⊆ B"]},
+
+{"title": "3) Counterexample for the converse", "sub": "A witness in B ∖ A", "clear": 1, "say": "The converse fails. To refute that B is contained in A, it is enough to find an element of B that is not in A. Such an element is called a witness. We look among the elements of B that are not in A, that is, in B minus A. This set has two elements, minus two and zero. Either of them works. We choose zero. Zero is less than or equal to one, so it is in B. But zero squared is zero, which is different from one, so it is not in A. Therefore B is not contained in A, and the converse is false. Zero is a counterexample. We note it down on the left.", "L": [["goal", "Refute  B ⊆ A :  look for a witness in  B ∖ A"], ["sub", "B ∖ A = { −2, 0 }"], ["sub", "We choose  x = 0"], ["sub", "0 ≤ 1  ⇒  0 ∈ B"], ["sub", "0² = 0 ≠ 1  ⇒  0 ∉ A"], ["res", "B ⊄ A :   (⇐) is FALSE ,  counterexample  x = 0"]], "pin": ["(⇐) x ≤ 1 ⇒ x² = 1 is FALSE: witness x = 0 ∈ B ∖ A"]},
+
+{"title": "4) Negation with quantifiers", "sub": "Negating the implication that fails", "clear": 1, "say": "Fourth, the negation with quantifiers. The implication that fails is, for every x in U, if x is less than or equal to one, then x squared is one. Its negation is obtained in two steps. First, the negation of a for all is a there exists, and we negate what is inside. We get, there exists x in U such that it is not true that, if x is less than or equal to one, then x squared is one. Second, the negation of an implication P implies Q is P and not Q. That is, P holds, and Q does not hold. So, there exists x in U such that x is less than or equal to one, and x squared is different from one. This is the counterexample we found. We note it down on the left.", "L": [["hyp", "∀ x ∈ U :  x ≤ 1 ⇒ x² = 1"], ["sub", "¬ ∀  becomes  ∃ ¬ :"], ["sub", "∃ x ∈ U :  ¬ ( x ≤ 1 ⇒ x² = 1 )"], ["sub", "¬ ( P ⇒ Q )  is equivalent to  P ∧ ¬Q :"], ["res", "∃ x ∈ U :   x ≤ 1  ∧  x² ≠ 1"]], "pin": ["¬(⇐):  ∃ x ∈ U : x ≤ 1 ∧ x² ≠ 1"]},
+
+{"title": "Conclusion", "sub": "The student's claim is false", "clear": 1, "say": "Conclusion. The student's claim is false, because the equivalence requires both implications, and only one of them holds. The forward direction holds, x squared equal to one implies x less than or equal to one, because A is contained in B. The converse fails, and its negation is, there exists x in U such that x is less than or equal to one and x squared is different from one. Zero is a witness. Therefore A is different from B.", "L": [["res", "A ⊆ B  :  x² = 1 ⇒ x ≤ 1  holds"], ["res", "B ⊄ A  :  x ≤ 1 ⇒ x² = 1  is false"], ["res", "Negation:  ∃ x ∈ U :  x ≤ 1 ∧ x² ≠ 1      (witness  x = 0)"], ["txt", "The equivalence is false:  A ≠ B"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="From a list to a counterexample";$('sub').textContent="Exercise · Algebra of sets";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
