@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кто выбирает первым?</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Запомним</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Начать</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Скорость <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Режим записи (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ru-RU",
+"meta":{"nivel": 1, "titulo": "Кто выбирает первым?", "enunciado": "Игра в двух версиях, в зависимости от того, кто выбирает первым. В каждой версии записать утверждение с кванторами и его отрицание и выяснить, какие из них истинны.", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["E = { 1, 2, 3 }"]},
+"steps":[
+{"title": "Кто выбирает первым?", "sub": "Упражнение · Логика и кванторы", "clear": 1, "say": "Кто выбирает первым? Мы работаем с множеством Е, которое состоит из чисел один, два и три. Посмотрим, как меняется смысл фразы, когда меняется порядок кванторов. Представим игру двух игроков. В версии один первый игрок выбирает число икс из Е. Затем второй игрок, уже зная икс, отвечает числом игрек из Е, которое больше икс. Вопрос в том, может ли второй игрок всегда ответить? В версии два меняется одно. Второй игрок должен объявить своё число игрек до того, как увидит икс. И это единственное игрек должно подходить для всех икс, то есть должно выполняться, что икс меньше или равно игрек, для любого икс из Е. В каждой версии мы запишем утверждение с кванторами и его отрицание и выясним, какие из них истинны.", "L": [["hyp", "E = { 1, 2, 3 }"], ["txt", "Версия 1:  первый игрок выбирает  x ∈ E ."], ["txt", "Второй игрок, зная x, отвечает числом  y ∈ E ,  таким что  x &lt; y ."], ["txt", "Версия 2:  второй игрок объявляет  y  ДО того, как увидит x ."], ["txt", "Это  y  должно удовлетворять  x ≤ y  для всех  x ∈ E ."], ["goal", "В каждой версии: записать утверждение и его отрицание и выяснить, какие из них истинны"]], "pin": ["E = { 1, 2, 3 }"]},
+
+{"title": "Версия 1: сначала x, потом y", "sub": "«Ответить можно всегда»", "clear": 1, "say": "Версия один. Сначала выбирается икс, а потом ищется игрек, такое что икс меньше игрек. Фраза, ответить можно всегда, означает, что какое бы икс ни выбрали, существует игрек из Е, большее икс. С кванторами: для любого икс из Е существует игрек из Е, такое что икс меньше игрек. Обрати внимание на порядок: сначала для любого, а потом существует. Игрек может зависеть от икс, потому что его ищут, уже зная икс.", "L": [["hyp", "Версия 1:  выбирается x, потом ищется y"], ["goal", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["txt", "Сначала  ∀ x ,  потом  ∃ y :  y может зависеть от x"]]},
+
+{"sub": "Проверка по случаям", "clear": 1, "say": "Истинно ли это? Проверим каждое возможное икс. Если икс равно одному, ответ есть, например игрек, равное двум, или игрек, равное трём. Если икс равно двум, ответ есть, игрек, равное трём. Но если икс равно трём, ни один элемент Е не больше трёх, так что ответа нет. Достаточно одного икс без ответа, чтобы утверждение было неверным. Следовательно, версия один ложна. Запишем это слева.", "L": [["sub", "x = 1 :   y = 2  (или y = 3)    ✓"], ["sub", "x = 2 :   y = 3    ✓"], ["sub", "x = 3 :   ни одно y ∈ E не удовлетворяет  3 &lt; y    ✗"], ["res", "Есть x без ответа  ⇒  версия 1 ЛОЖНА"]], "pin": ["V1: ∀x ∃y : x &lt; y   ЛОЖНО  (у x = 3 нет ответа)"]},
+
+{"sub": "Отрицание версии 1", "clear": 1, "say": "Теперь отрицание версии один. Используем три правила. Правило один: отрицание квантора для любого даёт существует, а внутренняя часть отрицается. Правило два: отрицание квантора существует даёт для любого, а внутренняя часть отрицается. Правило три: отрицание того, что икс меньше игрек, это икс больше или равно игрек. Применим правила по шагам. Отрицаем для любого икс и получаем: существует икс, для которого не существует игрек, такого что икс меньше игрек. Отрицаем существует игрек и получаем: для любого игрек неверно, что икс меньше игрек. А неверно, что икс меньше игрек, означает, что икс больше или равно игрек. Итак, отрицание: существует икс из Е, такое что для любого игрек из Е икс больше или равно игрек. Запишем это слева.", "L": [["txt", "Правило 1:   ¬ ∀  переходит в  ∃ ¬"], ["txt", "Правило 2:   ¬ ∃  переходит в  ∀ ¬"], ["txt", "Правило 3:   ¬ ( x &lt; y )  это  x ≥ y"], ["hyp", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["sub", "∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )"], ["sub", "∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )"], ["res", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"]], "pin": ["¬V1: ∃x ∀y : x ≥ y"]},
+
+{"sub": "Проверка отрицания", "clear": 1, "say": "Истинно ли это отрицание? Оно должно быть истинным, ведь версия один ложна. Проверим. Достаточно взять икс, равное трём. Тогда три больше или равно одному, три больше или равно двум, и три больше или равно трём. Это выполняется для любого игрек из Е. Значит, отрицание истинно. И это согласуется с тем, что мы видели: версия один ложна, а её отрицание истинно. Икс, равное трём, это свидетель.", "L": [["goal", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"], ["sub", "Выбираем  x = 3  (свидетель)"], ["sub", "3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓"], ["res", "Отрицание ИСТИННО"], ["txt", "Согласовано:  V1 ложна  ⟺  ¬V1 истинно"]], "pin": ["¬V1 ИСТИННО: свидетель x = 3"]},
+
+{"title": "Версия 2: сначала y, потом x", "sub": "Одно y для всех x", "clear": 1, "say": "Версия два. Теперь нужно заранее объявить одно игрек, которое подходит для всех икс. То есть сначала объявляется игрек, и это же игрек должно удовлетворять условию: для любого икс из Е икс меньше или равно игрек. С кванторами: существует игрек из Е, такое что для любого икс из Е икс меньше или равно игрек. Мы поменяли порядок. Теперь сначала идёт существует, а потом для любого. Теперь игрек не может зависеть от икс, потому что его объявляют заранее.", "L": [["hyp", "Версия 2:  сначала объявляется y"], ["goal", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["txt", "Сначала  ∃ y ,  потом  ∀ x :  y НЕ может зависеть от x"]]},
+
+{"sub": "Проверка каждого объявления", "clear": 1, "say": "Истинно ли это? Переберём все возможные объявления. Если объявить игрек, равное одному, не подходит икс, равное двум, потому что два не меньше и не равно одному. Если объявить игрек, равное двум, не подходит икс, равное трём. Но если объявить игрек, равное трём, то один меньше или равно трём, два меньше или равно трём, и три меньше или равно трём. Это подходит для всех икс. Достаточно одного удачного объявления, поэтому версия два истинна. Запишем это слева.", "L": [["sub", "y = 1 :   x = 2  не удовлетворяет  2 ≤ 1    ✗"], ["sub", "y = 2 :   x = 3  не удовлетворяет  3 ≤ 2    ✗"], ["sub", "y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓"], ["res", "Объявление  y = 3  подходит  ⇒  версия 2 ИСТИННА"]], "pin": ["V2: ∃y ∀x : x ≤ y   ИСТИННО  (y = 3)"]},
+
+{"sub": "Отрицание версии 2", "clear": 1, "say": "Отрицание версии два. Применяем те же правила. Отрицаем существует игрек и получаем: для любого игрек неверно, что для любого икс икс меньше или равно игрек. Отрицаем для любого икс и получаем: существует икс, для которого неверно, что икс меньше или равно игрек. А это означает, что икс больше игрек. Итак, отрицание: для любого игрек из Е существует икс из Е, такое что икс больше игрек. Запишем это слева.", "L": [["hyp", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["sub", "∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )"], ["sub", "∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )"], ["res", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"]], "pin": ["¬V2: ∀y ∃x : x &gt; y"]},
+
+{"sub": "Проверка отрицания", "clear": 1, "say": "Истинно ли это отрицание? Оно должно быть ложным, ведь версия два истинна. Проверим. Оно не выполняется именно при игрек, равном трём, потому что в Е нет ни одного икс, большего трёх. Достаточно одного игрек без ответа, чтобы квантор для любого не выполнялся. Значит, отрицание ложно, что согласуется с тем, что версия два истинна.", "L": [["goal", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"], ["sub", "y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓"], ["sub", "y = 3 :  ни одно x ∈ E не удовлетворяет  x &gt; 3    ✗"], ["res", "Отрицание ЛОЖНО"], ["txt", "Согласовано:  V2 истинно  ⟺  ¬V2 ложна"]], "pin": ["¬V2 ЛОЖНО: не выполняется при y = 3"]},
+
+{"title": "Вывод", "sub": "Кто выбирает первым?", "clear": 1, "say": "Вывод. Обе версии используют одни и те же буквы и одну и ту же идею, но с разным порядком кванторов, и у них разные истинностные значения. Истинны два утверждения. Первое, отрицание версии один: существует икс, такое что для любого игрек икс больше или равно игрек. Второе, версия два: существует игрек, такое что для любого икс икс меньше или равно игрек. Два других ложны. Первое, версия один: для любого икс существует игрек, такое что икс меньше игрек. Второе, отрицание версии два: для любого игрек существует икс, такое что икс больше игрек. В версии один игрек может зависеть от икс. В версии два игрек объявляется заранее и зависеть от икс не может. Изменение порядка кванторов меняет смысл.", "L": [["txt", "ИСТИННЫ"], ["res", "¬V1:   ∃ x ∀ y :  x ≥ y"], ["res", "V2:   ∃ y ∀ x :  x ≤ y"], ["txt", "ЛОЖНЫ"], ["bad", "V1:   ∀ x ∃ y :  x &lt; y"], ["bad", "¬V2:   ∀ y ∃ x :  x &gt; y"], ["txt", "Изменение порядка кванторов меняет смысл."]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' плюс ').replace(/⊙/g,' умножить на ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Повторить'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Продолжить'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Пауза';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Пауза';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/dmitry|pavel|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Кто выбирает первым?";$('sub').textContent="Упражнение · Логика и кванторы";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

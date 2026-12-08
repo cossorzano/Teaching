@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siapa yang memilih lebih dulu?</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Ingat</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Mulai</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Kecepatan <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode rekam (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"id-ID",
+"meta":{"nivel": 1, "titulo": "Siapa yang memilih lebih dulu?", "enunciado": "Sebuah permainan dengan dua versi, tergantung siapa yang memilih lebih dulu. Pada setiap versi, tuliskan pernyataannya dengan kuantor beserta negasinya, lalu tentukan mana yang benar.", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["E = { 1, 2, 3 }"]},
+"steps":[
+{"title": "Siapa yang memilih lebih dulu?", "sub": "Latihan · Logika dan kuantor", "clear": 1, "say": "Siapa yang memilih lebih dulu? Kita bekerja dengan himpunan E, yang terdiri atas bilangan satu, dua, dan tiga. Kita akan melihat bagaimana makna sebuah kalimat berubah ketika urutan kuantornya berubah. Bayangkan sebuah permainan dengan dua pemain. Pada versi satu, pemain pertama memilih sebuah bilangan x di E. Kemudian pemain kedua, yang sudah mengetahui x, menjawab dengan sebuah bilangan y di E yang lebih besar dari x. Pertanyaannya, apakah pemain kedua selalu bisa menjawab? Pada versi dua, ada satu hal yang berubah. Pemain kedua harus mengumumkan bilangan y sebelum melihat x. Dan satu y itu harus berlaku untuk semua x, yaitu harus memenuhi x kurang dari atau sama dengan y, untuk setiap x di E. Pada setiap versi kita akan menuliskan pernyataannya dengan kuantor, beserta negasinya, lalu menentukan mana yang benar.", "L": [["hyp", "E = { 1, 2, 3 }"], ["txt", "Versi 1:  pemain pertama memilih  x ∈ E ."], ["txt", "Pemain kedua, setelah melihat x, menjawab dengan  y ∈ E  sehingga  x &lt; y ."], ["txt", "Versi 2:  pemain kedua mengumumkan  y  SEBELUM melihat x ."], ["txt", "y  itu harus memenuhi  x ≤ y  untuk setiap  x ∈ E ."], ["goal", "Pada setiap versi: tuliskan pernyataan dan negasinya, lalu tentukan mana yang benar"]], "pin": ["E = { 1, 2, 3 }"]},
+
+{"title": "Versi 1: x dulu, lalu y", "sub": "“Selalu bisa menjawab”", "clear": 1, "say": "Versi satu. Pertama x dipilih, lalu dicari y dengan x kurang dari y. Kalimat, selalu bisa menjawab, berarti bahwa, apa pun x yang dipilih, ada y di E yang lebih besar dari x. Dengan kuantor, untuk setiap x di E, ada y di E sehingga x kurang dari y. Perhatikan urutannya, pertama untuk setiap, lalu ada. y boleh bergantung pada x, karena y dicari setelah x diketahui.", "L": [["hyp", "Versi 1:  x dipilih, lalu y dicari"], ["goal", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["txt", "Pertama  ∀ x ,  lalu  ∃ y :  y boleh bergantung pada x"]]},
+
+{"sub": "Pemeriksaan kasus per kasus", "clear": 1, "say": "Apakah ini benar? Kita periksa setiap x yang mungkin. Jika x sama dengan satu, ada jawaban, misalnya y sama dengan dua, atau y sama dengan tiga. Jika x sama dengan dua, ada jawaban, y sama dengan tiga. Tetapi jika x sama dengan tiga, tidak ada anggota E yang lebih besar dari tiga, jadi tidak ada jawaban. Cukup satu x tanpa jawaban agar pernyataan itu gagal. Jadi versi satu salah. Kita catat di sebelah kiri.", "L": [["sub", "x = 1 :   y = 2  (atau y = 3)    ✓"], ["sub", "x = 2 :   y = 3    ✓"], ["sub", "x = 3 :   tidak ada y ∈ E yang memenuhi  3 &lt; y    ✗"], ["res", "Ada x tanpa jawaban  ⇒  versi 1 SALAH"]], "pin": ["V1: ∀x ∃y : x &lt; y   SALAH  (x = 3 tidak punya jawaban)"]},
+
+{"sub": "Negasi versi 1", "clear": 1, "say": "Sekarang negasi dari versi satu. Kita gunakan tiga aturan. Aturan satu, negasi dari untuk setiap adalah ada, dengan bagian dalamnya dinegasikan. Aturan dua, negasi dari ada adalah untuk setiap, dengan bagian dalamnya dinegasikan. Aturan tiga, negasi dari x kurang dari y adalah x lebih besar dari atau sama dengan y. Kita terapkan aturan-aturan itu langkah demi langkah. Kita negasikan untuk setiap x, dan diperoleh ada x sehingga tidak ada y dengan x kurang dari y. Kita negasikan ada y, dan diperoleh untuk setiap y, tidak x kurang dari y. Dan tidak x kurang dari y adalah x lebih besar dari atau sama dengan y. Jadi negasinya adalah, ada x di E sehingga untuk setiap y di E, x lebih besar dari atau sama dengan y. Kita catat di sebelah kiri.", "L": [["txt", "Aturan 1:   ¬ ∀  menjadi  ∃ ¬"], ["txt", "Aturan 2:   ¬ ∃  menjadi  ∀ ¬"], ["txt", "Aturan 3:   ¬ ( x &lt; y )  adalah  x ≥ y"], ["hyp", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["sub", "∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )"], ["sub", "∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )"], ["res", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"]], "pin": ["¬V1: ∃x ∀y : x ≥ y"]},
+
+{"sub": "Memeriksa negasinya", "clear": 1, "say": "Apakah negasi ini benar? Harus benar, karena versi satu salah. Mari kita periksa. Cukup pilih x sama dengan tiga. Maka tiga lebih besar dari atau sama dengan satu, tiga lebih besar dari atau sama dengan dua, dan tiga lebih besar dari atau sama dengan tiga. Ini berlaku untuk setiap y di E. Jadi negasinya benar. Dan ini sesuai dengan yang kita lihat, versi satu salah, dan negasinya benar. x sama dengan tiga adalah saksinya.", "L": [["goal", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"], ["sub", "Kita pilih  x = 3  (saksi)"], ["sub", "3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓"], ["res", "Negasinya BENAR"], ["txt", "Konsisten:  V1 salah  ⟺  ¬V1 benar"]], "pin": ["¬V1 BENAR: saksi x = 3"]},
+
+{"title": "Versi 2: y dulu, lalu x", "sub": "Satu y untuk semua x", "clear": 1, "say": "Versi dua. Sekarang harus diumumkan lebih dulu satu y yang berlaku untuk semua x. Artinya, pertama y diumumkan, dan y yang sama itu harus memenuhi, untuk setiap x di E, x kurang dari atau sama dengan y. Dengan kuantor, ada y di E sehingga untuk setiap x di E, x kurang dari atau sama dengan y. Kita telah mengubah urutannya. Sekarang ada datang lebih dulu, lalu untuk setiap. Sekarang y tidak boleh bergantung pada x, karena y diumumkan lebih dulu.", "L": [["hyp", "Versi 2:  y diumumkan lebih dulu"], ["goal", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["txt", "Pertama  ∃ y ,  lalu  ∀ x :  y TIDAK boleh bergantung pada x"]]},
+
+{"sub": "Memeriksa setiap pengumuman", "clear": 1, "say": "Apakah ini benar? Kita coba setiap pengumuman yang mungkin. Jika kita umumkan y sama dengan satu, gagal untuk x sama dengan dua, karena dua tidak kurang dari atau sama dengan satu. Jika kita umumkan y sama dengan dua, gagal untuk x sama dengan tiga. Tetapi jika kita umumkan y sama dengan tiga, satu kurang dari atau sama dengan tiga, dua kurang dari atau sama dengan tiga, dan tiga kurang dari atau sama dengan tiga. Berlaku untuk semua x. Cukup satu pengumuman yang berhasil, jadi versi dua benar. Kita catat di sebelah kiri.", "L": [["sub", "y = 1 :   x = 2  tidak memenuhi  2 ≤ 1    ✗"], ["sub", "y = 2 :   x = 3  tidak memenuhi  3 ≤ 2    ✗"], ["sub", "y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓"], ["res", "Pengumuman  y = 3  berhasil  ⇒  versi 2 BENAR"]], "pin": ["V2: ∃y ∀x : x ≤ y   BENAR  (y = 3)"]},
+
+{"sub": "Negasi versi 2", "clear": 1, "say": "Negasi dari versi dua. Kita terapkan aturan yang sama. Kita negasikan ada y, dan diperoleh untuk setiap y, tidak benar bahwa untuk setiap x, x kurang dari atau sama dengan y. Kita negasikan untuk setiap x, dan diperoleh ada x sehingga tidak x kurang dari atau sama dengan y. Dan tidak x kurang dari atau sama dengan y adalah x lebih besar dari y. Jadi negasinya adalah, untuk setiap y di E, ada x di E sehingga x lebih besar dari y. Kita catat di sebelah kiri.", "L": [["hyp", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["sub", "∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )"], ["sub", "∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )"], ["res", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"]], "pin": ["¬V2: ∀y ∃x : x &gt; y"]},
+
+{"sub": "Memeriksa negasinya", "clear": 1, "say": "Apakah negasi ini benar? Harus salah, karena versi dua benar. Mari kita periksa. Negasi ini gagal tepat untuk y sama dengan tiga, karena tidak ada x di E yang lebih besar dari tiga. Cukup satu y tanpa jawaban agar untuk setiap itu gagal. Jadi negasinya salah, sesuai dengan versi dua yang benar.", "L": [["goal", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"], ["sub", "y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓"], ["sub", "y = 3 :  tidak ada x ∈ E yang memenuhi  x &gt; 3    ✗"], ["res", "Negasinya SALAH"], ["txt", "Konsisten:  V2 benar  ⟺  ¬V2 salah"]], "pin": ["¬V2 SALAH: gagal untuk y = 3"]},
+
+{"title": "Kesimpulan", "sub": "Siapa yang memilih lebih dulu?", "clear": 1, "say": "Kesimpulan. Kedua versi memakai huruf yang sama dan gagasan yang sama, tetapi dengan urutan kuantor yang berbeda, dan nilai kebenarannya berbeda. Ada dua pernyataan yang benar. Pertama, negasi versi satu, ada x sehingga untuk setiap y, x lebih besar dari atau sama dengan y. Kedua, versi dua, ada y sehingga untuk setiap x, x kurang dari atau sama dengan y. Dua lainnya salah. Pertama, versi satu, untuk setiap x ada y dengan x kurang dari y. Kedua, negasi versi dua, untuk setiap y ada x dengan x lebih besar dari y. Pada versi satu, y boleh bergantung pada x. Pada versi dua, y diumumkan lebih dulu dan tidak boleh bergantung pada x. Mengubah urutan kuantor mengubah maknanya.", "L": [["txt", "BENAR"], ["res", "¬V1:   ∃ x ∀ y :  x ≥ y"], ["res", "V2:   ∃ y ∀ x :  x ≤ y"], ["txt", "SALAH"], ["bad", "V1:   ∀ x ∃ y :  x &lt; y"], ["bad", "¬V2:   ∀ y ∃ x :  x &gt; y"], ["txt", "Mengubah urutan kuantor mengubah maknanya."]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' tambah ').replace(/⊙/g,' kali ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Ulangi'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Lanjutkan'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Jeda';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/ardi|andika|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Siapa yang memilih lebih dulu?";$('sub').textContent="Latihan · Logika dan kuantor";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

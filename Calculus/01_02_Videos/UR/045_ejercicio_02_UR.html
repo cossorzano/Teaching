@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پہلے کون چنتا ہے؟</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>یاد رکھیں</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ شروع کریں</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>رفتار <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">ریکارڈنگ موڈ (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ur-PK",
+"meta":{"nivel": 1, "titulo": "پہلے کون چنتا ہے؟", "enunciado": "دو نسخوں والا ایک کھیل، اس پر منحصر کہ پہلے کون چنتا ہے۔ ہر نسخے میں بیان کو مقداریوں کے ساتھ اور اس کی نفی لکھیں، اور طے کریں کہ کون سے درست ہیں۔", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["<span dir='ltr'>E = { 1, 2, 3 }</span>"]},
+"steps":[
+{"title": "پہلے کون چنتا ہے؟", "sub": "مشق · منطق اور مقداری", "clear": 1, "say": "پہلے کون چنتا ہے؟ ہم سیٹ E کے ساتھ کام کرتے ہیں، جو ایک، دو اور تین پر مشتمل ہے۔ ہم دیکھیں گے کہ مقداریوں کی ترتیب بدلنے سے کسی جملے کا معنی کیسے بدلتا ہے۔ دو کھلاڑیوں کا ایک کھیل تصور کریں۔ پہلے نسخے میں، پہلا کھلاڑی E سے ایک عدد x چنتا ہے۔ پھر دوسرا کھلاڑی، x جانتے ہوئے، E سے ایک عدد y کے ساتھ جواب دیتا ہے جو x سے بڑا ہو۔ سوال یہ ہے، کیا دوسرا کھلاڑی ہمیشہ جواب دے سکتا ہے؟ دوسرے نسخے میں ایک بات بدلتی ہے۔ دوسرے کھلاڑی کو x دیکھنے سے پہلے اپنے عدد y کا اعلان کرنا ہوتا ہے۔ اور یہ ایک ہی y تمام x کے لیے کام کرے، یعنی E کے ہر x کے لیے x، y سے چھوٹا یا برابر ہو۔ ہر نسخے میں ہم بیان کو مقداریوں کے ساتھ، اور اس کی نفی، لکھیں گے، اور طے کریں گے کہ کون سے درست ہیں۔", "L": [["hyp", "<span dir='ltr'>E = { 1, 2, 3 }</span>"], ["txt", "پہلا نسخہ:  پہلا کھلاڑی  <span dir='ltr'>x ∈ E</span>  چنتا ہے"], ["txt", "دوسرا کھلاڑی <span dir='ltr'>x</span> دیکھ کر  <span dir='ltr'>y ∈ E</span>  سے جواب دیتا ہے، جس کے لیے  <span dir='ltr'>x &lt; y</span>"], ["txt", "دوسرا نسخہ:  دوسرا کھلاڑی <span dir='ltr'>x</span> دیکھنے سے پہلے  <span dir='ltr'>y</span>  کا اعلان کرتا ہے"], ["txt", "یہ  <span dir='ltr'>y</span>  ہر  <span dir='ltr'>x ∈ E</span>  کے لیے  <span dir='ltr'>x ≤ y</span>  کو پورا کرے"], ["goal", "ہر نسخے میں: بیان اور اس کی نفی لکھیں، اور طے کریں کہ کون سے درست ہیں"]], "pin": ["<span dir='ltr'>E = { 1, 2, 3 }</span>"]},
+
+{"title": "پہلا نسخہ: پہلے x، پھر y", "sub": "«ہمیشہ جواب دیا جا سکتا ہے»", "clear": 1, "say": "پہلا نسخہ۔ پہلے x چنا جاتا ہے، پھر ایسا y تلاش کیا جاتا ہے کہ x، y سے چھوٹا ہو۔ جملہ، ہمیشہ جواب دیا جا سکتا ہے، کا مطلب ہے کہ جو بھی x چنا جائے، E میں x سے بڑا ایک y موجود ہے۔ مقداریوں کے ساتھ، E کے ہر x کے لیے، E میں ایک y موجود ہے جس کے لیے x، y سے چھوٹا ہے۔ ترتیب پر غور کریں، پہلے ہر ایک کے لیے، پھر موجود ہے۔ y کا x پر انحصار ہو سکتا ہے، کیونکہ y کو x جاننے کے بعد تلاش کیا جاتا ہے۔", "L": [["hyp", "پہلا نسخہ:  پہلے <span dir='ltr'>x</span> چنا جاتا ہے، پھر <span dir='ltr'>y</span> تلاش کیا جاتا ہے"], ["goal", "<span dir='ltr'>∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span>"], ["txt", "پہلے  <span dir='ltr'>∀ x</span> ،  پھر  <span dir='ltr'>∃ y :  y</span> کا <span dir='ltr'>x</span> پر انحصار ہو سکتا ہے"]]},
+
+{"sub": "ایک ایک صورت کی جانچ", "clear": 1, "say": "کیا یہ درست ہے؟ ہم ہر ممکن x کی جانچ کرتے ہیں۔ اگر x ایک ہو، تو جواب ہے، مثلاً y برابر دو، یا y برابر تین۔ اگر x دو ہو، تو جواب ہے، y برابر تین۔ لیکن اگر x تین ہو، تو E کا کوئی رکن تین سے بڑا نہیں، لہٰذا کوئی جواب ممکن نہیں۔ بیان کے ناکام ہونے کے لیے بغیر جواب کا ایک x کافی ہے۔ لہٰذا پہلا نسخہ غلط ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>x = 1 :   y = 2</span>  (یا <span dir='ltr'>y = 3)    ✓</span>"], ["sub", "<span dir='ltr'>x = 2 :   y = 3    ✓</span>"], ["sub", "<span dir='ltr'>x = 3</span> :   کوئی <span dir='ltr'>y ∈ E</span> پورا نہیں کرتا  <span dir='ltr'>3 &lt; y    ✗</span>"], ["res", "ایک <span dir='ltr'>x</span> کا جواب نہیں، لہٰذا پہلا نسخہ غلط ہے"]], "pin": ["<span dir='ltr'>V1: ∀x ∃y : x &lt; y</span>   غلط ہے  (<span dir='ltr'>x = 3</span> کا کوئی جواب نہیں)"]},
+
+{"sub": "پہلے نسخے کی نفی", "clear": 1, "say": "اب پہلے نسخے کی نفی۔ ہم تین قاعدے استعمال کرتے ہیں۔ قاعدہ ایک، ہر ایک کے لیے کی نفی موجود ہے ہے، اور اندر والے حصے کی نفی ہوتی ہے۔ قاعدہ دو، موجود ہے کی نفی ہر ایک کے لیے ہے، اور اندر والے حصے کی نفی ہوتی ہے۔ قاعدہ تین، x، y سے چھوٹا ہے، کی نفی ہے x، y سے بڑا یا برابر ہے۔ ہم قاعدے قدم بہ قدم لاگو کرتے ہیں۔ ہر x کی نفی کرنے سے ملتا ہے، ایک x موجود ہے جس کے لیے کوئی ایسا y نہیں کہ x، y سے چھوٹا ہو۔ موجود y کی نفی کرنے سے ملتا ہے، ہر y کے لیے، x، y سے چھوٹا نہیں۔ اور x، y سے چھوٹا نہیں، کا مطلب ہے x، y سے بڑا یا برابر ہے۔ یوں نفی یہ ہے، E میں ایک x موجود ہے جس کے لیے E کے ہر y کے لیے x، y سے بڑا یا برابر ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["txt", "قاعدہ <span dir='ltr'>1:   ¬ ∀</span>  بن جاتا ہے  <span dir='ltr'>∃ ¬</span>"], ["txt", "قاعدہ <span dir='ltr'>2:   ¬ ∃</span>  بن جاتا ہے  <span dir='ltr'>∀ ¬</span>"], ["txt", "قاعدہ <span dir='ltr'>3:   ¬ ( x &lt; y )</span>  ہے  <span dir='ltr'>x ≥ y</span>"], ["hyp", "<span dir='ltr'>∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span>"], ["sub", "<span dir='ltr'>∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )</span>"], ["sub", "<span dir='ltr'>∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )</span>"], ["res", "<span dir='ltr'>∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y</span>"]], "pin": ["<span dir='ltr'>¬V1: ∃x ∀y : x ≥ y</span>"]},
+
+{"sub": "نفی کی جانچ", "clear": 1, "say": "کیا یہ نفی درست ہے؟ اسے درست ہونا ہی چاہیے، کیونکہ پہلا نسخہ غلط ہے۔ آئیے جانچیں۔ x برابر تین چننا کافی ہے۔ تب تین، ایک سے بڑا یا برابر ہے، تین، دو سے بڑا یا برابر ہے، اور تین، تین سے بڑا یا برابر ہے۔ یہ E کے ہر y کے لیے درست ہے۔ لہٰذا نفی درست ہے۔ اور یہ وہی ہے جو ہم نے دیکھا، پہلا نسخہ غلط ہے، اور اس کی نفی درست ہے۔ x برابر تین گواہ ہے۔", "L": [["goal", "<span dir='ltr'>∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y</span>"], ["sub", "ہم چنتے ہیں  <span dir='ltr'>x = 3</span>  (گواہ)"], ["sub", "<span dir='ltr'>3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓</span>"], ["res", "نفی درست ہے"], ["txt", "ہم آہنگ:  <span dir='ltr'>V1</span> غلط  ⟺  <span dir='ltr'>¬V1</span> درست"]], "pin": ["<span dir='ltr'>¬V1</span> درست ہے: گواہ <span dir='ltr'>x = 3</span>"]},
+
+{"title": "دوسرا نسخہ: پہلے y، پھر x", "sub": "تمام x کے لیے ایک ہی y", "clear": 1, "say": "دوسرا نسخہ۔ اب پہلے سے ایک ہی y کا اعلان کرنا ہوگا جو تمام x کے لیے کام کرے۔ یعنی پہلے y کا اعلان ہوتا ہے، اور وہی y، E کے ہر x کے لیے، x کو y سے چھوٹا یا برابر رکھے۔ مقداریوں کے ساتھ، E میں ایک y موجود ہے جس کے لیے E کے ہر x کے لیے x، y سے چھوٹا یا برابر ہے۔ ہم نے ترتیب بدل دی ہے۔ اب پہلے موجود ہے آتا ہے، پھر ہر ایک کے لیے۔ اب y کا x پر انحصار نہیں ہو سکتا، کیونکہ اس کا اعلان پہلے ہوتا ہے۔", "L": [["hyp", "دوسرا نسخہ:  پہلے <span dir='ltr'>y</span> کا اعلان ہوتا ہے"], ["goal", "<span dir='ltr'>∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>"], ["txt", "پہلے  <span dir='ltr'>∃ y</span> ،  پھر  <span dir='ltr'>∀ x :  y</span> کا <span dir='ltr'>x</span> پر انحصار نہیں ہو سکتا"]]},
+
+{"sub": "ہر اعلان کی جانچ", "clear": 1, "say": "کیا یہ درست ہے؟ ہم ہر ممکن اعلان آزماتے ہیں۔ اگر y برابر ایک کا اعلان کریں، تو x برابر دو پر ناکام ہوتا ہے، کیونکہ دو، ایک سے چھوٹا یا برابر نہیں۔ اگر y برابر دو کا اعلان کریں، تو x برابر تین پر ناکام ہوتا ہے۔ لیکن اگر y برابر تین کا اعلان کریں، تو ایک، تین سے چھوٹا یا برابر ہے، دو، تین سے چھوٹا یا برابر ہے، اور تین، تین سے چھوٹا یا برابر ہے۔ یہ تمام x کے لیے کام کرتا ہے۔ ایک کامیاب اعلان کافی ہے، لہٰذا دوسرا نسخہ درست ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["sub", "<span dir='ltr'>y = 1 :   x = 2</span>  پورا نہیں کرتا  <span dir='ltr'>2 ≤ 1    ✗</span>"], ["sub", "<span dir='ltr'>y = 2 :   x = 3</span>  پورا نہیں کرتا  <span dir='ltr'>3 ≤ 2    ✗</span>"], ["sub", "<span dir='ltr'>y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓</span>"], ["res", "اعلان  <span dir='ltr'>y = 3</span>  کام کرتا ہے، لہٰذا دوسرا نسخہ درست ہے"]], "pin": ["<span dir='ltr'>V2: ∃y ∀x : x ≤ y</span>   درست ہے  (<span dir='ltr'>y = 3</span>)"]},
+
+{"sub": "دوسرے نسخے کی نفی", "clear": 1, "say": "دوسرے نسخے کی نفی۔ ہم وہی قاعدے لاگو کرتے ہیں۔ موجود y کی نفی کرنے سے ملتا ہے، ہر y کے لیے، یہ درست نہیں کہ ہر x کے لیے x، y سے چھوٹا یا برابر ہے۔ ہر x کی نفی کرنے سے ملتا ہے، ایک x موجود ہے جس کے لیے x، y سے چھوٹا یا برابر نہیں۔ اور اس کا مطلب ہے x، y سے بڑا ہے۔ یوں نفی یہ ہے، E کے ہر y کے لیے، E میں ایک x موجود ہے جس کے لیے x، y سے بڑا ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>"], ["sub", "<span dir='ltr'>∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )</span>"], ["sub", "<span dir='ltr'>∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )</span>"], ["res", "<span dir='ltr'>∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y</span>"]], "pin": ["<span dir='ltr'>¬V2: ∀y ∃x : x &gt; y</span>"]},
+
+{"sub": "نفی کی جانچ", "clear": 1, "say": "کیا یہ نفی درست ہے؟ اسے غلط ہونا چاہیے، کیونکہ دوسرا نسخہ درست ہے۔ آئیے جانچیں۔ یہ ٹھیک y برابر تین پر ناکام ہوتی ہے، کیونکہ E میں تین سے بڑا کوئی x نہیں۔ ہر ایک کے لیے کے ناکام ہونے کے لیے بغیر جواب کا ایک y کافی ہے۔ لہٰذا نفی غلط ہے، جو دوسرے نسخے کے درست ہونے سے مطابقت رکھتا ہے۔", "L": [["goal", "<span dir='ltr'>∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y</span>"], ["sub", "<span dir='ltr'>y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓</span>"], ["sub", "<span dir='ltr'>y = 3</span> :  کوئی <span dir='ltr'>x ∈ E</span> پورا نہیں کرتا  <span dir='ltr'>x &gt; 3    ✗</span>"], ["res", "نفی غلط ہے"], ["txt", "ہم آہنگ:  <span dir='ltr'>V2</span> درست  ⟺  <span dir='ltr'>¬V2</span> غلط"]], "pin": ["<span dir='ltr'>¬V2</span> غلط ہے: ناکام ہوتی ہے جب <span dir='ltr'>y = 3</span>"]},
+
+{"title": "نتیجہ", "sub": "پہلے کون چنتا ہے؟", "clear": 1, "say": "نتیجہ۔ دونوں نسخے ایک ہی حروف اور ایک ہی خیال استعمال کرتے ہیں، لیکن مقداریوں کی ترتیب مختلف ہے، اور ان کی صداقت کی قدریں مختلف ہیں۔ دو بیان درست ہیں۔ پہلا، پہلے نسخے کی نفی، ایک x موجود ہے جس کے لیے ہر y کے لیے x، y سے بڑا یا برابر ہے۔ دوسرا، دوسرا نسخہ، ایک y موجود ہے جس کے لیے ہر x کے لیے x، y سے چھوٹا یا برابر ہے۔ باقی دو غلط ہیں۔ پہلا، پہلا نسخہ، ہر x کے لیے ایک y موجود ہے جس کے لیے x، y سے چھوٹا ہے۔ دوسرا، دوسرے نسخے کی نفی، ہر y کے لیے ایک x موجود ہے جس کے لیے x، y سے بڑا ہے۔ پہلے نسخے میں، y کا x پر انحصار ہو سکتا ہے۔ دوسرے نسخے میں، y کا اعلان پہلے ہوتا ہے اور اس کا انحصار نہیں ہو سکتا۔ مقداریوں کی ترتیب بدلنے سے معنی بدل جاتا ہے۔", "L": [["txt", "درست بیانات"], ["res", "<span dir='ltr'>¬V1:   ∃ x ∀ y :  x ≥ y</span>"], ["res", "<span dir='ltr'>V2:   ∃ y ∀ x :  x ≤ y</span>"], ["txt", "غلط بیانات"], ["bad", "<span dir='ltr'>V1:   ∀ x ∃ y :  x &lt; y</span>"], ["bad", "<span dir='ltr'>¬V2:   ∀ y ∃ x :  x &gt; y</span>"], ["txt", "مقداریوں کی ترتیب بدلنے سے معنی بدل جاتا ہے۔"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' جمع ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ دوبارہ چلائیں'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ جاری رکھیں'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ وقفہ';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ur/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/asad|salman|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="پہلے کون چنتا ہے؟";$('sub').textContent="مشق · منطق اور مقداری";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

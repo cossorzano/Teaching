@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谁先选？</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 1, "titulo": "谁先选？", "enunciado": "一个有两个版本的游戏，取决于谁先选。对每个版本，用量词写出命题及其否定，并判断哪些为真。", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["E = { 1, 2, 3 }"]},
+"steps":[
+{"title": "谁先选？", "sub": "练习 · 逻辑与量词", "clear": 1, "say": "谁先选？我们讨论集合 E，它由一、二、三这三个数组成。我们来看看量词的顺序改变时，一句话的意思如何改变。设想一个两人游戏。在版本一中，第一个玩家从 E 中选一个数 x。然后第二个玩家已经知道 x，再从 E 中回应一个比 x 大的数 y。问题是：第二个玩家总能回应吗？在版本二中，有一点改变了。第二个玩家必须在看到 x 之前先宣布他的数 y。而且这一个 y 必须对所有的 x 都适用，也就是说，对 E 中任意的 x，都要满足 x 小于或等于 y。对每个版本，我们都用量词写出命题和它的否定，并判断哪些为真。", "L": [["hyp", "E = { 1, 2, 3 }"], ["txt", "版本 1：  第一个玩家选  x ∈ E 。"], ["txt", "第二个玩家看到 x 后，回应  y ∈ E ，使得  x &lt; y 。"], ["txt", "版本 2：  第二个玩家在看到 x 之前先宣布  y 。"], ["txt", "这个  y  必须对所有  x ∈ E  满足  x ≤ y 。"], ["goal", "对每个版本：写出命题及其否定，并判断哪些为真"]], "pin": ["E = { 1, 2, 3 }"]},
+
+{"title": "版本 1：先 x，后 y", "sub": "“总能回应”", "clear": 1, "say": "版本一。先选 x，再找 y，使 x 小于 y。总能回应这句话的意思是：无论选了哪个 x，E 中都存在比 x 大的 y。用量词表示，就是对 E 中所有的 x，存在 E 中的 y，使得 x 小于 y。注意顺序，先是对所有，再是存在。y 可以依赖于 x，因为 y 是在知道 x 之后才找的。", "L": [["hyp", "版本 1：  先选 x，再找 y"], ["goal", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["txt", "先  ∀ x ，后  ∃ y ：  y 可以依赖于 x"]]},
+
+{"sub": "逐个情形检验", "clear": 1, "say": "它是真的吗？我们对每个可能的 x 进行检验。如果 x 等于一，有回应，比如 y 等于二，或者 y 等于三。如果 x 等于二，有回应，y 等于三。但如果 x 等于三，E 中没有比三大的元素，所以无法回应。只要有一个 x 无法回应，命题就不成立。因此，版本一为假。我们把它记在左边。", "L": [["sub", "x = 1 :   y = 2  (或 y = 3)    ✓"], ["sub", "x = 2 :   y = 3    ✓"], ["sub", "x = 3 :   没有 y ∈ E 满足  3 &lt; y    ✗"], ["res", "有一个 x 无法回应  ⇒  版本 1 为假"]], "pin": ["V1: ∀x ∃y : x &lt; y   为假  (x = 3 无法回应)"]},
+
+{"sub": "版本 1 的否定", "clear": 1, "say": "现在写出版本一的否定。我们用三条规则。规则一，对所有的否定是存在，并且里面的部分要否定。规则二，存在的否定是对所有，并且里面的部分要否定。规则三，x 小于 y 的否定是 x 大于或等于 y。我们一步一步地应用这些规则。否定对所有 x，得到：存在 x，使得不存在 y 满足 x 小于 y。否定存在 y，得到：对所有 y，x 小于 y 不成立。而 x 小于 y 不成立，就是 x 大于或等于 y。所以否定是：存在 E 中的 x，使得对 E 中所有的 y，x 大于或等于 y。我们把它记在左边。", "L": [["txt", "规则 1:   ¬ ∀  变为  ∃ ¬"], ["txt", "规则 2:   ¬ ∃  变为  ∀ ¬"], ["txt", "规则 3:   ¬ ( x &lt; y )  即  x ≥ y"], ["hyp", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["sub", "∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )"], ["sub", "∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )"], ["res", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"]], "pin": ["¬V1: ∃x ∀y : x ≥ y"]},
+
+{"sub": "检验否定", "clear": 1, "say": "这个否定是真的吗？它必须是真的，因为版本一为假。我们来检验。只要取 x 等于三。那么三大于或等于一，三大于或等于二，三大于或等于三。对 E 中所有的 y 都成立。所以否定为真。这与我们看到的一致：版本一为假，它的否定为真。x 等于三就是见证。", "L": [["goal", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"], ["sub", "取  x = 3  (见证)"], ["sub", "3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓"], ["res", "否定为真"], ["txt", "一致:  V1 为假  ⟺  ¬V1 为真"]], "pin": ["¬V1 为真: 见证 x = 3"]},
+
+{"title": "版本 2：先 y，后 x", "sub": "一个 y 适用于所有 x", "clear": 1, "say": "版本二。现在必须事先宣布一个对所有 x 都适用的 y。也就是说，先宣布 y，而这个 y 必须满足：对 E 中所有的 x，x 小于或等于 y。用量词表示，就是存在 E 中的 y，使得对 E 中所有的 x，x 小于或等于 y。我们改变了顺序。现在先是存在，再是对所有。现在 y 不能依赖于 x，因为它是事先宣布的。", "L": [["hyp", "版本 2：  先宣布 y"], ["goal", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["txt", "先  ∃ y ，后  ∀ x ：  y 不能依赖于 x"]]},
+
+{"sub": "检验每个宣布", "clear": 1, "say": "它是真的吗？我们试一试每个可能的宣布。如果宣布 y 等于一，那么 x 等于二时不行，因为二不小于或等于一。如果宣布 y 等于二，那么 x 等于三时不行。但如果宣布 y 等于三，一小于或等于三，二小于或等于三，三小于或等于三。对所有的 x 都适用。只要有一个可行的宣布就够了，所以版本二为真。我们把它记在左边。", "L": [["sub", "y = 1 :   x = 2  不满足  2 ≤ 1    ✗"], ["sub", "y = 2 :   x = 3  不满足  3 ≤ 2    ✗"], ["sub", "y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓"], ["res", "宣布  y = 3  可行  ⇒  版本 2 为真"]], "pin": ["V2: ∃y ∀x : x ≤ y   为真  (y = 3)"]},
+
+{"sub": "版本 2 的否定", "clear": 1, "say": "版本二的否定。我们用同样的规则。否定存在 y，得到：对所有 y，对所有 x 都有 x 小于或等于 y 这件事不成立。否定对所有 x，得到：存在 x，使得 x 小于或等于 y 不成立。而 x 小于或等于 y 不成立，就是 x 大于 y。所以否定是：对 E 中所有的 y，存在 E 中的 x，使得 x 大于 y。我们把它记在左边。", "L": [["hyp", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["sub", "∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )"], ["sub", "∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )"], ["res", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"]], "pin": ["¬V2: ∀y ∃x : x &gt; y"]},
+
+{"sub": "检验否定", "clear": 1, "say": "这个否定是真的吗？它必须是假的，因为版本二为真。我们来检验。它恰好在 y 等于三时不成立，因为 E 中没有比三大的 x。只要有一个 y 找不到回应，对所有就不成立。所以否定为假，这与版本二为真是一致的。", "L": [["goal", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"], ["sub", "y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓"], ["sub", "y = 3 :  没有 x ∈ E 满足  x &gt; 3    ✗"], ["res", "否定为假"], ["txt", "一致:  V2 为真  ⟺  ¬V2 为假"]], "pin": ["¬V2 为假: 不成立于 y = 3"]},
+
+{"title": "结论", "sub": "谁先选？", "clear": 1, "say": "结论。两个版本用的是相同的字母和相同的想法，但量词的顺序不同，它们的真假也不同。有两个命题为真。第一，版本一的否定：存在 x，使得对所有 y，x 大于或等于 y。第二，版本二：存在 y，使得对所有 x，x 小于或等于 y。另外两个为假。第一，版本一：对所有 x，存在 y 使得 x 小于 y。第二，版本二的否定：对所有 y，存在 x 使得 x 大于 y。在版本一中，y 可以依赖于 x。在版本二中，y 是事先宣布的，不能依赖于 x。改变量词的顺序会改变意义。", "L": [["txt", "真命题"], ["res", "¬V1:   ∃ x ∀ y :  x ≥ y"], ["res", "V2:   ∃ y ∀ x :  x ≤ y"], ["txt", "假命题"], ["bad", "V1:   ∀ x ∃ y :  x &lt; y"], ["bad", "¬V2:   ∀ y ∃ x :  x &gt; y"], ["txt", "改变量词的顺序会改变意义。"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="谁先选？";$('sub').textContent="练习 · 逻辑与量词";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

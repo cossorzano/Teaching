@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>पहले कौन चुनता है?</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>याद रखें</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ शुरू करें</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>गति <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">रिकॉर्डिंग मोड (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"hi-IN",
+"meta":{"nivel": 1, "titulo": "पहले कौन चुनता है?", "enunciado": "दो संस्करणों वाला एक खेल, इस पर निर्भर कि पहले कौन चुनता है। हर संस्करण में कथन को परिमाणकों के साथ और उसके निषेध को लिखिए, और तय कीजिए कि कौन-से सत्य हैं।", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["E = { 1, 2, 3 }"]},
+"steps":[
+{"title": "पहले कौन चुनता है?", "sub": "अभ्यास · तर्क और परिमाणक", "clear": 1, "say": "पहले कौन चुनता है? हम समुच्चय E के साथ काम करते हैं, जो एक, दो और तीन से बना है। हम देखेंगे कि परिमाणकों का क्रम बदलने पर किसी वाक्य का अर्थ कैसे बदलता है। दो खिलाड़ियों वाले एक खेल की कल्पना कीजिए। संस्करण एक में, पहला खिलाड़ी E से एक संख्या x चुनता है। फिर दूसरा खिलाड़ी, x जानकर, E से एक संख्या y के साथ जवाब देता है जो x से बड़ी हो। प्रश्न यह है, क्या दूसरा खिलाड़ी हमेशा जवाब दे सकता है? संस्करण दो में एक बात बदलती है। दूसरे खिलाड़ी को x देखने से पहले अपनी संख्या y घोषित करनी होती है। और वह एक ही y सभी x के लिए काम करे, यानी E के हर x के लिए, x, y से छोटा या बराबर हो। हर संस्करण में हम कथन को परिमाणकों के साथ और उसका निषेध लिखेंगे, और तय करेंगे कि कौन-से सत्य हैं।", "L": [["hyp", "E = { 1, 2, 3 }"], ["txt", "संस्करण 1:  पहला खिलाड़ी  x ∈ E  चुनता है।"], ["txt", "दूसरा खिलाड़ी x देखकर  y ∈ E  से जवाब देता है, जिससे  x &lt; y ।"], ["txt", "संस्करण 2:  दूसरा खिलाड़ी x देखने से पहले  y  घोषित करता है।"], ["txt", "वह  y  सभी  x ∈ E  के लिए  x ≤ y  को संतुष्ट करे।"], ["goal", "हर संस्करण में: कथन और उसका निषेध लिखिए, और तय कीजिए कि कौन-से सत्य हैं"]], "pin": ["E = { 1, 2, 3 }"]},
+
+{"title": "संस्करण 1: पहले x, फिर y", "sub": "“हमेशा जवाब दिया जा सकता है”", "clear": 1, "say": "संस्करण एक। पहले x चुना जाता है, फिर ऐसा y खोजा जाता है कि x, y से छोटा हो। वाक्य, हमेशा जवाब दिया जा सकता है, का अर्थ है कि कोई भी x चुना जाए, E में x से बड़ा एक y है। परिमाणकों में, E के हर x के लिए, E में एक y है जिससे x, y से छोटा है। क्रम पर ध्यान दीजिए, पहले सभी के लिए, फिर अस्तित्व है। y, x पर निर्भर हो सकता है, क्योंकि y को x जानने के बाद खोजा जाता है।", "L": [["hyp", "संस्करण 1:  x चुना जाता है, फिर y खोजा जाता है"], ["goal", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["txt", "पहले  ∀ x ,  फिर  ∃ y :  y, x पर निर्भर हो सकता है"]]},
+
+{"sub": "एक-एक स्थिति की जाँच", "clear": 1, "say": "क्या यह सत्य है? हम हर संभव x की जाँच करते हैं। यदि x एक है, तो जवाब है, जैसे y बराबर दो, या y बराबर तीन। यदि x दो है, तो जवाब है, y बराबर तीन। पर यदि x तीन है, तो E का कोई अवयव तीन से बड़ा नहीं है, इसलिए कोई जवाब संभव नहीं। कथन विफल होने के लिए जवाब के बिना एक ही x काफ़ी है। अतः संस्करण एक असत्य है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "x = 1 :   y = 2  (या y = 3)    ✓"], ["sub", "x = 2 :   y = 3    ✓"], ["sub", "x = 3 :   कोई y ∈ E संतुष्ट नहीं करता  3 &lt; y    ✗"], ["res", "एक x का कोई जवाब नहीं  ⇒  संस्करण 1 असत्य है"]], "pin": ["V1: ∀x ∃y : x &lt; y   असत्य है  (x = 3 का कोई जवाब नहीं)"]},
+
+{"sub": "संस्करण 1 का निषेध", "clear": 1, "say": "अब संस्करण एक का निषेध। हम तीन नियमों का उपयोग करते हैं। नियम एक, सभी के लिए का निषेध अस्तित्व है, और भीतर वाले भाग का निषेध होता है। नियम दो, अस्तित्व का निषेध सभी के लिए है, और भीतर वाले भाग का निषेध होता है। नियम तीन, x, y से छोटा है, इसका निषेध है x, y से बड़ा या बराबर है। हम नियमों को चरण दर चरण लागू करते हैं। सभी x के लिए का निषेध करने पर मिलता है, एक x है जिसके लिए ऐसा कोई y नहीं कि x, y से छोटा हो। अस्तित्व y का निषेध करने पर मिलता है, सभी y के लिए, x, y से छोटा नहीं। और x, y से छोटा नहीं, का अर्थ है x, y से बड़ा या बराबर। इस प्रकार निषेध है, E में एक x है जिससे E के सभी y के लिए, x, y से बड़ा या बराबर है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["txt", "नियम 1:   ¬ ∀  बन जाता है  ∃ ¬"], ["txt", "नियम 2:   ¬ ∃  बन जाता है  ∀ ¬"], ["txt", "नियम 3:   ¬ ( x &lt; y )  है  x ≥ y"], ["hyp", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["sub", "∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )"], ["sub", "∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )"], ["res", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"]], "pin": ["¬V1: ∃x ∀y : x ≥ y"]},
+
+{"sub": "निषेध की जाँच", "clear": 1, "say": "क्या यह निषेध सत्य है? इसे सत्य होना ही चाहिए, क्योंकि संस्करण एक असत्य है। आइए जाँचें। x बराबर तीन चुनना काफ़ी है। तब तीन, एक से बड़ा या बराबर है, तीन, दो से बड़ा या बराबर है, और तीन, तीन से बड़ा या बराबर है। यह E के हर y के लिए सत्य है। अतः निषेध सत्य है। और यह वही है जो हमने देखा, संस्करण एक असत्य है, और उसका निषेध सत्य है। x बराबर तीन साक्षी है।", "L": [["goal", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"], ["sub", "हम चुनते हैं  x = 3  (साक्षी)"], ["sub", "3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓"], ["res", "निषेध सत्य है"], ["txt", "संगत:  V1 असत्य  ⟺  ¬V1 सत्य"]], "pin": ["¬V1 सत्य है: साक्षी x = 3"]},
+
+{"title": "संस्करण 2: पहले y, फिर x", "sub": "सभी x के लिए एक ही y", "clear": 1, "say": "संस्करण दो। अब पहले से एक ही y घोषित करना होगा जो सभी x के लिए काम करे। यानी पहले y घोषित होता है, और वही y, E के हर x के लिए, x को y से छोटा या बराबर रखे। परिमाणकों में, E में एक y है जिससे E के सभी x के लिए, x, y से छोटा या बराबर है। हमने क्रम बदल दिया है। अब पहले अस्तित्व है, फिर सभी के लिए। अब y, x पर निर्भर नहीं हो सकता, क्योंकि वह पहले घोषित होता है।", "L": [["hyp", "संस्करण 2:  पहले y घोषित किया जाता है"], ["goal", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["txt", "पहले  ∃ y ,  फिर  ∀ x :  y, x पर निर्भर नहीं हो सकता"]]},
+
+{"sub": "हर घोषणा की जाँच", "clear": 1, "say": "क्या यह सत्य है? हम हर संभव घोषणा आज़माते हैं। यदि y बराबर एक घोषित करें, तो x बराबर दो पर विफल होता है, क्योंकि दो, एक से छोटा या बराबर नहीं है। यदि y बराबर दो घोषित करें, तो x बराबर तीन पर विफल होता है। पर यदि y बराबर तीन घोषित करें, तो एक, तीन से छोटा या बराबर है, दो, तीन से छोटा या बराबर है, और तीन, तीन से छोटा या बराबर है। यह सभी x के लिए काम करता है। एक सफल घोषणा काफ़ी है, इसलिए संस्करण दो सत्य है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["sub", "y = 1 :   x = 2  संतुष्ट नहीं करता  2 ≤ 1    ✗"], ["sub", "y = 2 :   x = 3  संतुष्ट नहीं करता  3 ≤ 2    ✗"], ["sub", "y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓"], ["res", "घोषणा  y = 3  काम करती है  ⇒  संस्करण 2 सत्य है"]], "pin": ["V2: ∃y ∀x : x ≤ y   सत्य है  (y = 3)"]},
+
+{"sub": "संस्करण 2 का निषेध", "clear": 1, "say": "संस्करण दो का निषेध। हम वही नियम लागू करते हैं। अस्तित्व y का निषेध करने पर मिलता है, सभी y के लिए, यह सत्य नहीं कि सभी x के लिए x, y से छोटा या बराबर है। सभी x के लिए का निषेध करने पर मिलता है, एक x है जिसके लिए x, y से छोटा या बराबर नहीं। और इसका अर्थ है x, y से बड़ा है। इस प्रकार निषेध है, E के सभी y के लिए, E में एक x है जिससे x, y से बड़ा है। इसे हम बाईं ओर लिख लेते हैं।", "L": [["hyp", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["sub", "∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )"], ["sub", "∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )"], ["res", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"]], "pin": ["¬V2: ∀y ∃x : x &gt; y"]},
+
+{"sub": "निषेध की जाँच", "clear": 1, "say": "क्या यह निषेध सत्य है? इसे असत्य होना चाहिए, क्योंकि संस्करण दो सत्य है। आइए जाँचें। यह ठीक y बराबर तीन पर विफल होता है, क्योंकि E में तीन से बड़ा कोई x नहीं है। सभी के लिए विफल होने के लिए जवाब के बिना एक ही y काफ़ी है। अतः निषेध असत्य है, जो संस्करण दो के सत्य होने से मेल खाता है।", "L": [["goal", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"], ["sub", "y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓"], ["sub", "y = 3 :  कोई x ∈ E संतुष्ट नहीं करता  x &gt; 3    ✗"], ["res", "निषेध असत्य है"], ["txt", "संगत:  V2 सत्य  ⟺  ¬V2 असत्य"]], "pin": ["¬V2 असत्य है: विफल होता है y = 3"]},
+
+{"title": "निष्कर्ष", "sub": "पहले कौन चुनता है?", "clear": 1, "say": "निष्कर्ष। दोनों संस्करण एक ही अक्षर और एक ही विचार का उपयोग करते हैं, पर परिमाणकों का क्रम अलग है, और उनके सत्यता मान अलग हैं। दो कथन सत्य हैं। पहला, संस्करण एक का निषेध, एक x है जिससे सभी y के लिए, x, y से बड़ा या बराबर है। दूसरा, संस्करण दो, एक y है जिससे सभी x के लिए, x, y से छोटा या बराबर है। बाकी दो असत्य हैं। पहला, संस्करण एक, सभी x के लिए एक y है जिससे x, y से छोटा है। दूसरा, संस्करण दो का निषेध, सभी y के लिए एक x है जिससे x, y से बड़ा है। संस्करण एक में, y, x पर निर्भर हो सकता है। संस्करण दो में, y पहले घोषित होता है और निर्भर नहीं हो सकता। परिमाणकों का क्रम बदलने से अर्थ बदल जाता है।", "L": [["txt", "सत्य"], ["res", "¬V1:   ∃ x ∀ y :  x ≥ y"], ["res", "V2:   ∃ y ∀ x :  x ≤ y"], ["txt", "असत्य"], ["bad", "V1:   ∀ x ∃ y :  x &lt; y"], ["bad", "¬V2:   ∀ y ∃ x :  x &gt; y"], ["txt", "परिमाणकों का क्रम बदलने से अर्थ बदल जाता है।"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' प्लस ').replace(/⊙/g,' गुणा ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ फिर से चलाएँ'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ जारी रखें'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ रोकें';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/madhur|hemant|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="पहले कौन चुनता है?";$('sub').textContent="अभ्यास · तर्क और परिमाणक";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

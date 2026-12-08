@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Quién elige primero?</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Recuerda</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Empezar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidad <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo grabación (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"es-ES",
+"meta":{"nivel": 1, "titulo": "¿Quién elige primero?", "enunciado": "Un juego con dos versiones, según quién elige primero. En cada versión, escribir la afirmación con cuantificadores y su negación, y decidir cuáles son verdaderas.", "tesis": "<span dir='ltr'>V1:   ∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y</span><br><span dir='ltr'>V2:   ∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y</span>", "datos": ["E = { 1, 2, 3 }"]},
+"steps":[
+{"title": "¿Quién elige primero?", "sub": "Ejercicio · Lógica y cuantificadores", "clear": 1, "say": "¿Quién elige primero? Trabajamos con el conjunto E, formado por los números uno, dos y tres. Vamos a ver cómo cambia el significado de una frase cuando cambia el orden de los cuantificadores. Imaginemos un juego con dos jugadores. En la versión uno, el primer jugador elige un número x de E. Después, el segundo jugador, ya conociendo x, responde con un número y de E que sea mayor que x. La pregunta es, ¿puede el segundo jugador responder siempre? En la versión dos, cambia una cosa. El segundo jugador tiene que anunciar su número y antes de ver el x. Y ese único y debe servir para todos los x, es decir, debe cumplir que x es menor o igual que y, para cualquier x de E. En cada versión escribiremos la afirmación con cuantificadores, y su negación, y decidiremos cuáles son verdaderas.", "L": [["hyp", "E = { 1, 2, 3 }"], ["txt", "Versión 1:  el primer jugador elige  x ∈ E ."], ["txt", "El segundo jugador, viendo x, responde con  y ∈ E  tal que  x &lt; y ."], ["txt", "Versión 2:  el segundo jugador anuncia  y  ANTES de ver x ."], ["txt", "Ese  y  debe cumplir  x ≤ y  para todo  x ∈ E ."], ["goal", "En cada versión: escribir la afirmación y su negación, y decidir cuáles son verdaderas"]], "pin": ["E = { 1, 2, 3 }"]},
+
+{"title": "Versión 1: primero x, después y", "sub": "«Siempre se puede responder»", "clear": 1, "say": "Versión uno. Se elige primero x, y después se busca y con x menor que y. La frase, siempre se puede responder, significa que, sea cual sea el x elegido, existe un y en E mayor que x. Con cuantificadores, para todo x de E, existe y de E tal que x es menor que y. Fíjate en el orden, primero el para todo, y luego el existe. El y puede depender de x, porque se busca después de conocer x.", "L": [["hyp", "Versión 1:  se elige x, después se busca y"], ["goal", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["txt", "Primero  ∀ x ,  después  ∃ y :  el y puede depender de x"]]},
+
+{"sub": "Comprobación caso por caso", "clear": 1, "say": "¿Es verdadera? Lo comprobamos para cada x posible. Si x es uno, hay respuesta, por ejemplo y igual a dos, o y igual a tres. Si x es dos, hay respuesta, y igual a tres. Pero si x es tres, ningún elemento de E es mayor que tres, así que no hay respuesta posible. Basta un x sin respuesta para que la afirmación falle. Por tanto, la versión uno es falsa. Lo anotamos a la izquierda.", "L": [["sub", "x = 1 :   y = 2  (o y = 3)    ✓"], ["sub", "x = 2 :   y = 3    ✓"], ["sub", "x = 3 :   ningún y ∈ E cumple  3 &lt; y    ✗"], ["res", "Hay un x sin respuesta  ⇒  la versión 1 es FALSA"]], "pin": ["V1: ∀x ∃y : x &lt; y   es FALSA  (x = 3 no tiene respuesta)"]},
+
+{"sub": "Negación de la versión 1", "clear": 1, "say": "Ahora la negación de la versión uno. Usamos tres reglas. Regla uno, la negación de un para todo es un existe, con lo de dentro negado. Regla dos, la negación de un existe es un para todo, con lo de dentro negado. Regla tres, la negación de x menor que y es x mayor o igual que y. Aplicamos las reglas paso a paso. Negamos el para todo x, y queda existe x tal que no existe y con x menor que y. Negamos el existe y, y queda para todo y, no x menor que y. Y no x menor que y es x mayor o igual que y. Así, la negación es, existe x de E tal que para todo y de E, x es mayor o igual que y. Lo anotamos a la izquierda.", "L": [["txt", "Regla 1:   ¬ ∀  se convierte en  ∃ ¬"], ["txt", "Regla 2:   ¬ ∃  se convierte en  ∀ ¬"], ["txt", "Regla 3:   ¬ ( x &lt; y )  es  x ≥ y"], ["hyp", "∀ x ∈ E ,  ∃ y ∈ E :   x &lt; y"], ["sub", "∃ x ∈ E :  ¬ ( ∃ y ∈ E :  x &lt; y )"], ["sub", "∃ x ∈ E ,  ∀ y ∈ E :  ¬ ( x &lt; y )"], ["res", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"]], "pin": ["¬V1: ∃x ∀y : x ≥ y"]},
+
+{"sub": "Comprobación de la negación", "clear": 1, "say": "¿Es verdadera esta negación? Tiene que serlo, porque la versión uno es falsa. Lo comprobamos. Basta elegir x igual a tres. Entonces tres es mayor o igual que uno, tres es mayor o igual que dos, y tres es mayor o igual que tres. Se cumple para todo y de E. Luego la negación es verdadera. Y esto coincide con lo que vimos, la versión uno es falsa, y su negación es verdadera. El x igual a tres es el testigo.", "L": [["goal", "∃ x ∈ E ,  ∀ y ∈ E :   x ≥ y"], ["sub", "Elegimos  x = 3  (testigo)"], ["sub", "3 ≥ 1 ,   3 ≥ 2 ,   3 ≥ 3    ✓"], ["res", "La negación es VERDADERA"], ["txt", "Coherente:  V1 falsa  ⟺  ¬V1 verdadera"]], "pin": ["¬V1 es VERDADERA: testigo x = 3"]},
+
+{"title": "Versión 2: primero y, después x", "sub": "Un único y para todos los x", "clear": 1, "say": "Versión dos. Ahora hay que anunciar de antemano un único y que sirva para todos los x. Es decir, primero se anuncia y, y ese mismo y debe cumplir, para todo x de E, x menor o igual que y. Con cuantificadores, existe y de E tal que para todo x de E, x es menor o igual que y. Hemos cambiado el orden. Ahora va primero el existe, y luego el para todo. Ahora el y no puede depender de x, porque se anuncia antes.", "L": [["hyp", "Versión 2:  se anuncia y primero"], ["goal", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["txt", "Primero  ∃ y ,  después  ∀ x :  el y NO puede depender de x"]]},
+
+{"sub": "Comprobación de cada anuncio", "clear": 1, "say": "¿Es verdadera? Probamos cada anuncio posible. Si anunciamos y igual a uno, falla con x igual a dos, porque dos no es menor o igual que uno. Si anunciamos y igual a dos, falla con x igual a tres. Pero si anunciamos y igual a tres, uno es menor o igual que tres, dos es menor o igual que tres, y tres es menor o igual que tres. Sirve para todos los x. Basta un anuncio que funcione, así que la versión dos es verdadera. Lo anotamos a la izquierda.", "L": [["sub", "y = 1 :   x = 2  no cumple  2 ≤ 1    ✗"], ["sub", "y = 2 :   x = 3  no cumple  3 ≤ 2    ✗"], ["sub", "y = 3 :   1 ≤ 3 ,  2 ≤ 3 ,  3 ≤ 3    ✓"], ["res", "El anuncio  y = 3  sirve  ⇒  la versión 2 es VERDADERA"]], "pin": ["V2: ∃y ∀x : x ≤ y   es VERDADERA  (y = 3)"]},
+
+{"sub": "Negación de la versión 2", "clear": 1, "say": "Negación de la versión dos. Aplicamos las mismas reglas. Negamos el existe y, y queda para todo y, no es cierto que para todo x, x sea menor o igual que y. Negamos el para todo x, y queda existe x tal que no x menor o igual que y. Y no x menor o igual que y es x mayor que y. Así, la negación es, para todo y de E, existe x de E tal que x es mayor que y. Lo anotamos a la izquierda.", "L": [["hyp", "∃ y ∈ E ,  ∀ x ∈ E :   x ≤ y"], ["sub", "∀ y ∈ E :  ¬ ( ∀ x ∈ E :  x ≤ y )"], ["sub", "∀ y ∈ E ,  ∃ x ∈ E :  ¬ ( x ≤ y )"], ["res", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"]], "pin": ["¬V2: ∀y ∃x : x &gt; y"]},
+
+{"sub": "Comprobación de la negación", "clear": 1, "say": "¿Es verdadera esta negación? Tiene que ser falsa, porque la versión dos es verdadera. Lo comprobamos. Falla precisamente para y igual a tres, porque no hay ningún x en E mayor que tres. Basta un y sin respuesta para que el para todo falle. Luego la negación es falsa, lo que coincide con que la versión dos es verdadera.", "L": [["goal", "∀ y ∈ E ,  ∃ x ∈ E :   x &gt; y"], ["sub", "y = 1 :  x = 2 ✓      y = 2 :  x = 3 ✓"], ["sub", "y = 3 :  ningún x ∈ E cumple  x &gt; 3    ✗"], ["res", "La negación es FALSA"], ["txt", "Coherente:  V2 verdadera  ⟺  ¬V2 falsa"]], "pin": ["¬V2 es FALSA: falla para y = 3"]},
+
+{"title": "Conclusión", "sub": "¿Quién elige primero?", "clear": 1, "say": "Conclusión. Las dos versiones usan las mismas letras y la misma idea, pero con distinto orden de cuantificadores, y tienen valores de verdad distintos. Son verdaderas dos afirmaciones. Primera, la negación de la versión uno, existe x tal que para todo y, x es mayor o igual que y. Segunda, la versión dos, existe y tal que para todo x, x es menor o igual que y. Son falsas las otras dos. Primera, la versión uno, para todo x existe y con x menor que y. Segunda, la negación de la versión dos, para todo y existe x con x mayor que y. En la versión uno, el y puede depender de x. En la versión dos, el y se anuncia antes y no puede depender. Cambiar el orden de los cuantificadores cambia el significado.", "L": [["txt", "VERDADERAS"], ["res", "¬V1:   ∃ x ∀ y :  x ≥ y"], ["res", "V2:   ∃ y ∀ x :  x ≤ y"], ["txt", "FALSAS"], ["bad", "V1:   ∀ x ∃ y :  x &lt; y"], ["bad", "¬V2:   ∀ y ∃ x :  x &gt; y"], ["txt", "Cambiar el orden de los cuantificadores cambia el significado."]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' más ').replace(/⊙/g,' por ').replace(/∼/g,' complementario de ').replace(/≤/g,' menor o igual que ').replace(/[()]/g,', ').replace(/\b1\b/g,' uno ').replace(/\b0\b/g,' cero ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pablo|jorge|diego|enrique|miguel|alvaro|álvaro|male|google español$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent='¿Quién elige primero?';$('sub').textContent='Ejercicio · Cálculo';
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
