@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elegir una estrategia de demostración</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Recuerda</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Empezar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidad <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo grabación (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"es-ES",
+"meta":{"nivel": 1, "titulo": "Elegir una estrategia de demostración", "enunciado": "Sean A, B y C subconjuntos de U con A ∩ B ⊆ C. Demostrar las dos afirmaciones siguientes, la primera por contrarrecíproco y la segunda por reducción al absurdo.", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "Elegir una estrategia de demostración", "sub": "Ejercicio · Álgebra de conjuntos", "clear": 1, "say": "Elegir una estrategia de demostración. Tenemos tres conjuntos, A, B y C, contenidos en un conjunto U. Bajo una misma hipótesis, que A intersección B está contenido en C, hay que probar dos cosas. Primera, que A menos C está contenido en el complementario de B, y hay que hacerlo por contrarrecíproco. Segunda, que A menos C intersección B es vacío, y hay que hacerlo por reducción al absurdo. Lo interesante es ver cómo funciona cada estrategia. Antes de empezar, aclaramos qué significa cada símbolo, y hacemos un dibujo.", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "Hipótesis:   A ∩ B ⊆ C"], ["goal", "(1)  Por contrarrecíproco:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  Por reducción al absurdo:   (A ∖ C) ∩ B = ∅"]], "pin": ["Hipótesis:  A ∩ B ⊆ C"]},
+
+{"title": "1) Qué significan los símbolos", "sub": "Diccionario", "clear": 1, "say": "Primero, el significado de los símbolos. Que x pertenezca a A menos C quiere decir que x está en A, y x no está en C. Que x pertenezca al complementario de B quiere decir que x no está en B. Una inclusión, X contenido en Y, quiere decir que todo elemento de X está en Y. Y su negación es que existe un elemento de X que no está en Y. Por último, que un conjunto sea vacío quiere decir que no tiene ningún elemento, y su negación es que existe un elemento. Lo anotamos a la izquierda.", "L": [["txt", "<b>Diccionario</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>y</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   todo x ∈ X cumple  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   existe  x ∈ X  con  x ∉ Y"], ["sub", "S = ∅   ⟺   S no tiene ningún elemento"], ["sub", "¬ ( S = ∅ )   ⟺   existe  z ∈ S"]], "pin": ["x ∈ A∖C ⟺ x ∈ A y x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ existe x ∈ X con x ∉ Y ;  ¬(S = ∅) ⟺ existe z ∈ S"]},
+
+{"title": "2) La hipótesis en un dibujo", "sub": "Zona vacía", "clear": 1, "say": "Ahora el dibujo. Los tres círculos son A, B y C. La hipótesis dice que A intersección B está contenido en C. Es decir, la parte de A intersección B que queda fuera de C, la zona roja, no puede tener elementos. Está vacía. Guardemos esta idea, porque va a explicar por qué las dos cosas que queremos probar son ciertas. Lo anotamos a la izquierda.", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "La zona  (A ∩ B) ∖ C  está vacía"], ["txt", "<svg viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>vacía</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  la zona (A∩B)∖C está vacía"]},
+
+{"title": "3) Primera prueba: contrarrecíproco", "sub": "Estrategia", "clear": 1, "say": "Primera prueba, por contrarrecíproco. Llamamos P a la hipótesis, A intersección B contenido en C. Y llamamos Q a la conclusión, A menos C contenido en el complementario de B. Queremos probar que P implica Q. La estrategia del contrarrecíproco consiste en probar en su lugar que no Q implica no P. Las dos afirmaciones son equivalentes. Así, suponemos que la conclusión es falsa, y tenemos que llegar a que la hipótesis es falsa.", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "Probar  P ⇒ Q"], ["sub", "Contrarrecíproco:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "Suponemos  ¬Q  y debemos llegar a  ¬P"]], "pin": ["Contrarrecíproco: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "Negar la conclusión", "clear": 1, "say": "Empezamos negando la conclusión. Q dice que A menos C está contenido en el complementario de B. Su negación, por el diccionario, es que existe un elemento x en A menos C que no está en el complementario de B. Traducimos cada parte. Que x esté en A menos C quiere decir que x está en A, y x no está en C. Y que x no esté en el complementario de B quiere decir que x está en B. Así, tenemos un x que está en A, está en B, y no está en C.", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "existe  x ∈ A ∖ C  con  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  y  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "Llegar a ¬P", "clear": 1, "say": "Ahora llegamos a la negación de la hipótesis. Como x está en A y está en B, x está en A intersección B. Pero x no está en C. Entonces hay un elemento de A intersección B que no está en C. Es decir, A intersección B no está contenido en C. Esto es justo no P. Hemos probado que no Q implica no P. Por el contrarrecíproco, P implica Q. Por tanto, si A intersección B está contenido en C, entonces A menos C está contenido en el complementario de B. Lo anotamos a la izquierda.", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   y   x ∉ C"], ["res", "A ∩ B ⊄ C      (es decir, ¬P)"], ["res", "Hemos probado  ¬Q ⇒ ¬P ,  luego  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [contrarrecíproco]"]},
+
+{"title": "4) Segunda prueba: reducción al absurdo", "sub": "Estrategia", "clear": 1, "say": "Segunda prueba, por reducción al absurdo. Aquí mantenemos la hipótesis, A intersección B contenido en C. Y queremos probar que A menos C intersección B es vacío. La estrategia consiste en suponer lo contrario de lo que queremos probar, y llegar a una contradicción, es decir, a algo imposible. Suponer lo contrario es suponer que A menos C intersección B no es vacío. Por el diccionario, esto quiere decir que existe un elemento z en A menos C intersección B. Fíjate en la diferencia con la primera prueba. Aquí no hace falta llegar a la negación de la hipótesis. Basta cualquier contradicción.", "L": [["hyp", "Hipótesis (se mantiene):   A ∩ B ⊆ C"], ["goal", "Probar:   (A ∖ C) ∩ B = ∅"], ["sub", "Absurdo:  suponemos  (A ∖ C) ∩ B ≠ ∅"], ["res", "existe  z ∈ (A ∖ C) ∩ B"], ["txt", "Objetivo:  llegar a una contradicción"]], "pin": ["Absurdo: suponer lo contrario y llegar a una contradicción"]},
+
+{"sub": "Llegar a la contradicción", "clear": 1, "say": "Buscamos la contradicción con ese elemento z. Como z está en A menos C intersección B, z está en A menos C, y z está en B. Y que z esté en A menos C quiere decir que z está en A, y z no está en C. Entonces z está en A, y está en B, por tanto está en A intersección B. Ahora usamos la hipótesis. Como A intersección B está contenido en C, z está en C. Pero antes vimos que z no está en C. Tenemos que z está en C, y z no está en C a la vez. Esto es una contradicción. Entonces la suposición era falsa, y A menos C intersección B es vacío. Lo anotamos a la izquierda.", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   y   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (hipótesis A ∩ B ⊆ C)"], ["res", "z ∈ C   y   z ∉ C      CONTRADICCIÓN"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [absurdo]"]},
+
+{"title": "Resumen", "sub": "Dos estrategias, una misma idea", "clear": 1, "say": "Resumen. Las dos pruebas parten de la misma hipótesis y niegan la conclusión. Pero se diferencian en dónde terminan. En el contrarrecíproco, se niega la conclusión y se llega a la negación de la hipótesis. En la reducción al absurdo, se mantiene la hipótesis, se niega la conclusión y se llega a una contradicción cualquiera. Además, las dos conclusiones dicen lo mismo, como mostraba el dibujo. Que A menos C esté contenido en el complementario de B, y que A menos C intersección B sea vacío, quieren decir que la zona A intersección B fuera de C no tiene elementos. Es la misma idea de la hipótesis, vista de tres formas.", "L": [["res", "Contrarrecíproco:   ¬Q  ⟹  ¬P      (negar la conclusión, llegar a negar la hipótesis)"], ["res", "Absurdo:   hipótesis  +  ¬(conclusión)  ⟹  contradicción"], ["txt", "Las tres afirmaciones dicen:  la zona  (A ∩ B) ∖ C  está vacía"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' más ').replace(/⊙/g,' por ').replace(/∼/g,' complementario de ').replace(/≤/g,' menor o igual que ').replace(/[()]/g,', ').replace(/\b1\b/g,' uno ').replace(/\b0\b/g,' cero ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pablo|jorge|diego|enrique|miguel|alvaro|álvaro|male|google español$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent='Elegir una estrategia de demostración';$('sub').textContent='Ejercicio · Cálculo';
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

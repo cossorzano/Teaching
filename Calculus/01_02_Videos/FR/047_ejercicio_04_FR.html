@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choisir une stratégie de démonstration</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>À retenir</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Commencer</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Vitesse <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode enregistrement (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"fr-FR",
+"meta":{"nivel": 1, "titulo": "Choisir une stratégie de démonstration", "enunciado": "Soient A, B et C des parties de U avec A ∩ B ⊆ C. Démontrer les deux affirmations suivantes, la première par contraposée et la seconde par l'absurde.", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "Choisir une stratégie de démonstration", "sub": "Exercice · Algèbre des ensembles", "clear": 1, "say": "Choisir une stratégie de démonstration. Nous avons trois ensembles, A, B et C, inclus dans un ensemble U. Sous une même hypothèse, A inter B inclus dans C, il faut démontrer deux choses. D'abord, que A privé de C est inclus dans le complémentaire de B, et il faut le faire par contraposée. Ensuite, que A privé de C, inter B, est vide, et il faut le faire par l'absurde. L'intérêt est de voir comment fonctionne chaque stratégie. Avant de commencer, précisons ce que signifie chaque symbole, et faisons un dessin.", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "Hypothèse:   A ∩ B ⊆ C"], ["goal", "(1)  Par contraposée:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  Par l'absurde:   (A ∖ C) ∩ B = ∅"]], "pin": ["Hypothèse:  A ∩ B ⊆ C"]},
+
+{"title": "1) Ce que signifient les symboles", "sub": "Dictionnaire", "clear": 1, "say": "D'abord, le sens des symboles. Que x appartienne à A privé de C signifie que x est dans A, et que x n'est pas dans C. Que x appartienne au complémentaire de B signifie que x n'est pas dans B. Une inclusion, X inclus dans Y, signifie que tout élément de X est dans Y. Et sa négation est qu'il existe un élément de X qui n'est pas dans Y. Enfin, qu'un ensemble soit vide signifie qu'il n'a aucun élément, et sa négation est qu'il existe un élément. On le note à gauche.", "L": [["txt", "<b>Dictionnaire</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>et</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   tout x ∈ X vérifie  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   il existe  x ∈ X  avec  x ∉ Y"], ["sub", "S = ∅   ⟺   S n'a aucun élément"], ["sub", "¬ ( S = ∅ )   ⟺   il existe  z ∈ S"]], "pin": ["x ∈ A∖C ⟺ x ∈ A et x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ il existe  x ∈ X  avec  x ∉ Y ;  ¬(S = ∅) ⟺ il existe  z ∈ S"]},
+
+{"title": "2) L'hypothèse en dessin", "sub": "Zone vide", "clear": 1, "say": "Maintenant le dessin. Les trois cercles sont A, B et C. L'hypothèse dit que A inter B est inclus dans C. Autrement dit, la partie de A inter B qui est hors de C, la zone rouge, ne peut contenir aucun élément. Elle est vide. Gardons cette idée, car elle va expliquer pourquoi les deux choses que nous voulons prouver sont vraies. On le note à gauche.", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "La zone  (A ∩ B) ∖ C  est vide"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>vide</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  la zone (A∩B)∖C est vide"]},
+
+{"title": "3) Première preuve : contraposée", "sub": "Stratégie", "clear": 1, "say": "Première preuve, par contraposée. On appelle P l'hypothèse, A inter B inclus dans C. Et on appelle Q la conclusion, A privé de C inclus dans le complémentaire de B. On veut prouver que P implique Q. La stratégie de la contraposée consiste à prouver à la place que non Q implique non P. Les deux affirmations sont équivalentes. Ainsi, on suppose que la conclusion est fausse, et on doit arriver à ce que l'hypothèse soit fausse.", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "Démontrer  P ⇒ Q"], ["sub", "Contraposée:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "On suppose  ¬Q  et on doit arriver à  ¬P"]], "pin": ["Contraposée: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "Nier la conclusion", "clear": 1, "say": "On commence par nier la conclusion. Q dit que A privé de C est inclus dans le complémentaire de B. Sa négation, d'après le dictionnaire, est qu'il existe un élément x de A privé de C qui n'est pas dans le complémentaire de B. Traduisons chaque partie. Que x soit dans A privé de C signifie que x est dans A, et que x n'est pas dans C. Et que x ne soit pas dans le complémentaire de B signifie que x est dans B. Ainsi, on a un x qui est dans A, qui est dans B, et qui n'est pas dans C.", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "il existe  x ∈ A ∖ C  avec  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  et  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "Arriver à ¬P", "clear": 1, "say": "Arrivons maintenant à la négation de l'hypothèse. Comme x est dans A et dans B, x est dans A inter B. Mais x n'est pas dans C. Il y a donc un élément de A inter B qui n'est pas dans C. Autrement dit, A inter B n'est pas inclus dans C. C'est exactement non P. On a prouvé que non Q implique non P. Par contraposée, P implique Q. Donc, si A inter B est inclus dans C, alors A privé de C est inclus dans le complémentaire de B. On le note à gauche.", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   et   x ∉ C"], ["res", "A ∩ B ⊄ C      (c'est-à-dire ¬P)"], ["res", "On a prouvé  ¬Q ⇒ ¬P ,  donc  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [contraposée]"]},
+
+{"title": "4) Deuxième preuve : par l'absurde", "sub": "Stratégie", "clear": 1, "say": "Deuxième preuve, par l'absurde. Ici on garde l'hypothèse, A inter B inclus dans C. Et on veut prouver que A privé de C, inter B, est vide. La stratégie consiste à supposer le contraire de ce qu'on veut prouver, et à arriver à une contradiction, c'est-à-dire à quelque chose d'impossible. Supposer le contraire, c'est supposer que A privé de C, inter B, n'est pas vide. D'après le dictionnaire, cela signifie qu'il existe un élément z de A privé de C, inter B. Remarque la différence avec la première preuve. Ici, il n'est pas nécessaire d'arriver à la négation de l'hypothèse. N'importe quelle contradiction suffit.", "L": [["hyp", "Hypothèse (conservée):   A ∩ B ⊆ C"], ["goal", "Démontrer:   (A ∖ C) ∩ B = ∅"], ["sub", "Absurde :  on suppose  (A ∖ C) ∩ B ≠ ∅"], ["res", "il existe  z ∈ (A ∖ C) ∩ B"], ["txt", "Objectif :  arriver à une contradiction"]], "pin": ["Absurde : supposer le contraire et arriver à une contradiction"]},
+
+{"sub": "Arriver à la contradiction", "clear": 1, "say": "Cherchons la contradiction avec cet élément z. Comme z est dans A privé de C, inter B, z est dans A privé de C, et z est dans B. Et que z soit dans A privé de C signifie que z est dans A, et que z n'est pas dans C. Donc z est dans A, et dans B, donc dans A inter B. Utilisons maintenant l'hypothèse. Comme A inter B est inclus dans C, z est dans C. Mais nous avons vu que z n'est pas dans C. On a à la fois z dans C et z hors de C. C'est une contradiction. Donc la supposition était fausse, et A privé de C, inter B, est vide. On le note à gauche.", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   et   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (hypothèse A ∩ B ⊆ C)"], ["res", "z ∈ C   et   z ∉ C      CONTRADICTION"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [absurde]"]},
+
+{"title": "Résumé", "sub": "Deux stratégies, une même idée", "clear": 1, "say": "Résumé. Les deux preuves partent de la même hypothèse et nient la conclusion. Mais elles diffèrent par leur point d'arrivée. Dans la contraposée, on nie la conclusion et on arrive à la négation de l'hypothèse. Dans le raisonnement par l'absurde, on garde l'hypothèse, on nie la conclusion et on arrive à une contradiction quelconque. De plus, les deux conclusions disent la même chose, comme le montrait le dessin. Que A privé de C soit inclus dans le complémentaire de B, et que A privé de C, inter B, soit vide, signifient que la zone A inter B hors de C n'a aucun élément. C'est la même idée que l'hypothèse, vue de trois façons.", "L": [["res", "Contraposée:   ¬Q  ⟹  ¬P      (nier la conclusion, arriver à nier l'hypothèse)"], ["res", "Absurde :   hypothèse  +  ¬(conclusion)  ⟹  contradiction"], ["txt", "Les trois affirmations disent :  la zone  (A ∩ B) ∖ C  est vide"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' fois ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Rejouer'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Reprendre'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/henri|paul|claude|remy|rémy|male|google français$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Choisir une stratégie de démonstration";$('sub').textContent="Exercice · Algèbre des ensembles";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

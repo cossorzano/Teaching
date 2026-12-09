@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ثبوت کی حکمت عملی کا انتخاب</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>یاد رکھیں</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ شروع کریں</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>رفتار <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">ریکارڈنگ موڈ (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ur-PK",
+"meta":{"nivel": 1, "titulo": "ثبوت کی حکمت عملی کا انتخاب", "enunciado": "فرض کریں <span dir='ltr'>A</span>، <span dir='ltr'>B</span> اور <span dir='ltr'>C</span> سیٹ <span dir='ltr'>U</span> کے ذیلی سیٹ ہیں اور <span dir='ltr'>A</span> اور <span dir='ltr'>B</span> کا تقاطع <span dir='ltr'>C</span> میں شامل ہے۔ درج ذیل دونوں بیانات ثابت کریں، پہلا معکوس مثبت سے اور دوسرا خلف سے۔", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["<span dir='ltr'>A, B, C ⊆ U</span>", "<span dir='ltr'>A ∩ B ⊆ C</span>"], "figura": "ultima"},
+"steps":[
+{"title": "ثبوت کی حکمت عملی کا انتخاب", "sub": "مشق · سیٹوں کا الجبرا", "clear": 1, "say": "ثبوت کی حکمت عملی کا انتخاب۔ ہمارے پاس تین سیٹ ہیں، A، B اور C، جو ایک سیٹ U میں شامل ہیں۔ ایک ہی مفروضے کے تحت، کہ A اور B کا تقاطع C میں شامل ہے، ہمیں دو باتیں ثابت کرنی ہیں۔ پہلی، کہ A منفی C، B کے متمم میں شامل ہے، اور یہ معکوس مثبت سے ثابت کرنا ہے۔ دوسری، کہ A منفی C کا B کے ساتھ تقاطع خالی ہے، اور یہ خلف سے ثابت کرنا ہے۔ دلچسپ بات یہ دیکھنا ہے کہ ہر حکمت عملی کیسے کام کرتی ہے۔ شروع کرنے سے پہلے ہم ہر علامت کا مطلب واضح کرتے ہیں، اور ایک شکل بناتے ہیں۔", "L": [["hyp", "<span dir='ltr'>A, B, C ⊆ U</span>"], ["hyp", "مفروضہ:   <span dir='ltr'>A ∩ B ⊆ C</span>"], ["goal", "<span dir='ltr'>(1)</span>  معکوس مثبت سے:   <span dir='ltr'>A ∖ C ⊆ B<sup>c</sup></span>"], ["goal", "<span dir='ltr'>(2)</span>  خلف سے:   <span dir='ltr'>(A ∖ C) ∩ B = ∅</span>"]], "pin": ["مفروضہ:  <span dir='ltr'>A ∩ B ⊆ C</span>"]},
+
+{"title": "پہلا حصہ: علامتوں کا مطلب", "sub": "لغت", "clear": 1, "say": "پہلے، علامتوں کا مطلب۔ x کا A منفی C میں ہونا یہ ہے کہ x، A میں ہے، اور x، C میں نہیں۔ x کا B کے متمم میں ہونا یہ ہے کہ x، B میں نہیں۔ شمولیت، X کا Y میں شامل ہونا، یہ ہے کہ X کا ہر رکن Y میں ہے۔ اور اس کی نفی یہ ہے کہ X کا ایک ایسا رکن موجود ہے جو Y میں نہیں۔ آخر میں، کسی سیٹ کا خالی ہونا یہ ہے کہ اس میں کوئی رکن نہیں، اور اس کی نفی یہ ہے کہ ایک رکن موجود ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["txt", "لغت"], ["sub", "<span dir='ltr'>x ∈ A ∖ C   ⟺   x ∈ A</span>  اور  <span dir='ltr'>x ∉ C</span>"], ["sub", "<span dir='ltr'>x ∈ B<sup>c</sup>   ⟺   x ∉ B</span>"], ["sub", "<span dir='ltr'>X ⊆ Y   ⟺</span>   ہر <span dir='ltr'>x ∈ X</span> پورا کرتا ہے  <span dir='ltr'>x ∈ Y</span>"], ["sub", "<span dir='ltr'>¬ ( X ⊆ Y )   ⟺</span>   ایسا  <span dir='ltr'>x ∈ X</span>  موجود ہے جس کے لیے  <span dir='ltr'>x ∉ Y</span>"], ["sub", "<span dir='ltr'>S = ∅   ⟺</span>   <span dir='ltr'>S</span> میں کوئی رکن نہیں"], ["sub", "<span dir='ltr'>¬ ( S = ∅ )   ⟺</span>   <span dir='ltr'>z ∈ S</span>  موجود ہے"]], "pin": ["<span dir='ltr'>x ∈ A∖C ⟺ x ∈ A</span> اور <span dir='ltr'>x ∉ C</span><br><span dir='ltr'>x ∈ B<sup>c</sup> ⟺ x ∉ B</span>", "<span dir='ltr'>¬(X ⊆ Y) ⟺</span> ایسا  <span dir='ltr'>x ∈ X</span>  موجود ہے جس کے لیے  <span dir='ltr'>x ∉ Y</span><br><span dir='ltr'>¬(S = ∅) ⟺</span> <span dir='ltr'>z ∈ S</span>  موجود ہے"]},
+
+{"title": "دوسرا حصہ: مفروضہ ایک شکل میں", "sub": "خالی علاقہ", "clear": 1, "say": "اب شکل۔ تین دائرے A، B اور C ہیں۔ مفروضہ کہتا ہے کہ A اور B کا تقاطع C میں شامل ہے۔ یعنی A اور B کے تقاطع کا وہ حصہ جو C سے باہر ہے، سرخ علاقہ، اس میں کوئی رکن نہیں ہو سکتا۔ وہ خالی ہے۔ یہ خیال یاد رکھیں، کیونکہ یہی بتائے گا کہ جو دو باتیں ہم ثابت کرنا چاہتے ہیں وہ کیوں درست ہیں۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>A ∩ B ⊆ C</span>"], ["res", "علاقہ  <span dir='ltr'>(A ∩ B) ∖ C</span>  خالی ہے"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>خالی</text></svg>"]], "pin": ["<span dir='ltr'>A ∩ B ⊆ C  ⟺</span>  علاقہ <span dir='ltr'>(A∩B)∖C</span> خالی ہے"]},
+
+{"title": "تیسرا حصہ: پہلا ثبوت، معکوس مثبت سے", "sub": "حکمت عملی", "clear": 1, "say": "پہلا ثبوت، معکوس مثبت سے۔ ہم مفروضے کو، کہ A اور B کا تقاطع C میں شامل ہے، P کہتے ہیں۔ اور نتیجے کو، کہ A منفی C، B کے متمم میں شامل ہے، Q کہتے ہیں۔ ہم ثابت کرنا چاہتے ہیں کہ P سے Q لازم آتا ہے۔ معکوس مثبت کی حکمت عملی یہ ہے کہ اس کی بجائے یہ ثابت کریں کہ Q نہیں سے P نہیں لازم آتا ہے۔ دونوں بیانات مساوی ہیں۔ یوں ہم فرض کرتے ہیں کہ نتیجہ غلط ہے، اور ہمیں یہاں تک پہنچنا ہے کہ مفروضہ غلط ہے۔", "L": [["hyp", "<span dir='ltr'>P :  A ∩ B ⊆ C</span>"], ["hyp", "<span dir='ltr'>Q :  A ∖ C ⊆ B<sup>c</sup></span>"], ["goal", "ثابت کریں  <span dir='ltr'>P ⇒ Q</span>"], ["sub", "معکوس مثبت:   <span dir='ltr'>P ⇒ Q   ⟺   ¬Q ⇒ ¬P</span>"], ["res", "ہم  <span dir='ltr'>¬Q</span>  فرض کرتے ہیں اور  <span dir='ltr'>¬P</span>  تک پہنچنا ہے"]], "pin": ["معکوس مثبت: <span dir='ltr'>(P ⇒ Q) ⟺ (¬Q ⇒ ¬P)</span>"]},
+
+{"sub": "نتیجے کی نفی", "clear": 1, "say": "ہم نتیجے کی نفی سے شروع کرتے ہیں۔ Q کہتا ہے کہ A منفی C، B کے متمم میں شامل ہے۔ لغت کے مطابق اس کی نفی یہ ہے کہ A منفی C میں ایک ایسا رکن x موجود ہے جو B کے متمم میں نہیں۔ ہم ہر حصے کا ترجمہ کرتے ہیں۔ x کا A منفی C میں ہونا یہ ہے کہ x، A میں ہے، اور x، C میں نہیں۔ اور x کا B کے متمم میں نہ ہونا یہ ہے کہ x، B میں ہے۔ یوں ہمارے پاس ایک x ہے جو A میں ہے، B میں ہے، اور C میں نہیں۔", "L": [["hyp", "<span dir='ltr'>¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )</span>"], ["sub", "ایسا  <span dir='ltr'>x ∈ A ∖ C</span>  موجود ہے جس کے لیے  <span dir='ltr'>x ∉ B<sup>c</sup></span>"], ["sub", "<span dir='ltr'>x ∈ A ∖ C   ⟹   x ∈ A</span>  اور  <span dir='ltr'>x ∉ C</span>"], ["sub", "<span dir='ltr'>x ∉ B<sup>c</sup>   ⟹   x ∈ B</span>"], ["res", "<span dir='ltr'>x ∈ A ,   x ∈ B ,   x ∉ C</span>"]]},
+
+{"sub": "⁦¬P⁩ تک پہنچنا", "clear": 1, "say": "اب ہم مفروضے کی نفی تک پہنچتے ہیں۔ چونکہ x، A میں ہے اور B میں ہے، x، A اور B کے تقاطع میں ہے۔ لیکن x، C میں نہیں۔ تو A اور B کے تقاطع کا ایک رکن ہے جو C میں نہیں۔ یعنی A اور B کا تقاطع C میں شامل نہیں۔ یہی بالکل P نہیں ہے۔ ہم نے ثابت کیا کہ Q نہیں سے P نہیں لازم آتا ہے۔ معکوس مثبت سے، P سے Q لازم آتا ہے۔ لہٰذا اگر A اور B کا تقاطع C میں شامل ہو، تو A منفی C، B کے متمم میں شامل ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>x ∈ A ,   x ∈ B ,   x ∉ C</span>"], ["sub", "<span dir='ltr'>x ∈ A ∩ B</span>   اور   <span dir='ltr'>x ∉ C</span>"], ["res", "<span dir='ltr'>A ∩ B ⊄ C</span>      (یعنی <span dir='ltr'>¬P</span>)"], ["res", "ہم نے  <span dir='ltr'>¬Q ⇒ ¬P</span>  ثابت کیا ،  لہٰذا  <span dir='ltr'>P ⇒ Q</span>"], ["res", "<span dir='ltr'>A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup></span>"]], "pin": ["<span dir='ltr'>(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup></span>  [معکوس مثبت]"]},
+
+{"title": "چوتھا حصہ: دوسرا ثبوت، خلف سے", "sub": "حکمت عملی", "clear": 1, "say": "دوسرا ثبوت، خلف سے۔ یہاں ہم مفروضہ برقرار رکھتے ہیں، کہ A اور B کا تقاطع C میں شامل ہے۔ اور ہم ثابت کرنا چاہتے ہیں کہ A منفی C کا B کے ساتھ تقاطع خالی ہے۔ حکمت عملی یہ ہے کہ جو ثابت کرنا ہے اس کا الٹا فرض کریں، اور تضاد تک پہنچیں، یعنی کسی ناممکن بات تک۔ الٹا فرض کرنا یہ فرض کرنا ہے کہ A منفی C کا B کے ساتھ تقاطع خالی نہیں۔ لغت کے مطابق، اس کا مطلب ہے کہ اس تقاطع میں ایک رکن z موجود ہے۔ پہلے ثبوت سے فرق پر غور کریں۔ یہاں مفروضے کی نفی تک پہنچنا ضروری نہیں۔ کوئی بھی تضاد کافی ہے۔", "L": [["hyp", "مفروضہ (برقرار):   <span dir='ltr'>A ∩ B ⊆ C</span>"], ["goal", "ثابت کریں:   <span dir='ltr'>(A ∖ C) ∩ B = ∅</span>"], ["sub", "خلف:  ہم فرض کرتے ہیں  <span dir='ltr'>(A ∖ C) ∩ B ≠ ∅</span>"], ["res", "<span dir='ltr'>z ∈ (A ∖ C) ∩ B</span>  موجود ہے"], ["txt", "ہدف:  تضاد تک پہنچنا"]], "pin": ["خلف: الٹا فرض کریں اور تضاد تک پہنچیں"]},
+
+{"sub": "تضاد تک پہنچنا", "clear": 1, "say": "ہم اس رکن z سے تضاد تلاش کرتے ہیں۔ چونکہ z، A منفی C کے B کے ساتھ تقاطع میں ہے، z، A منفی C میں ہے، اور z، B میں ہے۔ اور z کا A منفی C میں ہونا یہ ہے کہ z، A میں ہے، اور z، C میں نہیں۔ تو z، A میں ہے، اور B میں ہے، لہٰذا A اور B کے تقاطع میں ہے۔ اب ہم مفروضہ استعمال کرتے ہیں۔ چونکہ A اور B کا تقاطع C میں شامل ہے، z، C میں ہے۔ لیکن پہلے ہم نے دیکھا کہ z، C میں نہیں۔ ہمیں ملا کہ z ایک ساتھ C میں ہے، اور C میں نہیں۔ یہ تضاد ہے۔ لہٰذا مفروضہ غلط تھا، اور A منفی C کا B کے ساتھ تقاطع خالی ہے۔ اسے ہم ایک طرف لکھ لیتے ہیں۔", "L": [["hyp", "<span dir='ltr'>z ∈ (A ∖ C) ∩ B</span>"], ["sub", "<span dir='ltr'>z ∈ A ∖ C</span>   اور   <span dir='ltr'>z ∈ B</span>"], ["sub", "<span dir='ltr'>z ∈ A ,   z ∉ C ,   z ∈ B</span>"], ["sub", "<span dir='ltr'>z ∈ A ∩ B   ⟹   z ∈ C</span>      (مفروضہ <span dir='ltr'>A ∩ B ⊆ C</span>)"], ["res", "<span dir='ltr'>z ∈ C</span>   اور   <span dir='ltr'>z ∉ C</span>      تضاد"], ["res", "<span dir='ltr'>(A ∖ C) ∩ B = ∅</span>"]], "pin": ["<span dir='ltr'>(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅</span>  [خلف]"]},
+
+{"title": "خلاصہ", "sub": "دو حکمت عملیاں، ایک خیال", "clear": 1, "say": "خلاصہ۔ دونوں ثبوت ایک ہی مفروضے سے شروع ہوتے ہیں اور نتیجے کی نفی کرتے ہیں۔ لیکن ان کا اختتام مختلف ہے۔ معکوس مثبت میں، نتیجے کی نفی کر کے مفروضے کی نفی تک پہنچتے ہیں۔ خلف میں، مفروضہ برقرار رکھتے ہیں، نتیجے کی نفی کرتے ہیں، اور کسی بھی تضاد تک پہنچتے ہیں۔ مزید یہ کہ دونوں نتیجے ایک ہی بات کہتے ہیں، جیسا کہ شکل نے دکھایا۔ A منفی C کا B کے متمم میں شامل ہونا، اور A منفی C کا B کے ساتھ تقاطع خالی ہونا، دونوں کا مطلب ہے کہ A اور B کے تقاطع کا C سے باہر والا علاقہ خالی ہے۔ یہ وہی مفروضے والا خیال ہے، تین طریقوں سے دیکھا گیا۔", "L": [["res", "معکوس مثبت:   <span dir='ltr'>¬Q  ⟹  ¬P</span>      (نتیجے کی نفی کریں، مفروضے کی نفی تک پہنچیں)"], ["res", "خلف:   مفروضہ  اور  نتیجے کی نفی  سے  تضاد"], ["txt", "تینوں بیانات کہتے ہیں:  علاقہ  <span dir='ltr'>(A ∩ B) ∖ C</span>  خالی ہے"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' جمع ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ دوبارہ چلائیں'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ جاری رکھیں'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ وقفہ';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ وقفہ';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ur/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/asad|salman|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="ثبوت کی حکمت عملی کا انتخاب";$('sub').textContent="مشق · سیٹوں کا الجبرا";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

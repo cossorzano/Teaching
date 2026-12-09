@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choosing a proof strategy</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 1, "titulo": "Choosing a proof strategy", "enunciado": "Let A, B and C be subsets of U with A ∩ B ⊆ C. Prove the following two statements, the first by contrapositive and the second by contradiction.", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "Choosing a proof strategy", "sub": "Exercise · Algebra of sets", "clear": 1, "say": "Choosing a proof strategy. We have three sets, A, B and C, contained in a set U. Under the same hypothesis, that A intersection B is contained in C, we have to prove two things. First, that A minus C is contained in the complement of B, and we must do it by contrapositive. Second, that A minus C intersection B is empty, and we must do it by contradiction. The interesting part is to see how each strategy works. Before starting, we clarify what each symbol means, and we draw a picture.", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "Hypothesis:   A ∩ B ⊆ C"], ["goal", "(1)  By contrapositive:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  By contradiction:   (A ∖ C) ∩ B = ∅"]], "pin": ["Hypothesis:  A ∩ B ⊆ C"]},
+
+{"title": "1) What the symbols mean", "sub": "Dictionary", "clear": 1, "say": "First, the meaning of the symbols. That x belongs to A minus C means that x is in A, and x is not in C. That x belongs to the complement of B means that x is not in B. An inclusion, X contained in Y, means that every element of X is in Y. And its negation is that there exists an element of X that is not in Y. Finally, that a set is empty means that it has no elements, and its negation is that there exists an element. We note it down on the left.", "L": [["txt", "<b>Dictionary</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>and</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   every x ∈ X satisfies  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   there exists  x ∈ X  with  x ∉ Y"], ["sub", "S = ∅   ⟺   S has no elements"], ["sub", "¬ ( S = ∅ )   ⟺   there exists  z ∈ S"]], "pin": ["x ∈ A∖C ⟺ x ∈ A and x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ there exists  x ∈ X  with  x ∉ Y ;  ¬(S = ∅) ⟺ there exists  z ∈ S"]},
+
+{"title": "2) The hypothesis in a picture", "sub": "Empty region", "clear": 1, "say": "Now the picture. The three circles are A, B and C. The hypothesis says that A intersection B is contained in C. That is, the part of A intersection B that lies outside C, the red region, cannot have any elements. It is empty. Let us keep this idea, because it will explain why the two things we want to prove are true. We note it down on the left.", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "The region  (A ∩ B) ∖ C  is empty"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>empty</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  the region (A∩B)∖C is empty"]},
+
+{"title": "3) First proof: contrapositive", "sub": "Strategy", "clear": 1, "say": "First proof, by contrapositive. We call P the hypothesis, A intersection B contained in C. And we call Q the conclusion, A minus C contained in the complement of B. We want to prove that P implies Q. The contrapositive strategy consists of proving instead that not Q implies not P. The two statements are equivalent. So we assume that the conclusion is false, and we have to reach that the hypothesis is false.", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "Prove  P ⇒ Q"], ["sub", "Contrapositive:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "We assume  ¬Q  and must reach  ¬P"]], "pin": ["Contrapositive: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "Negating the conclusion", "clear": 1, "say": "We start by negating the conclusion. Q says that A minus C is contained in the complement of B. Its negation, by the dictionary, is that there exists an element x in A minus C that is not in the complement of B. We translate each part. That x is in A minus C means that x is in A, and x is not in C. And that x is not in the complement of B means that x is in B. So we have an x that is in A, is in B, and is not in C.", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "there exists  x ∈ A ∖ C  with  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  and  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "Reaching ¬P", "clear": 1, "say": "Now we reach the negation of the hypothesis. Since x is in A and is in B, x is in A intersection B. But x is not in C. So there is an element of A intersection B that is not in C. That is, A intersection B is not contained in C. This is exactly not P. We have proved that not Q implies not P. By the contrapositive, P implies Q. Therefore, if A intersection B is contained in C, then A minus C is contained in the complement of B. We note it down on the left.", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   and   x ∉ C"], ["res", "A ∩ B ⊄ C      (that is, ¬P)"], ["res", "We have proved  ¬Q ⇒ ¬P ,  so  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [contrapositive]"]},
+
+{"title": "4) Second proof: contradiction", "sub": "Strategy", "clear": 1, "say": "Second proof, by contradiction. Here we keep the hypothesis, A intersection B contained in C. And we want to prove that A minus C intersection B is empty. The strategy consists of assuming the opposite of what we want to prove, and reaching a contradiction, that is, something impossible. Assuming the opposite means assuming that A minus C intersection B is not empty. By the dictionary, this means that there exists an element z in A minus C intersection B. Notice the difference with the first proof. Here we do not need to reach the negation of the hypothesis. Any contradiction will do.", "L": [["hyp", "Hypothesis (kept):   A ∩ B ⊆ C"], ["goal", "Prove:   (A ∖ C) ∩ B = ∅"], ["sub", "Contradiction:  we assume  (A ∖ C) ∩ B ≠ ∅"], ["res", "there exists  z ∈ (A ∖ C) ∩ B"], ["txt", "Goal:  reach a contradiction"]], "pin": ["Contradiction: assume the opposite and reach a contradiction"]},
+
+{"sub": "Reaching the contradiction", "clear": 1, "say": "We look for the contradiction with that element z. Since z is in A minus C intersection B, z is in A minus C, and z is in B. And that z is in A minus C means that z is in A, and z is not in C. So z is in A, and is in B, therefore it is in A intersection B. Now we use the hypothesis. Since A intersection B is contained in C, z is in C. But we saw before that z is not in C. We have that z is in C, and z is not in C at the same time. This is a contradiction. So the assumption was false, and A minus C intersection B is empty. We note it down on the left.", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   and   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (hypothesis A ∩ B ⊆ C)"], ["res", "z ∈ C   and   z ∉ C      CONTRADICTION"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [contradiction]"]},
+
+{"title": "Summary", "sub": "Two strategies, one idea", "clear": 1, "say": "Summary. Both proofs start from the same hypothesis and negate the conclusion. But they differ in where they end. In the contrapositive, we negate the conclusion and reach the negation of the hypothesis. In a proof by contradiction, we keep the hypothesis, negate the conclusion and reach any contradiction. Moreover, the two conclusions say the same thing, as the picture showed. That A minus C is contained in the complement of B, and that A minus C intersection B is empty, both mean that the region A intersection B outside C has no elements. It is the same idea as the hypothesis, seen in three ways.", "L": [["res", "Contrapositive:   ¬Q  ⟹  ¬P      (negate the conclusion, reach the negation of the hypothesis)"], ["res", "Contradiction:   hypothesis  +  ¬(conclusion)  ⟹  contradiction"], ["txt", "All three statements say:  the region  (A ∩ B) ∖ C  is empty"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Choosing a proof strategy";$('sub').textContent="Exercise · Algebra of sets";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

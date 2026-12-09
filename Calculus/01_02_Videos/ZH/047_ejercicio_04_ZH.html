@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>选择证明策略</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 1, "titulo": "选择证明策略", "enunciado": "设 A、B、C 是 U 的子集，且 A ∩ B ⊆ C。证明下面两个命题，第一个用逆否命题，第二个用反证法。", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "选择证明策略", "sub": "练习 · 集合代数", "clear": 1, "say": "选择证明策略。我们有三个集合 A、B、C，它们都包含在集合 U 中。在同一个假设下，即 A 交 B 包含于 C，要证明两件事。第一，A 减 C 包含于 B 的补集，而且要用逆否命题来证明。第二，A 减 C 再交 B 是空集，而且要用反证法来证明。有意思的是看看每种策略是怎样起作用的。开始之前，我们先弄清每个符号的含义，再画一幅图。", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "假设:   A ∩ B ⊆ C"], ["goal", "(1)  用逆否命题:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  用反证法:   (A ∖ C) ∩ B = ∅"]], "pin": ["假设:  A ∩ B ⊆ C"]},
+
+{"title": "1) 符号的含义", "sub": "词典", "clear": 1, "say": "首先是符号的含义。x 属于 A 减 C，意思是 x 在 A 中，并且 x 不在 C 中。x 属于 B 的补集，意思是 x 不在 B 中。包含关系 X 包含于 Y，意思是 X 的每个元素都在 Y 中。它的否定是：存在 X 的一个元素不在 Y 中。最后，一个集合是空集，意思是它没有任何元素，它的否定是：存在一个元素。我们把它记在左边。", "L": [["txt", "<b>词典</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>且</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   每个 x ∈ X 都满足  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   存在  x ∈ X  使  x ∉ Y"], ["sub", "S = ∅   ⟺   S 没有任何元素"], ["sub", "¬ ( S = ∅ )   ⟺   存在  z ∈ S"]], "pin": ["x ∈ A∖C ⟺ x ∈ A 且 x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ 存在  x ∈ X  使  x ∉ Y ;  ¬(S = ∅) ⟺ 存在  z ∈ S"]},
+
+{"title": "2) 用图表示假设", "sub": "空区域", "clear": 1, "say": "现在看图。三个圆分别是 A、B 和 C。假设说 A 交 B 包含于 C。也就是说，A 交 B 中位于 C 外面的部分，也就是红色区域，不能有任何元素。它是空的。我们记住这个想法，因为它会解释为什么我们要证明的两件事都成立。我们把它记在左边。", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "区域  (A ∩ B) ∖ C  是空的"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>空</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  区域 (A∩B)∖C 是空的"]},
+
+{"title": "3) 第一个证明：逆否命题", "sub": "策略", "clear": 1, "say": "第一个证明，用逆否命题。我们把假设 A 交 B 包含于 C 叫做 P。把结论 A 减 C 包含于 B 的补集叫做 Q。我们要证明 P 推出 Q。逆否命题的策略是改为证明：非 Q 推出非 P。这两个命题是等价的。所以，我们假设结论不成立，然后要推出假设不成立。", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "证明  P ⇒ Q"], ["sub", "逆否命题:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "假设  ¬Q ，要推出  ¬P"]], "pin": ["逆否命题: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "否定结论", "clear": 1, "say": "先否定结论。Q 说的是 A 减 C 包含于 B 的补集。根据词典，它的否定是：存在 A 减 C 中的一个元素 x，它不在 B 的补集中。我们逐部分翻译。x 在 A 减 C 中，意思是 x 在 A 中，并且 x 不在 C 中。x 不在 B 的补集中，意思是 x 在 B 中。这样，我们有一个 x，它在 A 中，在 B 中，但不在 C 中。", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "存在  x ∈ A ∖ C  使  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  且  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "推出 ¬P", "clear": 1, "say": "现在推出假设的否定。因为 x 在 A 中又在 B 中，所以 x 在 A 交 B 中。但 x 不在 C 中。所以 A 交 B 中有一个元素不在 C 中。也就是说，A 交 B 不包含于 C。这正是非 P。我们证明了非 Q 推出非 P。由逆否命题，P 推出 Q。因此，如果 A 交 B 包含于 C，那么 A 减 C 包含于 B 的补集。我们把它记在左边。", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   且   x ∉ C"], ["res", "A ∩ B ⊄ C      (即 ¬P)"], ["res", "已证明  ¬Q ⇒ ¬P ，所以  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [逆否命题]"]},
+
+{"title": "4) 第二个证明：反证法", "sub": "策略", "clear": 1, "say": "第二个证明，用反证法。这里保留假设，A 交 B 包含于 C。我们要证明 A 减 C 再交 B 是空集。这个策略是假设我们要证明的结论的反面，然后推出矛盾，也就是推出不可能的事。假设反面，就是假设 A 减 C 再交 B 不是空集。根据词典，这意味着在 A 减 C 再交 B 中存在一个元素 z。注意它和第一个证明的区别。这里不需要推出假设的否定。任何矛盾都可以。", "L": [["hyp", "假设（保留）:   A ∩ B ⊆ C"], ["goal", "证明:   (A ∖ C) ∩ B = ∅"], ["sub", "反证：  假设  (A ∖ C) ∩ B ≠ ∅"], ["res", "存在  z ∈ (A ∖ C) ∩ B"], ["txt", "目标：  推出矛盾"]], "pin": ["反证法：假设反面，推出矛盾"]},
+
+{"sub": "推出矛盾", "clear": 1, "say": "我们用这个元素 z 来找矛盾。因为 z 在 A 减 C 再交 B 中，所以 z 在 A 减 C 中，并且 z 在 B 中。z 在 A 减 C 中，意思是 z 在 A 中，并且 z 不在 C 中。所以 z 在 A 中，又在 B 中，因此在 A 交 B 中。现在用假设。因为 A 交 B 包含于 C，所以 z 在 C 中。但前面我们看到 z 不在 C 中。于是 z 既在 C 中，又不在 C 中。这是矛盾。所以原来的假设是错的，A 减 C 再交 B 是空集。我们把它记在左边。", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   且   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (假设 A ∩ B ⊆ C)"], ["res", "z ∈ C   且   z ∉ C      矛盾"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [反证法]"]},
+
+{"title": "总结", "sub": "两种策略，同一个想法", "clear": 1, "say": "总结。两个证明都从同一个假设出发，并且都否定结论。但它们的终点不同。在逆否命题中，否定结论，推出假设的否定。在反证法中，保留假设，否定结论，推出任意一个矛盾。此外，正如图所显示的，两个结论说的是同一件事。A 减 C 包含于 B 的补集，以及 A 减 C 再交 B 是空集，都表示 A 交 B 在 C 外面的区域没有元素。这和假设是同一个想法，只是从三个角度来看。", "L": [["res", "逆否命题:   ¬Q  ⟹  ¬P      (否定结论，推出假设的否定)"], ["res", "反证法：   假设  +  ¬(结论)  ⟹  矛盾"], ["txt", "三个命题说的都是：  区域  (A ∩ B) ∖ C  是空的"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="选择证明策略";$('sub').textContent="练习 · 集合代数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

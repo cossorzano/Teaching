@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memilih strategi pembuktian</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Ingat</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Mulai</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Kecepatan <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode rekam (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"id-ID",
+"meta":{"nivel": 1, "titulo": "Memilih strategi pembuktian", "enunciado": "Misalkan A, B, dan C himpunan bagian dari U dengan A ∩ B ⊆ C. Buktikan kedua pernyataan berikut, yang pertama dengan kontraposisi dan yang kedua dengan kontradiksi.", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "Memilih strategi pembuktian", "sub": "Latihan · Aljabar himpunan", "clear": 1, "say": "Memilih strategi pembuktian. Kita punya tiga himpunan, A, B, dan C, yang termuat dalam himpunan U. Dengan hipotesis yang sama, yaitu A irisan B termuat di C, kita harus membuktikan dua hal. Pertama, bahwa A dikurangi C termuat di komplemen B, dan ini harus dibuktikan dengan kontraposisi. Kedua, bahwa A dikurangi C, irisan B, adalah himpunan kosong, dan ini harus dibuktikan dengan kontradiksi. Yang menarik adalah melihat bagaimana setiap strategi bekerja. Sebelum mulai, kita jelaskan arti setiap simbol, lalu kita buat gambar.", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "Hipotesis:   A ∩ B ⊆ C"], ["goal", "(1)  Dengan kontraposisi:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  Dengan kontradiksi:   (A ∖ C) ∩ B = ∅"]], "pin": ["Hipotesis:  A ∩ B ⊆ C"]},
+
+{"title": "1) Arti simbol-simbol", "sub": "Kamus", "clear": 1, "say": "Pertama, arti simbol-simbol. x termasuk A dikurangi C berarti x ada di A, dan x tidak ada di C. x termasuk komplemen B berarti x tidak ada di B. Inklusi, X termuat di Y, berarti setiap anggota X ada di Y. Dan negasinya adalah ada anggota X yang tidak ada di Y. Terakhir, sebuah himpunan kosong berarti tidak punya anggota, dan negasinya adalah ada sebuah anggota. Kita catat di sebelah kiri.", "L": [["txt", "<b>Kamus</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>dan</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   setiap x ∈ X memenuhi  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   ada  x ∈ X  dengan  x ∉ Y"], ["sub", "S = ∅   ⟺   S tidak punya anggota"], ["sub", "¬ ( S = ∅ )   ⟺   ada  z ∈ S"]], "pin": ["x ∈ A∖C ⟺ x ∈ A dan x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ ada  x ∈ X  dengan  x ∉ Y ;  ¬(S = ∅) ⟺ ada  z ∈ S"]},
+
+{"title": "2) Hipotesis dalam gambar", "sub": "Daerah kosong", "clear": 1, "say": "Sekarang gambarnya. Ketiga lingkaran itu adalah A, B, dan C. Hipotesis mengatakan bahwa A irisan B termuat di C. Artinya, bagian A irisan B yang ada di luar C, yaitu daerah merah, tidak boleh punya anggota. Daerah itu kosong. Mari kita ingat gagasan ini, karena gagasan ini akan menjelaskan mengapa kedua hal yang ingin kita buktikan itu benar. Kita catat di sebelah kiri.", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "Daerah  (A ∩ B) ∖ C  kosong"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>kosong</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  daerah (A∩B)∖C kosong"]},
+
+{"title": "3) Bukti pertama: kontraposisi", "sub": "Strategi", "clear": 1, "say": "Bukti pertama, dengan kontraposisi. Kita sebut P untuk hipotesis, A irisan B termuat di C. Dan kita sebut Q untuk kesimpulan, A dikurangi C termuat di komplemen B. Kita ingin membuktikan bahwa P mengakibatkan Q. Strategi kontraposisi adalah membuktikan sebagai gantinya bahwa bukan Q mengakibatkan bukan P. Kedua pernyataan itu ekuivalen. Jadi kita andaikan kesimpulannya salah, dan kita harus sampai pada hipotesis yang salah.", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "Buktikan  P ⇒ Q"], ["sub", "Kontraposisi:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "Kita andaikan  ¬Q  dan harus sampai pada  ¬P"]], "pin": ["Kontraposisi: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "Menegasikan kesimpulan", "clear": 1, "say": "Kita mulai dengan menegasikan kesimpulan. Q mengatakan bahwa A dikurangi C termuat di komplemen B. Negasinya, menurut kamus, adalah ada anggota x di A dikurangi C yang tidak ada di komplemen B. Kita terjemahkan setiap bagian. x ada di A dikurangi C berarti x ada di A, dan x tidak ada di C. Dan x tidak ada di komplemen B berarti x ada di B. Jadi kita punya x yang ada di A, ada di B, dan tidak ada di C.", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "ada  x ∈ A ∖ C  dengan  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  dan  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "Sampai pada ¬P", "clear": 1, "say": "Sekarang kita sampai pada negasi hipotesis. Karena x ada di A dan ada di B, x ada di A irisan B. Tetapi x tidak ada di C. Jadi ada anggota A irisan B yang tidak ada di C. Artinya, A irisan B tidak termuat di C. Inilah tepat bukan P. Kita telah membuktikan bahwa bukan Q mengakibatkan bukan P. Dengan kontraposisi, P mengakibatkan Q. Jadi, jika A irisan B termuat di C, maka A dikurangi C termuat di komplemen B. Kita catat di sebelah kiri.", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   dan   x ∉ C"], ["res", "A ∩ B ⊄ C      (yaitu ¬P)"], ["res", "Telah dibuktikan  ¬Q ⇒ ¬P ,  jadi  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [kontraposisi]"]},
+
+{"title": "4) Bukti kedua: kontradiksi", "sub": "Strategi", "clear": 1, "say": "Bukti kedua, dengan kontradiksi. Di sini hipotesis tetap dipakai, A irisan B termuat di C. Dan kita ingin membuktikan bahwa A dikurangi C, irisan B, kosong. Strateginya adalah mengandaikan kebalikan dari yang ingin dibuktikan, lalu sampai pada kontradiksi, yaitu sesuatu yang mustahil. Mengandaikan kebalikannya berarti mengandaikan bahwa A dikurangi C, irisan B, tidak kosong. Menurut kamus, ini berarti ada anggota z di A dikurangi C, irisan B. Perhatikan bedanya dengan bukti pertama. Di sini kita tidak perlu sampai pada negasi hipotesis. Kontradiksi apa pun sudah cukup.", "L": [["hyp", "Hipotesis (tetap dipakai):   A ∩ B ⊆ C"], ["goal", "Buktikan:   (A ∖ C) ∩ B = ∅"], ["sub", "Kontradiksi:  andaikan  (A ∖ C) ∩ B ≠ ∅"], ["res", "ada  z ∈ (A ∖ C) ∩ B"], ["txt", "Tujuan:  sampai pada kontradiksi"]], "pin": ["Kontradiksi: andaikan kebalikannya lalu sampai pada kontradiksi"]},
+
+{"sub": "Sampai pada kontradiksi", "clear": 1, "say": "Kita cari kontradiksinya dengan anggota z itu. Karena z ada di A dikurangi C, irisan B, z ada di A dikurangi C, dan z ada di B. Dan z ada di A dikurangi C berarti z ada di A, dan z tidak ada di C. Jadi z ada di A, dan ada di B, sehingga ada di A irisan B. Sekarang kita gunakan hipotesis. Karena A irisan B termuat di C, z ada di C. Tetapi tadi kita lihat bahwa z tidak ada di C. Kita mendapatkan z ada di C, dan z tidak ada di C sekaligus. Ini kontradiksi. Jadi pengandaiannya salah, dan A dikurangi C, irisan B, kosong. Kita catat di sebelah kiri.", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   dan   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (hipotesis A ∩ B ⊆ C)"], ["res", "z ∈ C   dan   z ∉ C      KONTRADIKSI"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [kontradiksi]"]},
+
+{"title": "Ringkasan", "sub": "Dua strategi, satu gagasan", "clear": 1, "say": "Ringkasan. Kedua bukti berangkat dari hipotesis yang sama dan menegasikan kesimpulan. Tetapi keduanya berbeda di titik akhirnya. Pada kontraposisi, kesimpulan dinegasikan dan kita sampai pada negasi hipotesis. Pada bukti dengan kontradiksi, hipotesis tetap dipakai, kesimpulan dinegasikan, dan kita sampai pada kontradiksi apa pun. Selain itu, kedua kesimpulan mengatakan hal yang sama, seperti yang ditunjukkan gambar. A dikurangi C termuat di komplemen B, dan A dikurangi C, irisan B, kosong, keduanya berarti bahwa daerah A irisan B di luar C tidak punya anggota. Ini gagasan yang sama dengan hipotesis, dilihat dengan tiga cara.", "L": [["res", "Kontraposisi:   ¬Q  ⟹  ¬P      (negasikan kesimpulan, sampai pada negasi hipotesis)"], ["res", "Kontradiksi:   hipotesis  +  ¬(kesimpulan)  ⟹  kontradiksi"], ["txt", "Ketiga pernyataan mengatakan:  daerah  (A ∩ B) ∖ C  kosong"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' tambah ').replace(/⊙/g,' kali ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Ulangi'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Lanjutkan'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Jeda';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/ardi|andika|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="Memilih strategi pembuktian";$('sub').textContent="Latihan · Aljabar himpunan";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

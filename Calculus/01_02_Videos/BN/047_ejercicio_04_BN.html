@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>প্রমাণের কৌশল বেছে নেওয়া</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 1, "titulo": "প্রমাণের কৌশল বেছে নেওয়া", "enunciado": "ধরি A, B ও C হলো U এর উপসেট এবং A ∩ B ⊆ C। নিচের দুটি উক্তি প্রমাণ করো, প্রথমটি বিপরীত-প্রতিবিম্ব দিয়ে এবং দ্বিতীয়টি বিরোধের মাধ্যমে।", "tesis": "<span dir='ltr'>(1)  A ∖ C ⊆ B<sup>c</sup></span><br><span dir='ltr'>(2)  (A ∖ C) ∩ B = ∅</span>", "datos": ["A, B, C ⊆ U", "A ∩ B ⊆ C"], "figura": "ultima"},
+"steps":[
+{"title": "প্রমাণের কৌশল বেছে নেওয়া", "sub": "অনুশীলনী · সেটের বীজগণিত", "clear": 1, "say": "প্রমাণের কৌশল বেছে নেওয়া। আমাদের তিনটি সেট আছে, A, B ও C, যেগুলো একটি সেট U তে অন্তর্ভুক্ত। একই অনুমিতির অধীনে, যে A ছেদ B, C তে অন্তর্ভুক্ত, আমাদের দুটি জিনিস প্রমাণ করতে হবে। প্রথম, A বিয়োগ C, B এর পূরকে অন্তর্ভুক্ত, এবং এটি বিপরীত-প্রতিবিম্ব দিয়ে করতে হবে। দ্বিতীয়, A বিয়োগ C এর সাথে B এর ছেদ ফাঁকা, এবং এটি বিরোধের মাধ্যমে করতে হবে। মজার বিষয় হলো প্রতিটি কৌশল কীভাবে কাজ করে তা দেখা। শুরুর আগে আমরা প্রতিটি প্রতীকের অর্থ স্পষ্ট করি, আর একটি চিত্র আঁকি।", "L": [["hyp", "A, B, C ⊆ U"], ["hyp", "অনুমিতি:   A ∩ B ⊆ C"], ["goal", "(1)  বিপরীত-প্রতিবিম্ব দিয়ে:   A ∖ C ⊆ B<sup>c</sup>"], ["goal", "(2)  বিরোধের মাধ্যমে:   (A ∖ C) ∩ B = ∅"]], "pin": ["অনুমিতি:  A ∩ B ⊆ C"]},
+
+{"title": "1) প্রতীকগুলোর অর্থ", "sub": "অভিধান", "clear": 1, "say": "প্রথমে, প্রতীকগুলোর অর্থ। x, A বিয়োগ C তে আছে মানে x, A তে আছে, এবং x, C তে নেই। x, B এর পূরকে আছে মানে x, B তে নেই। অন্তর্ভুক্তি, X, Y তে অন্তর্ভুক্ত, মানে X এর প্রতিটি উপাদান Y তে আছে। আর এর নেতিকরণ হলো X এর এমন একটি উপাদান আছে যা Y তে নেই। শেষে, একটি সেট ফাঁকা মানে এতে কোনো উপাদান নেই, আর এর নেতিকরণ হলো একটি উপাদান আছে। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["txt", "<b>অভিধান</b>"], ["sub", "x ∈ A ∖ C   ⟺   x ∈ A  <b>এবং</b>  x ∉ C"], ["sub", "x ∈ B<sup>c</sup>   ⟺   x ∉ B"], ["sub", "X ⊆ Y   ⟺   প্রতিটি x ∈ X সিদ্ধ করে  x ∈ Y"], ["sub", "¬ ( X ⊆ Y )   ⟺   এমন  x ∈ X  আছে যাতে  x ∉ Y"], ["sub", "S = ∅   ⟺   S তে কোনো উপাদান নেই"], ["sub", "¬ ( S = ∅ )   ⟺   z ∈ S  আছে"]], "pin": ["x ∈ A∖C ⟺ x ∈ A এবং x ∉ C ;  x ∈ B<sup>c</sup> ⟺ x ∉ B", "¬(X ⊆ Y) ⟺ এমন  x ∈ X  আছে যাতে  x ∉ Y ;  ¬(S = ∅) ⟺ z ∈ S  আছে"]},
+
+{"title": "2) অনুমিতি একটি চিত্রে", "sub": "ফাঁকা অঞ্চল", "clear": 1, "say": "এবার চিত্র। তিনটি বৃত্ত হলো A, B ও C। অনুমিতি বলে A ছেদ B, C তে অন্তর্ভুক্ত। অর্থাৎ A ছেদ B এর যে অংশ C এর বাইরে, লাল অঞ্চলটি, তাতে কোনো উপাদান থাকতে পারে না। এটি ফাঁকা। এই ধারণাটি মনে রাখি, কারণ এটিই ব্যাখ্যা করবে কেন আমরা যে দুটি জিনিস প্রমাণ করতে চাই সেগুলো সত্য। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "A ∩ B ⊆ C"], ["res", "অঞ্চল  (A ∩ B) ∖ C  ফাঁকা"], ["txt", "<svg dir='ltr' viewBox='0 0 420 320' width='100%' style='max-width:380px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><defs><clipPath id='cpa'><circle cx='150' cy='120' r='95'/></clipPath><mask id='mnc'><rect x='0' y='0' width='420' height='320' fill='white'/><circle cx='210' cy='210' r='95' fill='black'/></mask></defs><g clip-path='url(#cpa)'><circle cx='270' cy='120' r='95' fill='#ff6b6b' fill-opacity='0.55' mask='url(#mnc)'/></g><circle cx='150' cy='120' r='95' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='270' cy='120' r='95' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='210' cy='210' r='95' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='80' y='60' fill='#7cc4ff' font-size='24'>A</text><text x='335' y='60' fill='#ffd166' font-size='24'>B</text><text x='210' y='312' fill='#7be0a0' font-size='24' text-anchor='middle'>C</text><text x='210' y='95' fill='#ff6b6b' font-size='16' text-anchor='middle'>ফাঁকা</text></svg>"]], "pin": ["A ∩ B ⊆ C  ⟺  অঞ্চল (A∩B)∖C ফাঁকা"]},
+
+{"title": "3) প্রথম প্রমাণ: বিপরীত-প্রতিবিম্ব", "sub": "কৌশল", "clear": 1, "say": "প্রথম প্রমাণ, বিপরীত-প্রতিবিম্ব দিয়ে। অনুমিতিকে, A ছেদ B, C তে অন্তর্ভুক্ত, আমরা P বলি। আর সিদ্ধান্তকে, A বিয়োগ C, B এর পূরকে অন্তর্ভুক্ত, আমরা Q বলি। আমরা প্রমাণ করতে চাই P হলে Q। বিপরীত-প্রতিবিম্বের কৌশল হলো এর বদলে প্রমাণ করা যে Q না হলে P না। দুটি উক্তি সমতুল্য। তাই আমরা ধরি সিদ্ধান্তটি মিথ্যা, আর আমাদের পৌঁছাতে হবে যে অনুমিতিটি মিথ্যা।", "L": [["hyp", "P :  A ∩ B ⊆ C"], ["hyp", "Q :  A ∖ C ⊆ B<sup>c</sup>"], ["goal", "প্রমাণ করো  P ⇒ Q"], ["sub", "বিপরীত-প্রতিবিম্ব:   P ⇒ Q   ⟺   ¬Q ⇒ ¬P"], ["res", "আমরা  ¬Q  ধরি এবং  ¬P  এ পৌঁছাতে হবে"]], "pin": ["বিপরীত-প্রতিবিম্ব: (P ⇒ Q) ⟺ (¬Q ⇒ ¬P)"]},
+
+{"sub": "সিদ্ধান্তের নেতিকরণ", "clear": 1, "say": "আমরা সিদ্ধান্তের নেতিকরণ দিয়ে শুরু করি। Q বলে A বিয়োগ C, B এর পূরকে অন্তর্ভুক্ত। অভিধান অনুযায়ী এর নেতিকরণ হলো A বিয়োগ C তে এমন একটি উপাদান x আছে যা B এর পূরকে নেই। আমরা প্রতিটি অংশ অনুবাদ করি। x, A বিয়োগ C তে আছে মানে x, A তে আছে, এবং x, C তে নেই। আর x, B এর পূরকে নেই মানে x, B তে আছে। এভাবে আমাদের একটি x আছে যা A তে আছে, B তে আছে, এবং C তে নেই।", "L": [["hyp", "¬Q :  ¬ ( A ∖ C ⊆ B<sup>c</sup> )"], ["sub", "এমন  x ∈ A ∖ C  আছে যাতে  x ∉ B<sup>c</sup>"], ["sub", "x ∈ A ∖ C   ⟹   x ∈ A  এবং  x ∉ C"], ["sub", "x ∉ B<sup>c</sup>   ⟹   x ∈ B"], ["res", "x ∈ A ,   x ∈ B ,   x ∉ C"]]},
+
+{"sub": "¬P তে পৌঁছানো", "clear": 1, "say": "এবার আমরা অনুমিতির নেতিকরণে পৌঁছাই। যেহেতু x, A তে আছে এবং B তে আছে, x, A ছেদ B তে আছে। কিন্তু x, C তে নেই। তাহলে A ছেদ B এর একটি উপাদান আছে যা C তে নেই। অর্থাৎ A ছেদ B, C তে অন্তর্ভুক্ত নয়। এটিই ঠিক P না। আমরা প্রমাণ করেছি Q না হলে P না। বিপরীত-প্রতিবিম্ব অনুযায়ী, P হলে Q। সুতরাং A ছেদ B যদি C তে অন্তর্ভুক্ত হয়, তবে A বিয়োগ C, B এর পূরকে অন্তর্ভুক্ত। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "x ∈ A ,   x ∈ B ,   x ∉ C"], ["sub", "x ∈ A ∩ B   এবং   x ∉ C"], ["res", "A ∩ B ⊄ C      (অর্থাৎ ¬P)"], ["res", "আমরা  ¬Q ⇒ ¬P  প্রমাণ করেছি ,  সুতরাং  P ⇒ Q"], ["res", "A ∩ B ⊆ C  ⟹  A ∖ C ⊆ B<sup>c</sup>"]], "pin": ["(1) A∩B ⊆ C ⟹ A∖C ⊆ B<sup>c</sup>  [বিপরীত-প্রতিবিম্ব]"]},
+
+{"title": "4) দ্বিতীয় প্রমাণ: বিরোধ", "sub": "কৌশল", "clear": 1, "say": "দ্বিতীয় প্রমাণ, বিরোধের মাধ্যমে। এখানে আমরা অনুমিতি বহাল রাখি, A ছেদ B, C তে অন্তর্ভুক্ত। আর আমরা প্রমাণ করতে চাই A বিয়োগ C এর সাথে B এর ছেদ ফাঁকা। কৌশলটি হলো যা প্রমাণ করতে চাই তার উল্টোটা ধরা, এবং একটি বিরোধে পৌঁছানো, অর্থাৎ অসম্ভব কিছুতে। উল্টোটা ধরা মানে ধরা যে A বিয়োগ C এর সাথে B এর ছেদ ফাঁকা নয়। অভিধান অনুযায়ী, এর মানে সেই ছেদে একটি উপাদান z আছে। প্রথম প্রমাণের সাথে পার্থক্যটি লক্ষ করো। এখানে অনুমিতির নেতিকরণে পৌঁছানোর দরকার নেই। যেকোনো বিরোধই যথেষ্ট।", "L": [["hyp", "অনুমিতি (বহাল থাকে):   A ∩ B ⊆ C"], ["goal", "প্রমাণ করো:   (A ∖ C) ∩ B = ∅"], ["sub", "বিরোধ:  আমরা ধরি  (A ∖ C) ∩ B ≠ ∅"], ["res", "z ∈ (A ∖ C) ∩ B  আছে"], ["txt", "লক্ষ্য:  বিরোধে পৌঁছানো"]], "pin": ["বিরোধ: উল্টোটা ধরে বিরোধে পৌঁছানো"]},
+
+{"sub": "বিরোধে পৌঁছানো", "clear": 1, "say": "আমরা সেই উপাদান z দিয়ে বিরোধ খুঁজি। যেহেতু z, A বিয়োগ C এর সাথে B এর ছেদে আছে, z, A বিয়োগ C তে আছে, এবং z, B তে আছে। আর z, A বিয়োগ C তে আছে মানে z, A তে আছে, এবং z, C তে নেই। তাহলে z, A তে আছে, B তে আছে, তাই A ছেদ B তে আছে। এবার আমরা অনুমিতি ব্যবহার করি। যেহেতু A ছেদ B, C তে অন্তর্ভুক্ত, z, C তে আছে। কিন্তু আগে আমরা দেখেছি z, C তে নেই। আমরা পাই z একই সাথে C তে আছে, আবার C তে নেই। এটি একটি বিরোধ। সুতরাং ধরে নেওয়াটি মিথ্যা ছিল, আর A বিয়োগ C এর সাথে B এর ছেদ ফাঁকা। এটি আমরা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "z ∈ (A ∖ C) ∩ B"], ["sub", "z ∈ A ∖ C   এবং   z ∈ B"], ["sub", "z ∈ A ,   z ∉ C ,   z ∈ B"], ["sub", "z ∈ A ∩ B   ⟹   z ∈ C      (অনুমিতি A ∩ B ⊆ C)"], ["res", "z ∈ C   এবং   z ∉ C      বিরোধ"], ["res", "(A ∖ C) ∩ B = ∅"]], "pin": ["(2) A∩B ⊆ C ⟹ (A∖C)∩B = ∅  [বিরোধ]"]},
+
+{"title": "সারাংশ", "sub": "দুটি কৌশল, একটি ধারণা", "clear": 1, "say": "সারাংশ। দুটি প্রমাণই একই অনুমিতি থেকে শুরু হয় এবং সিদ্ধান্তের নেতিকরণ করে। কিন্তু কোথায় শেষ হয় তাতে পার্থক্য। বিপরীত-প্রতিবিম্বে, সিদ্ধান্তের নেতিকরণ করে অনুমিতির নেতিকরণে পৌঁছাই। বিরোধের মাধ্যমে প্রমাণে, অনুমিতি বহাল রাখি, সিদ্ধান্তের নেতিকরণ করি, এবং যেকোনো বিরোধে পৌঁছাই। তাছাড়া, দুটি সিদ্ধান্ত একই কথা বলে, যেমন চিত্রটি দেখিয়েছিল। A বিয়োগ C, B এর পূরকে অন্তর্ভুক্ত হওয়া, এবং A বিয়োগ C এর সাথে B এর ছেদ ফাঁকা হওয়া, দুটিরই অর্থ A ছেদ B এর C এর বাইরের অঞ্চলে কোনো উপাদান নেই। এটি অনুমিতিরই ধারণা, তিনভাবে দেখা।", "L": [["res", "বিপরীত-প্রতিবিম্ব:   ¬Q  ⟹  ¬P      (সিদ্ধান্তের নেতিকরণ করো, অনুমিতির নেতিকরণে পৌঁছাও)"], ["res", "বিরোধ:   অনুমিতি  +  ¬(সিদ্ধান্ত)  ⟹  বিরোধ"], ["txt", "তিনটি উক্তিই বলে:  অঞ্চল  (A ∩ B) ∖ C  ফাঁকা"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="প্রমাণের কৌশল বেছে নেওয়া";$('sub').textContent="অনুশীলনী · সেটের বীজগণিত";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
