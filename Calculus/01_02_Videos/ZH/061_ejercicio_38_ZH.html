@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小于一切正数的数</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "小于一切正数的数", "enunciado": "证明：一个非负实数，如果小于任何正数，那么它一定是零。", "tesis": "<span dir='ltr'>x = 0</span>", "datos": ["<span dir='ltr'>∀ h &gt; 0 :   0 ≤ x &lt; h</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 246' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='26' x2='484' y2='26' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='26' x2='426.0' y2='26' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='26' r='8' fill='#7cc4ff'/><circle cx='426.0' cy='26' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='33' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1</text><line x1='16' y1='70' x2='484' y2='70' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='70' x2='242.7' y2='70' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='70' r='8' fill='#7cc4ff'/><circle cx='242.7' cy='70' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='77' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/2</text><line x1='16' y1='114' x2='484' y2='114' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='114' x2='151.0' y2='114' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='114' r='8' fill='#7cc4ff'/><circle cx='151.0' cy='114' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='121' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/4</text><line x1='16' y1='158' x2='484' y2='158' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='158' x2='105.2' y2='158' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='158' r='8' fill='#7cc4ff'/><circle cx='105.2' cy='158' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='165' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/8</text><line x1='16' y1='202' x2='484' y2='202' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='59.3' cy='202' r='9' fill='#7be0a0'/><text x='525.0' y='209' fill='#7be0a0' font-size='22' text-anchor='start'>x = 0</text><line x1='59.3' y1='198' x2='59.3' y2='206' stroke='#9fb3aa'/><text x='59.3' y='228' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='426.0' y1='198' x2='426.0' y2='206' stroke='#9fb3aa'/><text x='426.0' y='228' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text></svg>"},
+"steps":[
+{"title": "小于一切正数的数", "sub": "练习 · 实数", "clear": 1, "say": "我们要证明，如果一个实数 x 满足，对每个正数 h，x 大于或等于零并且小于 h，那么 x 就是零。也就是说，一个非负数，如果小于任何正数，不管这个正数多么小，它就只能是零。", "L": [["hyp", "∀ h > 0 :   0 ≤ x < h"], ["goal", "要证 :   <span style='white-space:nowrap'>x = 0</span>"]]},
+
+{"title": "已知条件说的是什么", "sub": "越来越小的区间", "clear": 1, "say": "我们先来理解条件。它说的是，对每个正数 h，x 都在从零到 h 的区间里，这个区间在零处闭，在 h 处开。当 h 等于一时，这个区间是从零到一。当 h 等于二分之一时，是从零到二分之一。取四分之一，再取八分之一，区间越来越小。x 必须同时在所有这些区间里。当 h 接近零时，区间不断缩小，最后只剩下零。", "L": [["hyp", "∀ h > 0 :   0 ≤ x < h"], ["sub", "<span style='white-space:nowrap'>x ∈ [ 0 , h )</span>   对每个  <span style='white-space:nowrap'>h &gt; 0</span>"], ["res", "x 同时在所有的区间里"], ["txt", "<svg dir='ltr' viewBox='0 0 620 246' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='26' x2='484' y2='26' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='26' x2='426.0' y2='26' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='26' r='8' fill='#7cc4ff'/><circle cx='426.0' cy='26' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='33' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1</text><line x1='16' y1='70' x2='484' y2='70' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='70' x2='242.7' y2='70' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='70' r='8' fill='#7cc4ff'/><circle cx='242.7' cy='70' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='77' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/2</text><line x1='16' y1='114' x2='484' y2='114' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='114' x2='151.0' y2='114' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='114' r='8' fill='#7cc4ff'/><circle cx='151.0' cy='114' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='121' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/4</text><line x1='16' y1='158' x2='484' y2='158' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='59.3' y1='158' x2='105.2' y2='158' stroke='#7cc4ff' stroke-width='6'/><circle cx='59.3' cy='158' r='8' fill='#7cc4ff'/><circle cx='105.2' cy='158' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><text x='525.0' y='165' fill='#9fb3aa' font-size='21' text-anchor='start'>h = 1/8</text><line x1='16' y1='202' x2='484' y2='202' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='59.3' cy='202' r='9' fill='#7be0a0'/><text x='525.0' y='209' fill='#7be0a0' font-size='22' text-anchor='start'>x = 0</text><line x1='59.3' y1='198' x2='59.3' y2='206' stroke='#9fb3aa'/><text x='59.3' y='228' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='426.0' y1='198' x2='426.0' y2='206' stroke='#9fb3aa'/><text x='426.0' y='228' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text></svg>"]]},
+
+{"title": "一个例子", "sub": "取 x = 0.3 不成立", "clear": 1, "say": "我们试一个不是零的数，例如 x 等于零点三。它满足条件吗？如果取 h 等于零点一五，也就是 x 的一半，h 是正数，但是 x 不小于 h，因为零点三不小于零点一五。在图中，x 在区间外面。所以 x 等于零点三不满足条件。思路是，取 h 为 x 的一半。这对任何正数 x 都行得通。", "L": [["sub", "x = 0.3"], ["sub", "h = x/2 = 0.15 > 0"], ["bad", "0.3 < 0.15   ✗"], ["goal", "思路 :   取  <span style='white-space:nowrap'>h = x/2</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 134' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='70' x2='484' y2='70' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='57.5' y1='70' x2='195.0' y2='70' stroke='#7cc4ff' stroke-width='7'/><circle cx='57.5' cy='70' r='8' fill='#7cc4ff'/><circle cx='195.0' cy='70' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><circle cx='332.5' cy='70' r='9' fill='#ff6b6b'/><text x='332.5' y='44' fill='#ff6b6b' font-size='22' text-anchor='middle'>x = 0.3</text><line x1='195.0' y1='36' x2='195.0' y2='62' stroke='#ff9f80' stroke-width='2.5' stroke-dasharray='6 5'/><text x='195.0' y='110' fill='#ff9f80' font-size='21' text-anchor='middle'>h = 0.15</text><line x1='57.5' y1='66' x2='57.5' y2='74' stroke='#9fb3aa'/><text x='57.5' y='96' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text></svg>"]]},
+
+{"title": "反证法", "sub": "假设相反的情况", "clear": 1, "say": "我们用反证法来证明。这是一种推理方式，我们假设要证的结论的反面，然后看到它会导致不可能的事情。如果反面是不可能的，那么我们要证的结论就是真的。这里我们假设 x 不等于零。我们把它的做法记在左边。", "L": [["hyp", "要证 :   <span style='white-space:nowrap'>x = 0</span>"], ["sub", "假设相反的情况 :   <span style='white-space:nowrap'>x ≠ 0</span>"], ["goal", "寻找矛盾"]], "pin": ["反证法 : 假设要证的结论的反面 ,<br>然后推出矛盾"]},
+
+{"title": "假设 x 不是零", "sub": "那么 x 是正数", "clear": 1, "say": "那么假设 x 不等于零。根据条件，x 大于或等于零。既然它大于或等于零，又不是零，那么 x 就严格大于零。在图中，x 在零的右边。", "L": [["sub", "x ≠ 0"], ["sub", "<span style='white-space:nowrap'>x ≥ 0</span>   （已知条件）"], ["res", "x > 0"], ["txt", "<svg dir='ltr' viewBox='0 0 620 104' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='70.0' y1='60' x2='310.0' y2='60' stroke='#7cc4ff' stroke-width='4'/><circle cx='70.0' cy='60' r='8' fill='#7cc4ff'/><circle cx='310.0' cy='60' r='8' fill='#7cc4ff'/><circle cx='70.0' cy='60' r='8' fill='#9fb3aa'/><circle cx='310.0' cy='60' r='9' fill='#ff6b6b'/><text x='310.0' y='34' fill='#ff6b6b' font-size='24' text-anchor='middle'>x > 0</text><line x1='70.0' y1='56' x2='70.0' y2='64' stroke='#9fb3aa'/><text x='70.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text></svg>"]]},
+
+{"title": "选取 h", "sub": "x 的一半", "clear": 1, "say": "我们取 h 等于 x 除以二，也就是 x 的一半。因为 x 是正数，它的一半也是正数。所以 h 是一个正数，我们可以对它使用条件。在图中，x 的一半正好在零和 x 的正中间。", "L": [["hyp", "h = x/2"], ["sub", "x > 0   ⇒   x/2 > 0"], ["res", "h > 0"], ["txt", "<svg dir='ltr' viewBox='0 0 620 130' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='70.0' cy='60' r='8' fill='#9fb3aa'/><circle cx='190.0' cy='60' r='9' fill='#7be0a0'/><circle cx='310.0' cy='60' r='9' fill='#7cc4ff'/><text x='190.0' y='34' fill='#7be0a0' font-size='24' text-anchor='middle'>x/2</text><text x='310.0' y='34' fill='#7cc4ff' font-size='24' text-anchor='middle'>x</text><line x1='70.0' y1='96' x2='190.0' y2='96' stroke='#ff9f80' stroke-width='3'/><line x1='70.0' y1='89' x2='70.0' y2='103' stroke='#ff9f80' stroke-width='3'/><line x1='190.0' y1='89' x2='190.0' y2='103' stroke='#ff9f80' stroke-width='3'/><text x='130.0' y='122' fill='#ff9f80' font-size='19' text-anchor='middle'>x/2</text><line x1='190.0' y1='96' x2='310.0' y2='96' stroke='#ff9f80' stroke-width='3'/><line x1='190.0' y1='89' x2='190.0' y2='103' stroke='#ff9f80' stroke-width='3'/><line x1='310.0' y1='89' x2='310.0' y2='103' stroke='#ff9f80' stroke-width='3'/><text x='250.0' y='122' fill='#ff9f80' font-size='19' text-anchor='middle'>x/2</text><line x1='70.0' y1='56' x2='70.0' y2='64' stroke='#9fb3aa'/><text x='70.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text></svg>"]]},
+
+{"title": "应用已知条件", "sub": "x 小于 x/2", "clear": 1, "say": "我们对这个 h 使用条件。条件说，零小于或等于 x，并且 x 小于 h。因为 h 等于 x 除以二，所以得到 x 小于 x 除以二。在图中，x 应该在从零到 x 的一半的区间里，但是它却在这个区间的右边。", "L": [["sub", "在已知条件中取  <span style='white-space:nowrap'>h = x/2</span>"], ["res", "0 ≤ x < x/2"], ["txt", "<svg dir='ltr' viewBox='0 0 620 130' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><line x1='70.0' y1='60' x2='190.0' y2='60' stroke='#7cc4ff' stroke-width='7'/><circle cx='70.0' cy='60' r='8' fill='#7cc4ff'/><circle cx='190.0' cy='60' r='7' fill='#16231f' stroke='#7cc4ff' stroke-width='3'/><circle cx='310.0' cy='60' r='9' fill='#ff6b6b'/><text x='190.0' y='34' fill='#7be0a0' font-size='22' text-anchor='middle'>h = x/2</text><text x='310.0' y='34' fill='#ff6b6b' font-size='24' text-anchor='middle'>x</text><text x='318.0' y='104' fill='#ff6b6b' font-size='21' text-anchor='middle'>x ∉ [ 0 , x/2 )</text><line x1='70.0' y1='56' x2='70.0' y2='64' stroke='#9fb3aa'/><text x='70.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text></svg>"]]},
+
+{"title": "矛盾", "sub": "x 不可能小于自己的一半", "clear": 1, "say": "但这是不可能的。如果 x 是正数，它的一半就小于 x，也就是说，x 除以二小于 x。x 小于 x 除以二，和 x 除以二小于 x，不可能同时成立。我们也可以通过计算来看。两边乘以二，由 x 小于 x 除以二，得到二 x 小于 x。减去 x，得到 x 小于零。但是 x 是正数。这就是矛盾。", "L": [["sub", "x < x/2"], ["sub", "两边乘以 2 :   <span style='white-space:nowrap'>2x &lt; x</span>"], ["sub", "两边减去 x :   <span style='white-space:nowrap'>x &lt; 0</span>"], ["bad", "<span style='white-space:nowrap'>x &gt; 0</span>   且   <span style='white-space:nowrap'>x &lt; 0</span>   ✗"], ["txt", "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='70.0' cy='76' r='8' fill='#9fb3aa'/><circle cx='190.0' cy='76' r='9' fill='#7be0a0'/><circle cx='310.0' cy='76' r='9' fill='#7cc4ff'/><text x='190.0' y='50' fill='#7be0a0' font-size='24' text-anchor='middle'>x/2</text><text x='310.0' y='50' fill='#7cc4ff' font-size='24' text-anchor='middle'>x</text><line x1='70.0' y1='112' x2='190.0' y2='112' stroke='#ff9f80' stroke-width='3'/><line x1='70.0' y1='105' x2='70.0' y2='119' stroke='#ff9f80' stroke-width='3'/><line x1='190.0' y1='105' x2='190.0' y2='119' stroke='#ff9f80' stroke-width='3'/><text x='130.0' y='138' fill='#ff9f80' font-size='19' text-anchor='middle'>x/2</text><line x1='190.0' y1='112' x2='310.0' y2='112' stroke='#ff9f80' stroke-width='3'/><line x1='190.0' y1='105' x2='190.0' y2='119' stroke='#ff9f80' stroke-width='3'/><line x1='310.0' y1='105' x2='310.0' y2='119' stroke='#ff9f80' stroke-width='3'/><text x='250.0' y='138' fill='#ff9f80' font-size='19' text-anchor='middle'>x/2</text><text x='250.0' y='14' fill='#7be0a0' font-size='22' text-anchor='middle'>x/2 < x</text><line x1='70.0' y1='72' x2='70.0' y2='80' stroke='#9fb3aa'/><text x='70.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text></svg>"]]},
+
+{"title": "结论", "sub": "x 是零", "clear": 1, "say": "这个矛盾说明我们的假设是错的，也就是说，x 不可能不等于零。因此，x 是零。这样，既非负又小于任何正数的实数，只有零。", "L": [["bad", "<span style='white-space:nowrap'>x ≠ 0</span>   ✗   （导致矛盾）"], ["res", "x = 0"], ["res", "小于一切  <span style='white-space:nowrap'>h &gt; 0</span>  的唯一实数  <span style='white-space:nowrap'>x ≥ 0</span>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="小于一切正数的数";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
