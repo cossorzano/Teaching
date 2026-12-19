@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suma y producto de racionales e irracionales</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Recuerda</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Empezar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidad <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo grabación (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"es-ES",
+"meta":{"nivel": 2, "titulo": "Racional e irracional", "enunciado": "Demostrar que la suma de un racional y un irracional es irracional, y que su producto también lo es si el racional no es cero.", "tesis": "<span dir='ltr'>x + y ∉ ℚ ,     x ≠ 0  ⇒  x·y ∉ ℚ</span>", "datos": ["<span dir='ltr'>x ∈ ℚ</span>", "<span dir='ltr'>y ∈ ℝ ∖ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>(a la derecha de y)</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"},
+"steps":[
+{"title": "Racional e irracional", "sub": "Ejercicio · Números reales", "clear": 1, "say": "Vamos a demostrar dos cosas. Sea x un número racional, y sea i griega un número irracional. Primera, la suma de x más i griega es irracional. Segunda, el producto de x por i griega es irracional, siempre que x sea distinto de cero. Un ejemplo. Un medio es racional y raíz de dos es irracional. Entonces un medio más raíz de dos tiene que ser irracional. En el dibujo, x es un medio, i griega es raíz de dos, y la suma queda un medio más a la derecha.", "L": [["hyp", "x ∈ ℚ"], ["hyp", "y ∈ ℝ ∖ ℚ     (irracional)"], ["goal", "(1)  x + y  es irracional"], ["goal", "(2)  x·y  es irracional   si   x ≠ 0"], ["txt", "<svg viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>(a la derecha de y)</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "Definiciones", "sub": "Racional e irracional", "clear": 1, "say": "Recordamos qué significa cada palabra. Un número es racional si se puede escribir como una fracción de dos enteros, con denominador distinto de cero. Un número real es irracional si no es racional. Raíz de dos es un ejemplo. Lo anotamos a la izquierda.", "L": [["hyp", "racional :   p / q   con   p , q ∈ ℤ ,   q ≠ 0"], ["hyp", "irracional :   real que no es racional"], ["sub", "ejemplo :   √2 ∉ ℚ"]], "pin": ["racional :  p / q  con  p , q ∈ ℤ ,  q ≠ 0", "irracional :  real que no es racional"], "clearpin": 1},
+
+{"title": "Hecho 1: la resta", "sub": "Racional menos racional", "clear": 1, "say": "Necesitamos dos hechos sobre los racionales. El primero. La resta de dos racionales es racional. Veámoslo. Sean a igual a p entre q, y b igual a m entre n, con q y n distintos de cero. Ponemos denominador común. a menos b es p n menos q m, entre q n. El numerador es un entero. El denominador q n es un entero distinto de cero, porque q y n lo son. Luego a menos b es racional. Lo anotamos a la izquierda.", "L": [["sub", "a = p/q ,   b = m/n     (q , n ≠ 0)"], ["sub", "a − b = ( pn − qm ) / ( qn )"], ["sub", "pn − qm ∈ ℤ ,   qn ∈ ℤ ,   qn ≠ 0"], ["res", "a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]},
+
+{"title": "Hecho 2: el cociente", "sub": "Racional entre racional no nulo", "clear": 1, "say": "El segundo hecho. El cociente de dos racionales es racional, siempre que el divisor no sea cero. Con los mismos a y b, si b es distinto de cero, entonces m también es distinto de cero. Dividir entre m entre n es multiplicar por n entre m. Queda a entre b igual a p n, entre q m. El numerador es un entero. El denominador q m es un entero distinto de cero. Luego a entre b es racional. Lo anotamos a la izquierda.", "L": [["sub", "b ≠ 0   ⇒   m ≠ 0"], ["sub", "a / b = (p/q) · (n/m) = pn / ( qm )"], ["sub", "pn ∈ ℤ ,   qm ∈ ℤ ,   qm ≠ 0"], ["res", "a , b ∈ ℚ ,   b ≠ 0   ⇒   a / b ∈ ℚ"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"]},
+
+{"title": "Primera parte: la suma", "sub": "La idea", "clear": 1, "say": "Primera parte, la suma. La idea. Supongamos que x más i griega fuera racional, y llamemos r a ese número. Si le quitamos x, que es racional, volvemos a i griega. Pero restar racionales da un racional. Entonces i griega sería racional, y no lo es. En el dibujo, de i griega a r hay una distancia x. Dejamos a la izquierda solo la resta de racionales, que es la que usaremos.", "L": [["goal", "(1)  x + y  es irracional"], ["hyp", "supongamos   x + y  racional"], ["sub", "r = x + y"], ["goal", "idea :   r − x   nos devuelve   y"], ["txt", "<svg viewBox='0 0 620 136' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='152.2' cy='60' r='10' fill='#ffd166'/><circle cx='347.8' cy='60' r='10' fill='#7be0a0'/><text x='152.2' y='36' fill='#ffd166' font-size='24' text-anchor='middle'>y</text><text x='347.8' y='36' fill='#7be0a0' font-size='22' text-anchor='middle'>r = x + y</text><line x1='152.2' y1='94' x2='347.8' y2='94' stroke='#7cc4ff' stroke-width='3'/><line x1='152.2' y1='87' x2='152.2' y2='101' stroke='#7cc4ff' stroke-width='3'/><line x1='347.8' y1='87' x2='347.8' y2='101' stroke='#7cc4ff' stroke-width='3'/><text x='250.0' y='120' fill='#7cc4ff' font-size='19' text-anchor='middle'>x</text></svg>"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"], "clearpin": 1},
+
+{"title": "La suma: contradicción", "sub": "Despejamos y", "clear": 1, "say": "Hagamos la cuenta con cuidado. Suponemos que x más i griega es racional, igual a r, con r racional. Despejamos i griega, restando x en los dos lados. I griega es r menos x. Ahora r es racional y x es racional. Por el hecho de la resta, r menos x es racional. Luego i griega sería racional. Pero i griega es irracional. Es una contradicción.", "L": [["hyp", "x + y = r ,   r ∈ ℚ"], ["sub", "y = r − x"], ["sub", "r , x ∈ ℚ   ⇒   r − x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "y ∈ ℚ   contradice   y ∉ ℚ   ✗"]]},
+
+{"title": "Primera parte probada", "sub": "La suma es irracional", "clear": 1, "say": "Luego x más i griega no puede ser racional. Es irracional. Con el ejemplo, un medio más raíz de dos es irracional. Si no lo fuera, al restar un medio volveríamos a raíz de dos, que sabemos que es irracional.", "L": [["res", "x + y  es irracional   ✓"], ["sub", "ejemplo :   1/2 + √2 ∉ ℚ"], ["sub", "si fuera racional :   (1/2 + √2) − 1/2 = √2 ∈ ℚ   ✗"]]},
+
+{"title": "Segunda parte: el producto", "sub": "Un ejemplo", "clear": 1, "say": "Segunda parte, el producto. Primero un ejemplo. Tres por raíz de dos es irracional. Si fuera racional, al dividir entre tres volveríamos a raíz de dos. En el dibujo, el producto está tres veces más lejos del cero que raíz de dos. Dejamos a la izquierda solo el cociente de racionales, que es el que usaremos.", "L": [["goal", "(2)  x·y  es irracional   si   x ≠ 0"], ["sub", "ejemplo :   3·√2 ∉ ℚ"], ["sub", "si fuera racional :   ( 3·√2 ) / 3 = √2 ∈ ℚ   ✗"], ["txt", "<svg viewBox='0 0 620 140' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='172.3' cy='60' r='9' fill='#ffd166'/><circle cx='407.2' cy='60' r='9' fill='#7be0a0'/><circle cx='54.9' cy='60' r='6' fill='#9fb3aa'/><text x='172.3' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><text x='407.2' y='36' fill='#7be0a0' font-size='21' text-anchor='middle'>3·y = 3√2</text><line x1='54.9' y1='94' x2='407.2' y2='94' stroke='#7be0a0' stroke-width='3'/><line x1='54.9' y1='87' x2='54.9' y2='101' stroke='#7be0a0' stroke-width='3'/><line x1='407.2' y1='87' x2='407.2' y2='101' stroke='#7be0a0' stroke-width='3'/><text x='231.0' y='120' fill='#7be0a0' font-size='19' text-anchor='middle'>×3 desde 0</text><line x1='54.9' y1='56' x2='54.9' y2='64' stroke='#9fb3aa'/><text x='54.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='137.9' y1='56' x2='137.9' y2='64' stroke='#9fb3aa'/><text x='137.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='220.9' y1='56' x2='220.9' y2='64' stroke='#9fb3aa'/><text x='220.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='304.0' y1='56' x2='304.0' y2='64' stroke='#9fb3aa'/><text x='304.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text><line x1='387.0' y1='56' x2='387.0' y2='64' stroke='#9fb3aa'/><text x='387.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>4</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>5</text></svg>"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"], "clearpin": 1},
+
+{"title": "Por qué x distinto de cero", "sub": "Un caso que falla", "clear": 1, "say": "Cuidado con el cero. Cero por cualquier número es cero, que es racional. Entonces, si x fuera cero, el producto no sería irracional. Por eso hace falta que x sea distinto de cero. Y es justo en la demostración donde lo usaremos, para poder dividir entre x.", "L": [["warn", "x = 0 :    0·y = 0 ∈ ℚ"], ["sub", "por eso hace falta   x ≠ 0"], ["sub", "así podremos dividir entre x"], ["txt", "<svg viewBox='0 0 620 116' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='92.9' cy='60' r='10' fill='#ff6b6b'/><circle cx='270.6' cy='60' r='9' fill='#ffd166'/><text x='92.9' y='36' fill='#ff6b6b' font-size='22' text-anchor='middle'>0·y = 0</text><text x='270.6' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><line x1='92.9' y1='56' x2='92.9' y2='64' stroke='#9fb3aa'/><text x='92.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='218.6' y1='56' x2='218.6' y2='64' stroke='#9fb3aa'/><text x='218.6' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='344.3' y1='56' x2='344.3' y2='64' stroke='#9fb3aa'/><text x='344.3' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "El producto: contradicción", "sub": "Dividimos entre x", "clear": 1, "say": "Ahora la demostración. Suponemos que x por i griega es racional, igual a s, y que x es distinto de cero. Despejamos i griega dividiendo entre x. Podemos hacerlo porque x no es cero. I griega es s entre x. Ahora s es racional, x es racional y x no es cero. Por el hecho del cociente, s entre x es racional. Luego i griega sería racional. Pero es irracional. Es una contradicción.", "L": [["hyp", "x·y = s ,   s ∈ ℚ ,   x ≠ 0"], ["sub", "y = s / x        (x ≠ 0)"], ["sub", "s , x ∈ ℚ ,   x ≠ 0   ⇒   s / x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "y ∈ ℚ   contradice   y ∉ ℚ   ✗"]]},
+
+{"title": "Conclusión", "sub": "Deshacer la operación", "clear": 1, "say": "Conclusión. Si x es racional e i griega es irracional, la suma es irracional. Y el producto también, cuando x no es cero. En los dos casos la idea es la misma. Si el resultado fuera racional, deshaciendo la operación con x recuperaríamos i griega como racional. La suma se deshace restando x, y el producto se deshace dividiendo entre x.", "L": [["res", "(1)   x + y  ∉ ℚ"], ["res", "(2)   x·y  ∉ ℚ     si   x ≠ 0"], ["sub", "suma :   se deshace restando x"], ["sub", "producto :   se deshace dividiendo entre x"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' más ').replace(/⊙/g,' por ').replace(/∼/g,' complementario de ').replace(/≤/g,' menor o igual que ').replace(/[()]/g,', ').replace(/\b1\b/g,' uno ').replace(/\b0\b/g,' cero ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pablo|jorge|diego|enrique|miguel|alvaro|álvaro|male|google español$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent='Suma y producto de racionales e irracionales';$('sub').textContent='Ejercicio · Cálculo';
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>有理数与无理数</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "有理数与无理数", "enunciado": "证明：有理数与无理数之和是无理数；若该有理数不为零，它们的积也是无理数。", "tesis": "<span dir='ltr'>x + y ∉ ℚ ,     x ≠ 0  ⇒  x·y ∉ ℚ</span>", "datos": ["<span dir='ltr'>x ∈ ℚ</span>", "<span dir='ltr'>y ∈ ℝ ∖ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>（在 y 的右边）</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"},
+"steps":[
+{"title": "有理数与无理数", "sub": "练习 · 实数", "clear": 1, "say": "我们要证明两件事。设 x 是有理数，y 是无理数。第一，和 x 加 y 是无理数。第二，只要 x 不等于零，积 x 乘 y 是无理数。举个例子。二分之一是有理数，根号二是无理数。所以二分之一加根号二一定是无理数。在图中，x 是二分之一，y 是根号二，和在它右边再过去二分之一的位置。", "L": [["hyp", "x ∈ ℚ"], ["hyp", "<span style='white-space:nowrap'>y ∈ ℝ ∖ ℚ</span>     （无理数）"], ["goal", "(1)   <span style='white-space:nowrap'>x + y</span>  是无理数"], ["goal", "(2)   <span style='white-space:nowrap'>x·y</span>  是无理数   若   <span style='white-space:nowrap'>x ≠ 0</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>（在 y 的右边）</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "定义", "sub": "有理数与无理数", "clear": 1, "say": "我们回顾每个词的意思。如果一个数能写成两个整数的分数，并且分母不为零，那么它是有理数。如果一个实数不是有理数，那么它是无理数。根号二就是一个例子。我们把它记在左边。", "L": [["hyp", "有理数 :   <span style='white-space:nowrap'>p / q</span> ,   <span style='white-space:nowrap'>p , q ∈ ℤ ,   q ≠ 0</span>"], ["hyp", "无理数 :   不是有理数的实数"], ["sub", "例子 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"]], "pin": ["有理数 :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "无理数 :  不是有理数的实数"], "clearpin": 1},
+
+{"title": "事实一：差", "sub": "有理数减有理数", "clear": 1, "say": "我们需要关于有理数的两个事实。第一个。两个有理数的差是有理数。我们来看看。设 a 等于 p 除以 q，b 等于 m 除以 n，其中 q 和 n 不为零。通分。a 减 b 等于 p n 减 q m，再除以 q n。分子是整数。分母 q n 是不为零的整数，因为 q 和 n 都不为零。所以 a 减 b 是有理数。我们把它记在左边。", "L": [["sub", "a = p/q ,   b = m/n     (q , n ≠ 0)"], ["sub", "a − b = ( pn − qm ) / ( qn )"], ["sub", "pn − qm ∈ ℤ ,   qn ∈ ℤ ,   qn ≠ 0"], ["res", "a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]},
+
+{"title": "事实二：商", "sub": "有理数除以非零有理数", "clear": 1, "say": "第二个事实。只要除数不为零，两个有理数的商是有理数。用同样的 a 和 b，如果 b 不为零，那么 m 也不为零。除以 m 除以 n，就是乘以 n 除以 m。得到 a 除以 b 等于 p n，再除以 q m。分子是整数。分母 q m 是不为零的整数。所以 a 除以 b 是有理数。我们把它记在左边。", "L": [["sub", "b ≠ 0   ⇒   m ≠ 0"], ["sub", "a / b = (p/q) · (n/m) = pn / ( qm )"], ["sub", "pn ∈ ℤ ,   qm ∈ ℤ ,   qm ≠ 0"], ["res", "a , b ∈ ℚ ,   b ≠ 0   ⇒   a / b ∈ ℚ"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"]},
+
+{"title": "第一部分：和", "sub": "思路", "clear": 1, "say": "第一部分，和。思路。假设 x 加 y 是有理数，把这个数叫做 r。如果从中减去 x，而 x 是有理数，我们就回到 y。但是有理数相减得到有理数。那么 y 就是有理数，而它不是。在图中，从 y 到 r 的距离是 x。左边只留下有理数的差，这正是我们要用的事实。", "L": [["goal", "(1)   <span style='white-space:nowrap'>x + y</span>  是无理数"], ["hyp", "假设   <span style='white-space:nowrap'>x + y</span>  是有理数"], ["sub", "r = x + y"], ["goal", "思路 :   <span style='white-space:nowrap'>r − x</span>   又回到   <span style='white-space:nowrap'>y</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 136' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='152.2' cy='60' r='10' fill='#ffd166'/><circle cx='347.8' cy='60' r='10' fill='#7be0a0'/><text x='152.2' y='36' fill='#ffd166' font-size='24' text-anchor='middle'>y</text><text x='347.8' y='36' fill='#7be0a0' font-size='22' text-anchor='middle'>r = x + y</text><line x1='152.2' y1='94' x2='347.8' y2='94' stroke='#7cc4ff' stroke-width='3'/><line x1='152.2' y1='87' x2='152.2' y2='101' stroke='#7cc4ff' stroke-width='3'/><line x1='347.8' y1='87' x2='347.8' y2='101' stroke='#7cc4ff' stroke-width='3'/><text x='250.0' y='120' fill='#7cc4ff' font-size='19' text-anchor='middle'>x</text></svg>"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"], "clearpin": 1},
+
+{"title": "和：矛盾", "sub": "解出 y", "clear": 1, "say": "我们仔细地算一遍。假设 x 加 y 是有理数，等于 r，r 是有理数。两边同时减去 x，解出 y。y 等于 r 减 x。现在 r 是有理数，x 也是有理数。根据关于差的事实，r 减 x 是有理数。所以 y 会是有理数。但 y 是无理数。这就矛盾了。", "L": [["hyp", "x + y = r ,   r ∈ ℚ"], ["sub", "y = r − x"], ["sub", "r , x ∈ ℚ   ⇒   r − x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>y ∈ ℚ</span>   与   <span style='white-space:nowrap'>y ∉ ℚ</span>   矛盾   ✗"]]},
+
+{"title": "第一部分得证", "sub": "和是无理数", "clear": 1, "say": "所以 x 加 y 不可能是有理数。它是无理数。用刚才的例子，二分之一加根号二是无理数。否则，减去二分之一，就会回到根号二，而我们知道根号二是无理数。", "L": [["res", "<span style='white-space:nowrap'>x + y</span>  是无理数   ✓"], ["sub", "例子 :   <span style='white-space:nowrap'>1/2 + √2 ∉ ℚ</span>"], ["sub", "若是有理数 :   <span style='white-space:nowrap'>(1/2 + √2) − 1/2 = √2 ∈ ℚ</span>   ✗"]]},
+
+{"title": "第二部分：积", "sub": "一个例子", "clear": 1, "say": "第二部分，积。先看一个例子。三乘根号二是无理数。如果它是有理数，除以三就会回到根号二。在图中，积到零的距离是根号二到零的距离的三倍。左边只留下有理数的商，这正是我们要用的事实。", "L": [["goal", "(2)   <span style='white-space:nowrap'>x·y</span>  是无理数   若   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "例子 :   <span style='white-space:nowrap'>3·√2 ∉ ℚ</span>"], ["sub", "若是有理数 :   <span style='white-space:nowrap'>( 3·√2 ) / 3 = √2 ∈ ℚ</span>   ✗"], ["txt", "<svg dir='ltr' viewBox='0 0 620 140' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='172.3' cy='60' r='9' fill='#ffd166'/><circle cx='407.2' cy='60' r='9' fill='#7be0a0'/><circle cx='54.9' cy='60' r='6' fill='#9fb3aa'/><text x='172.3' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><text x='407.2' y='36' fill='#7be0a0' font-size='21' text-anchor='middle'>3·y = 3√2</text><line x1='54.9' y1='94' x2='407.2' y2='94' stroke='#7be0a0' stroke-width='3'/><line x1='54.9' y1='87' x2='54.9' y2='101' stroke='#7be0a0' stroke-width='3'/><line x1='407.2' y1='87' x2='407.2' y2='101' stroke='#7be0a0' stroke-width='3'/><text x='231.0' y='120' fill='#7be0a0' font-size='19' text-anchor='middle'>从 0 起 ×3</text><line x1='54.9' y1='56' x2='54.9' y2='64' stroke='#9fb3aa'/><text x='54.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='137.9' y1='56' x2='137.9' y2='64' stroke='#9fb3aa'/><text x='137.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='220.9' y1='56' x2='220.9' y2='64' stroke='#9fb3aa'/><text x='220.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='304.0' y1='56' x2='304.0' y2='64' stroke='#9fb3aa'/><text x='304.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text><line x1='387.0' y1='56' x2='387.0' y2='64' stroke='#9fb3aa'/><text x='387.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>4</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>5</text></svg>"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"], "clearpin": 1},
+
+{"title": "为什么 x 不为零", "sub": "一个不成立的情形", "clear": 1, "say": "注意零。零乘任何数都是零，而零是有理数。所以，如果 x 等于零，积就不是无理数。因此需要 x 不等于零。正是在证明中我们要用到这一点，这样才能除以 x。", "L": [["warn", "x = 0 :    0·y = 0 ∈ ℚ"], ["sub", "所以需要   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "这样才能除以 x"], ["txt", "<svg dir='ltr' viewBox='0 0 620 116' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='92.9' cy='60' r='10' fill='#ff6b6b'/><circle cx='270.6' cy='60' r='9' fill='#ffd166'/><text x='92.9' y='36' fill='#ff6b6b' font-size='22' text-anchor='middle'>0·y = 0</text><text x='270.6' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><line x1='92.9' y1='56' x2='92.9' y2='64' stroke='#9fb3aa'/><text x='92.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='218.6' y1='56' x2='218.6' y2='64' stroke='#9fb3aa'/><text x='218.6' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='344.3' y1='56' x2='344.3' y2='64' stroke='#9fb3aa'/><text x='344.3' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "积：矛盾", "sub": "除以 x", "clear": 1, "say": "现在来证明。假设 x 乘 y 是有理数，等于 s，并且 x 不为零。两边除以 x，解出 y。可以这样做，因为 x 不是零。y 等于 s 除以 x。现在 s 是有理数，x 是有理数，并且 x 不是零。根据关于商的事实，s 除以 x 是有理数。所以 y 会是有理数。但它是无理数。这就矛盾了。", "L": [["hyp", "x·y = s ,   s ∈ ℚ ,   x ≠ 0"], ["sub", "y = s / x        (x ≠ 0)"], ["sub", "s , x ∈ ℚ ,   x ≠ 0   ⇒   s / x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>y ∈ ℚ</span>   与   <span style='white-space:nowrap'>y ∉ ℚ</span>   矛盾   ✗"]]},
+
+{"title": "结论", "sub": "撤销运算", "clear": 1, "say": "结论。如果 x 是有理数，y 是无理数，那么和是无理数。当 x 不为零时，积也是无理数。两种情况的思路相同。如果结果是有理数，用 x 撤销这个运算，就会得到 y 是有理数。和通过减去 x 来撤销，积通过除以 x 来撤销。", "L": [["res", "(1)   x + y  ∉ ℚ"], ["res", "(2)   <span style='white-space:nowrap'>x·y ∉ ℚ</span>     若   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "和 :   减去 x 即可撤销"], ["sub", "积 :   除以 x 即可撤销"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="有理数与无理数";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

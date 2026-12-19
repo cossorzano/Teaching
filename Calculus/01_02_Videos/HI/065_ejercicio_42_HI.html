@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>परिमेय और अपरिमेय</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>याद रखें</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ शुरू करें</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>गति <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">रिकॉर्डिंग मोड (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"hi-IN",
+"meta":{"nivel": 2, "titulo": "परिमेय और अपरिमेय", "enunciado": "सिद्ध कीजिए कि एक परिमेय और एक अपरिमेय संख्या का योग अपरिमेय है, और यदि परिमेय संख्या शून्य न हो तो उनका गुणनफल भी अपरिमेय है।", "tesis": "<span dir='ltr'>x + y ∉ ℚ ,     x ≠ 0  ⇒  x·y ∉ ℚ</span>", "datos": ["<span dir='ltr'>x ∈ ℚ</span>", "<span dir='ltr'>y ∈ ℝ ∖ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>(y के दाईं ओर)</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"},
+"steps":[
+{"title": "परिमेय और अपरिमेय", "sub": "अभ्यास · वास्तविक संख्याएँ", "clear": 1, "say": "हम दो बातें सिद्ध करेंगे। मान लें x एक परिमेय संख्या है, और y एक अपरिमेय संख्या। पहली, योग x जमा y अपरिमेय है। दूसरी, गुणनफल x गुणा y अपरिमेय है, बशर्ते x शून्य न हो। एक उदाहरण। आधा परिमेय है और दो का वर्गमूल अपरिमेय है। तो आधा जमा दो का वर्गमूल अपरिमेय होना चाहिए। चित्र में, x आधा है, y दो का वर्गमूल है, और योग उससे आधा और दाईं ओर है।", "L": [["hyp", "x ∈ ℚ"], ["hyp", "<span style='white-space:nowrap'>y ∈ ℝ ∖ ℚ</span>     (अपरिमेय)"], ["goal", "(1)   <span style='white-space:nowrap'>x + y</span>  अपरिमेय है"], ["goal", "(2)   <span style='white-space:nowrap'>x·y</span>  अपरिमेय है   यदि   <span style='white-space:nowrap'>x ≠ 0</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 146' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='76' x2='484' y2='76' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='103.3' cy='76' r='9' fill='#7cc4ff'/><circle cx='237.4' cy='76' r='9' fill='#ffd166'/><circle cx='310.7' cy='76' r='9' fill='#7be0a0'/><text x='103.3' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>x = 1/2</text><text x='237.4' y='26' fill='#ffd166' font-size='20' text-anchor='middle'>y = √2</text><text x='310.7' y='52' fill='#7be0a0' font-size='20' text-anchor='middle'>x + y</text><text x='310.7' y='126' fill='#7be0a0' font-size='17' text-anchor='middle'>(y के दाईं ओर)</text><line x1='30.0' y1='72' x2='30.0' y2='80' stroke='#9fb3aa'/><text x='30.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='176.7' y1='72' x2='176.7' y2='80' stroke='#9fb3aa'/><text x='176.7' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='323.3' y1='72' x2='323.3' y2='80' stroke='#9fb3aa'/><text x='323.3' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='72' x2='470.0' y2='80' stroke='#9fb3aa'/><text x='470.0' y='102' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "परिभाषाएँ", "sub": "परिमेय और अपरिमेय", "clear": 1, "say": "हर शब्द का अर्थ याद करते हैं। कोई संख्या परिमेय है, यदि उसे दो पूर्णांकों की भिन्न के रूप में लिखा जा सके, जिसका हर शून्य न हो। कोई वास्तविक संख्या अपरिमेय है, यदि वह परिमेय नहीं है। दो का वर्गमूल इसका एक उदाहरण है। हम इसे बाईं ओर लिख लेते हैं।", "L": [["hyp", "परिमेय :   <span style='white-space:nowrap'>p / q</span> ,   <span style='white-space:nowrap'>p , q ∈ ℤ ,   q ≠ 0</span>"], ["hyp", "अपरिमेय :   वास्तविक, पर परिमेय नहीं"], ["sub", "उदाहरण :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"]], "pin": ["परिमेय :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "अपरिमेय :  वास्तविक, पर परिमेय नहीं"], "clearpin": 1},
+
+{"title": "तथ्य 1: अंतर", "sub": "परिमेय घटा परिमेय", "clear": 1, "say": "हमें परिमेय संख्याओं के बारे में दो तथ्य चाहिए। पहला। दो परिमेय संख्याओं का अंतर परिमेय होता है। देखते हैं। मान लें a बराबर p बटा q, और b बराबर m बटा n, जहाँ q और n शून्य नहीं हैं। हर समान करते हैं। a घटा b बराबर, p n घटा q m, बटा q n। अंश एक पूर्णांक है। हर q n एक शून्येतर पूर्णांक है, क्योंकि q और n शून्य नहीं हैं। इसलिए a घटा b परिमेय है। हम इसे बाईं ओर लिख लेते हैं।", "L": [["sub", "a = p/q ,   b = m/n     (q , n ≠ 0)"], ["sub", "a − b = ( pn − qm ) / ( qn )"], ["sub", "pn − qm ∈ ℤ ,   qn ∈ ℤ ,   qn ≠ 0"], ["res", "a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"]},
+
+{"title": "तथ्य 2: भागफल", "sub": "परिमेय बटा शून्येतर परिमेय", "clear": 1, "say": "दूसरा तथ्य। दो परिमेय संख्याओं का भागफल परिमेय होता है, बशर्ते भाजक शून्य न हो। उन्हीं a और b के साथ, यदि b शून्य नहीं है, तो m भी शून्य नहीं है। m बटा n से भाग देना, n बटा m से गुणा करने के बराबर है। मिलता है a बटा b बराबर, p n, बटा q m। अंश एक पूर्णांक है। हर q m एक शून्येतर पूर्णांक है। इसलिए a बटा b परिमेय है। हम इसे बाईं ओर लिख लेते हैं।", "L": [["sub", "b ≠ 0   ⇒   m ≠ 0"], ["sub", "a / b = (p/q) · (n/m) = pn / ( qm )"], ["sub", "pn ∈ ℤ ,   qm ∈ ℤ ,   qm ≠ 0"], ["res", "a , b ∈ ℚ ,   b ≠ 0   ⇒   a / b ∈ ℚ"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"]},
+
+{"title": "पहला भाग: योग", "sub": "विचार", "clear": 1, "say": "पहला भाग, योग। विचार। मान लें x जमा y परिमेय है, और इस संख्या को r कहें। यदि इसमें से x घटाएँ, जो परिमेय है, तो हम वापस y पर पहुँचते हैं। पर परिमेय संख्याओं का अंतर परिमेय होता है। तब y परिमेय होता, जबकि वह नहीं है। चित्र में, y से r तक की दूरी x है। बाईं ओर हम केवल परिमेय संख्याओं का अंतर रखते हैं, क्योंकि वही काम आएगा।", "L": [["goal", "(1)   <span style='white-space:nowrap'>x + y</span>  अपरिमेय है"], ["hyp", "मान लें   <span style='white-space:nowrap'>x + y</span>  परिमेय है"], ["sub", "r = x + y"], ["goal", "विचार :   <span style='white-space:nowrap'>r − x</span>   से वापस   <span style='white-space:nowrap'>y</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 136' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='152.2' cy='60' r='10' fill='#ffd166'/><circle cx='347.8' cy='60' r='10' fill='#7be0a0'/><text x='152.2' y='36' fill='#ffd166' font-size='24' text-anchor='middle'>y</text><text x='347.8' y='36' fill='#7be0a0' font-size='22' text-anchor='middle'>r = x + y</text><line x1='152.2' y1='94' x2='347.8' y2='94' stroke='#7cc4ff' stroke-width='3'/><line x1='152.2' y1='87' x2='152.2' y2='101' stroke='#7cc4ff' stroke-width='3'/><line x1='347.8' y1='87' x2='347.8' y2='101' stroke='#7cc4ff' stroke-width='3'/><text x='250.0' y='120' fill='#7cc4ff' font-size='19' text-anchor='middle'>x</text></svg>"]], "pin": ["a , b ∈ ℚ   ⇒   a − b ∈ ℚ"], "clearpin": 1},
+
+{"title": "योग: विरोधाभास", "sub": "y निकालते हैं", "clear": 1, "say": "गणना ध्यान से करते हैं। मान लें x जमा y परिमेय है, और r के बराबर है, जहाँ r परिमेय है। दोनों ओर से x घटाकर y निकालते हैं। y बराबर r घटा x। अब r परिमेय है और x परिमेय है। अंतर वाले तथ्य से, r घटा x परिमेय है। तो y परिमेय होता। पर y अपरिमेय है। यह विरोधाभास है।", "L": [["hyp", "x + y = r ,   r ∈ ℚ"], ["sub", "y = r − x"], ["sub", "r , x ∈ ℚ   ⇒   r − x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>y ∈ ℚ</span>   और   <span style='white-space:nowrap'>y ∉ ℚ</span>   में विरोध   ✗"]]},
+
+{"title": "पहला भाग सिद्ध", "sub": "योग अपरिमेय है", "clear": 1, "say": "इसलिए x जमा y परिमेय नहीं हो सकता। वह अपरिमेय है। उदाहरण में, आधा जमा दो का वर्गमूल अपरिमेय है। यदि ऐसा न होता, तो आधा घटाने पर हम दो के वर्गमूल पर लौट आते, जो हम जानते हैं कि अपरिमेय है।", "L": [["res", "<span style='white-space:nowrap'>x + y</span>  अपरिमेय है   ✓"], ["sub", "उदाहरण :   <span style='white-space:nowrap'>1/2 + √2 ∉ ℚ</span>"], ["sub", "यदि परिमेय हो :   <span style='white-space:nowrap'>(1/2 + √2) − 1/2 = √2 ∈ ℚ</span>   ✗"]]},
+
+{"title": "दूसरा भाग: गुणनफल", "sub": "एक उदाहरण", "clear": 1, "say": "दूसरा भाग, गुणनफल। पहले एक उदाहरण। तीन गुणा दो का वर्गमूल अपरिमेय है। यदि यह परिमेय होता, तो तीन से भाग देने पर हम दो के वर्गमूल पर लौट आते। चित्र में, गुणनफल शून्य से उतना तीन गुना दूर है जितना दो का वर्गमूल। बाईं ओर हम केवल परिमेय संख्याओं का भागफल रखते हैं, क्योंकि वही काम आएगा।", "L": [["goal", "(2)   <span style='white-space:nowrap'>x·y</span>  अपरिमेय है   यदि   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "उदाहरण :   <span style='white-space:nowrap'>3·√2 ∉ ℚ</span>"], ["sub", "यदि परिमेय हो :   <span style='white-space:nowrap'>( 3·√2 ) / 3 = √2 ∈ ℚ</span>   ✗"], ["txt", "<svg dir='ltr' viewBox='0 0 620 140' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='172.3' cy='60' r='9' fill='#ffd166'/><circle cx='407.2' cy='60' r='9' fill='#7be0a0'/><circle cx='54.9' cy='60' r='6' fill='#9fb3aa'/><text x='172.3' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><text x='407.2' y='36' fill='#7be0a0' font-size='21' text-anchor='middle'>3·y = 3√2</text><line x1='54.9' y1='94' x2='407.2' y2='94' stroke='#7be0a0' stroke-width='3'/><line x1='54.9' y1='87' x2='54.9' y2='101' stroke='#7be0a0' stroke-width='3'/><line x1='407.2' y1='87' x2='407.2' y2='101' stroke='#7be0a0' stroke-width='3'/><text x='231.0' y='120' fill='#7be0a0' font-size='19' text-anchor='middle'>0 से ×3</text><line x1='54.9' y1='56' x2='54.9' y2='64' stroke='#9fb3aa'/><text x='54.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='137.9' y1='56' x2='137.9' y2='64' stroke='#9fb3aa'/><text x='137.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='220.9' y1='56' x2='220.9' y2='64' stroke='#9fb3aa'/><text x='220.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='304.0' y1='56' x2='304.0' y2='64' stroke='#9fb3aa'/><text x='304.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text><line x1='387.0' y1='56' x2='387.0' y2='64' stroke='#9fb3aa'/><text x='387.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>4</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>5</text></svg>"]], "pin": ["a , b ∈ ℚ ,  b ≠ 0   ⇒   a / b ∈ ℚ"], "clearpin": 1},
+
+{"title": "x शून्य क्यों नहीं", "sub": "एक स्थिति जो नहीं चलती", "clear": 1, "say": "शून्य से सावधान। शून्य गुणा कोई भी संख्या शून्य है, जो परिमेय है। इसलिए यदि x शून्य होता, तो गुणनफल अपरिमेय नहीं होता। इसीलिए x का शून्य न होना ज़रूरी है। और ठीक प्रमाण में हम इसका उपयोग करेंगे, ताकि x से भाग दे सकें।", "L": [["warn", "x = 0 :    0·y = 0 ∈ ℚ"], ["sub", "इसीलिए चाहिए   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "ताकि x से भाग दे सकें"], ["txt", "<svg dir='ltr' viewBox='0 0 620 116' width='100%' style='max-width:640px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='16' y1='60' x2='484' y2='60' stroke='#9fb3aa' stroke-width='2' opacity='.55'/><circle cx='92.9' cy='60' r='10' fill='#ff6b6b'/><circle cx='270.6' cy='60' r='9' fill='#ffd166'/><text x='92.9' y='36' fill='#ff6b6b' font-size='22' text-anchor='middle'>0·y = 0</text><text x='270.6' y='36' fill='#ffd166' font-size='21' text-anchor='middle'>y = √2</text><line x1='92.9' y1='56' x2='92.9' y2='64' stroke='#9fb3aa'/><text x='92.9' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>0</text><line x1='218.6' y1='56' x2='218.6' y2='64' stroke='#9fb3aa'/><text x='218.6' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>1</text><line x1='344.3' y1='56' x2='344.3' y2='64' stroke='#9fb3aa'/><text x='344.3' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>2</text><line x1='470.0' y1='56' x2='470.0' y2='64' stroke='#9fb3aa'/><text x='470.0' y='86' fill='#9fb3aa' font-size='19' text-anchor='middle'>3</text></svg>"]]},
+
+{"title": "गुणनफल: विरोधाभास", "sub": "x से भाग", "clear": 1, "say": "अब प्रमाण। मान लें x गुणा y परिमेय है, और s के बराबर है, और x शून्य नहीं है। x से भाग देकर y निकालते हैं। यह कर सकते हैं, क्योंकि x शून्य नहीं है। y बराबर s बटा x। अब s परिमेय है, x परिमेय है, और x शून्य नहीं है। भागफल वाले तथ्य से, s बटा x परिमेय है। तो y परिमेय होता। पर वह अपरिमेय है। यह विरोधाभास है।", "L": [["hyp", "x·y = s ,   s ∈ ℚ ,   x ≠ 0"], ["sub", "y = s / x        (x ≠ 0)"], ["sub", "s , x ∈ ℚ ,   x ≠ 0   ⇒   s / x ∈ ℚ"], ["sub", "y ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>y ∈ ℚ</span>   और   <span style='white-space:nowrap'>y ∉ ℚ</span>   में विरोध   ✗"]]},
+
+{"title": "निष्कर्ष", "sub": "संक्रिया को उलटना", "clear": 1, "say": "निष्कर्ष। यदि x परिमेय है और y अपरिमेय है, तो योग अपरिमेय है। और गुणनफल भी, जब x शून्य नहीं है। दोनों स्थितियों में विचार एक ही है। यदि परिणाम परिमेय होता, तो x के साथ संक्रिया को उलटने पर y परिमेय निकलता। योग x घटाकर उलटता है, और गुणनफल x से भाग देकर उलटता है।", "L": [["res", "(1)   x + y  ∉ ℚ"], ["res", "(2)   <span style='white-space:nowrap'>x·y ∉ ℚ</span>     यदि   <span style='white-space:nowrap'>x ≠ 0</span>"], ["sub", "योग :   x घटाकर उलटता है"], ["sub", "गुणनफल :   x से भाग देकर उलटता है"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' प्लस ').replace(/⊙/g,' गुणा ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ फिर से चलाएँ'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ जारी रखें'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ रोकें';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/madhur|hemant|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="परिमेय और अपरिमेय";$('sub').textContent="अभ्यास · वास्तविक संख्याएँ";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
