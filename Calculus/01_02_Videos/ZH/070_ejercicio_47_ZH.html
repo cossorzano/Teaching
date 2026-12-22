@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 是无理数</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "√2 是无理数", "enunciado": "证明：二的平方根不能写成两个整数的分数。", "tesis": "<span dir='ltr'>√2 ∉ ℚ</span>", "datos": ["<span dir='ltr'>ℚ = { p/q :  p , q ∈ ℤ ,  q ≠ 0 }</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"},
+"steps":[
+{"title": "√2 是无理数", "sub": "练习 · 实数", "clear": 1, "say": "我们要证明根号二是无理数。也就是说，根号二不属于有理数。有理数就是两个整数的分数。所以，我们要证明的是，根号二不能写成整数的分数。", "L": [["goal", "<span style='white-space:nowrap'>√2</span>  是无理数"], ["goal", "也就是 :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "<span style='white-space:nowrap'>ℚ</span> :    有理数"], ["hyp", "两个整数的分数"], ["warn", "<span style='white-space:nowrap'>√2</span> 不能写成分数"]]},
+
+{"title": "√2 是什么？", "sub": "一个数和一幅图", "clear": 1, "say": "首先，根号二是什么？它是一个正数。它的平方是二。它还有几何意义。我们画一个边长为一的正方形。一条边长是一，另一条边长也是一。它的对角线是一个直角三角形的斜边。根据勾股定理，一的平方加一的平方等于二。所以对角线的长度是根号二。它的近似值是一点四一四二，后面还有更多小数位。", "L": [["sub", "√2 > 0"], ["sub", "(√2)² = 2"], ["sub", "<span style='white-space:nowrap'>1² + 1² = 2</span>      （勾股定理）"], ["res", "对角线 = <span style='white-space:nowrap'>√2 ≈ 1.4142…</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"]]},
+
+{"title": "要证明什么？", "sub": "没有一个分数可行", "clear": 1, "say": "无理数是什么意思？如果一个数能写成两个整数的分数，并且分母不为零，它就是有理数。如果一个数不是有理数，它就是无理数。要说明根号二是无理数，就要证明没有一个分数可行。分数有无穷多个。我们不可能一个一个地试。我们需要一个一般的论证。", "L": [["hyp", "有理数 :    <span style='white-space:nowrap'>p / q</span> ,    <span style='white-space:nowrap'>p , q ∈ ℤ ,    q ≠ 0</span>"], ["hyp", "无理数 :    不是有理数"], ["goal", "没有分数  <span style='white-space:nowrap'>p/q</span>  满足  <span style='white-space:nowrap'>(p/q)² = 2</span>"], ["warn", "分数有无穷多个 :   需要一般的论证"]]},
+
+{"title": "试几个分数", "sub": "很接近，但从不相等", "clear": 1, "say": "我们试几个接近根号二的分数。二分之三，五分之七，十二分之十七，七十分之九十九。假如分数 q 分之 p 等于根号二，两边平方，就有 p 的平方等于二乘以 q 的平方。我们比较这两个数。当 p 等于三，q 等于二时，p 的平方是九，二乘以 q 的平方是八。当它们是七和五时，四十九对五十。当它们是十七和十二时，二百八十九对二百八十八。当它们是九十九和七十时，九千八百零一对九千八百。它们非常接近，总是只差一，但从不相等。我们要证明它们永远不会相等。", "L": [["sub", "3/2 :    p² = 9 ,    2q² = 8"], ["sub", "7/5 :    p² = 49 ,    2q² = 50"], ["sub", "17/12 :    p² = 289 ,    2q² = 288"], ["sub", "99/70 :    p² = 9801 ,    2q² = 9800"], ["goal", "会不会有  <span style='white-space:nowrap'>p² = 2q²</span> ？"]]},
+
+{"title": "思路：反证法", "sub": "假设 √2 是有理数", "clear": 1, "say": "思路是这样的。我们用反证法。我们假设与要证的结论相反，然后得到不可能的结果。我们将假设根号二是有理数。于是把根号二写成分数 q 分之 p。从这里出发，我们利用偶数和奇数来推理，直到得出矛盾。我们在左边记下有理数的定义，以及反证法是什么。", "L": [["goal", "目标 :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "假设 :    <span style='white-space:nowrap'>√2 ∈ ℚ</span>"], ["goal", "我们会得到不可能的结果"]], "pin": ["有理数 :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "反证法 :  假设相反的结论  ⇒  矛盾"], "clearpin": 1},
+
+{"title": "既约分数", "sub": "化到最简", "clear": 1, "say": "有一个重要的细节。同一个分数可以有很多种写法。四分之六和二分之三是一样的。我们总可以化简，把分子和分母同时除以它们的最大公因数。这样就得到既约分数，其中 p 和 q 没有公因数。也就是说，它们的最大公因数是一。另外，因为根号二是正数，所以可以取 p 和 q 为正数。所以，假如根号二是有理数，它就能写成一个既约分数。我们把它记在左边。", "L": [["sub", "<span style='white-space:nowrap'>6/4 = 3/2</span>      （除以 <span style='white-space:nowrap'>2</span>）"], ["sub", "既约分数 :    <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], ["sub", "<span style='white-space:nowrap'>√2 &gt; 0</span>   ⇒   可以取   <span style='white-space:nowrap'>p , q &gt; 0</span>"], ["hyp", "<span style='white-space:nowrap'>√2 = p / q ,    gcd( p , q ) = 1</span>"]], "pin": ["有理数 :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "反证法 :  假设相反的结论  ⇒  矛盾", "既约 :  <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], "clearpin": 1},
+
+{"title": "两边平方", "sub": "p² = 2q²", "clear": 1, "say": "两边平方。如果根号二等于 q 分之 p，它的平方是二。而 q 分之 p 的平方，是 p 的平方除以 q 的平方。所以 p 的平方除以 q 的平方等于二。我们在两边同乘 q 的平方，它不等于零。得到 p 的平方等于二乘以 q 的平方。", "L": [["hyp", "√2 = p/q"], ["sub", "2 = (√2)² = (p/q)² = p² / q²"], ["sub", "两边乘以   <span style='white-space:nowrap'>q² ≠ 0</span>"], ["res", "p² = 2q²"]]},
+
+{"title": "p² 是偶数", "sub": "它是某个整数的两倍", "clear": 1, "say": "看看这个等式说了什么。p 的平方是一个整数的两倍，这个整数是 q 的平方。根据定义，如果一个整数是另一个整数的两倍，它就是偶数。所以 p 的平方是偶数。我们在左边记下偶数和奇数的定义，以及上一个练习的结论。每个整数不是偶数就是奇数，而且不能两者都是。", "L": [["sub", "<span style='white-space:nowrap'>p² = 2·q²</span> ,    <span style='white-space:nowrap'>q² ∈ ℤ</span>"], ["res", "<span style='white-space:nowrap'>p²</span> 是偶数"]], "pin": ["偶数 :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "奇数 :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "每个整数非偶即奇，不能兼有"]},
+
+{"title": "一个中间结果", "sub": "平方的奇偶性", "clear": 1, "say": "现在我们需要一个中间结果。如果一个整数的平方是偶数，那么这个整数是偶数。来看例子。一的平方是一，奇数。二的平方是四，偶数。三的平方是九，奇数。四的平方是十六，偶数。五的平方是二十五，奇数。六的平方是三十六，偶数。平方和原来的数奇偶性相同。在图中，蓝色是偶数，黄色是奇数。这需要证明。", "L": [["goal", "目标 :    <span style='white-space:nowrap'>n²</span> 是偶数   ⇒   <span style='white-space:nowrap'>n</span> 是偶数"], ["sub", "<span style='white-space:nowrap'>n²</span>  与  <span style='white-space:nowrap'>n</span>  奇偶性相同"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><text x='8.0' y='78' fill='#9fb3aa' font-size='26' text-anchor='start'>n</text><text x='8.0' y='188' fill='#9fb3aa' font-size='26' text-anchor='start'>n²</text><circle cx='100' cy='70' r='24' fill='#ffd166'/><text x='100.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>1</text><line x1='100' y1='98' x2='100' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='100' cy='180' r='26' fill='#ffd166'/><text x='100.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>1</text><circle cx='186' cy='70' r='24' fill='#7cc4ff'/><text x='186.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>2</text><line x1='186' y1='98' x2='186' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='186' cy='180' r='26' fill='#7cc4ff'/><text x='186.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>4</text><circle cx='272' cy='70' r='24' fill='#ffd166'/><text x='272.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>3</text><line x1='272' y1='98' x2='272' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='272' cy='180' r='26' fill='#ffd166'/><text x='272.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>9</text><circle cx='358' cy='70' r='24' fill='#7cc4ff'/><text x='358.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>4</text><line x1='358' y1='98' x2='358' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='358' cy='180' r='26' fill='#7cc4ff'/><text x='358.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>16</text><circle cx='444' cy='70' r='24' fill='#ffd166'/><text x='444.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>5</text><line x1='444' y1='98' x2='444' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='444' cy='180' r='26' fill='#ffd166'/><text x='444.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>25</text><circle cx='530' cy='70' r='24' fill='#7cc4ff'/><text x='530.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>6</text><line x1='530' y1='98' x2='530' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='530' cy='180' r='26' fill='#7cc4ff'/><text x='530.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>36</text><text x='100.0' y='238' fill='#7cc4ff' font-size='22' text-anchor='start'>● 偶数</text><text x='230.0' y='238' fill='#ffd166' font-size='22' text-anchor='start'>● 奇数</text></svg>"]]},
+
+{"title": "中间结果的证明", "sub": "用逆否命题", "clear": 1, "say": "我们用逆否命题来证明。也就是证明，如果 n 是奇数，那么 n 的平方是奇数。设 n 是奇数。那么 n 等于二 m 加一，其中 m 是某个整数。平方之后，n 的平方就是二 m 加一的和的平方。展开，得到四乘以 m 的平方，加四 m，加一。从前两项提出公因数二，就是二乘以，二乘以 m 的平方加二 m 的和，再加一。这是一个整数的两倍，再加一。所以 n 的平方是奇数。因为一个整数不能既是偶数又是奇数，所以 n 的平方不是偶数。所以，如果 n 的平方是偶数，n 就不可能是奇数。因此 n 是偶数。我们把它记在左边。", "L": [["hyp", "<span style='white-space:nowrap'>n</span> 是奇数 :    <span style='white-space:nowrap'>n = 2m + 1</span>"], ["sub", "n² = (2m + 1)² = 4m² + 4m + 1"], ["sub", "= 2·(2m² + 2m) + 1"], ["res", "<span style='white-space:nowrap'>n²</span>  是奇数   ⇒   不是偶数"], ["res", "<span style='white-space:nowrap'>n²</span> 是偶数   ⇒   <span style='white-space:nowrap'>n</span> 是偶数      ✓"]], "pin": ["偶数 :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "奇数 :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "每个整数非偶即奇，不能兼有", "<span style='white-space:nowrap'>n²</span> 是偶数   ⇒   <span style='white-space:nowrap'>n</span> 是偶数"], "clearpin": 1},
+
+{"title": "p 是偶数", "sub": "p = 2k", "clear": 1, "say": "我们把这个结果用到 p 上。我们知道 p 的平方是偶数。所以 p 是偶数。根据定义，存在整数 k，使得 p 等于二 k。", "L": [["sub", "<span style='white-space:nowrap'>p²</span> 是偶数   ⇒   <span style='white-space:nowrap'>p</span> 是偶数      （上面的结果）"], ["res", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>k ∈ ℤ</span>"]]},
+
+{"title": "代入 p = 2k", "sub": "q² = 2k²", "clear": 1, "say": "我们把 p 等于二 k 代入等式，p 的平方等于二乘以 q 的平方。二 k 的平方是四乘以 k 的平方。所以四乘以 k 的平方，等于二乘以 q 的平方。两边除以二。得到二乘以 k 的平方，等于 q 的平方。也就是说，q 的平方是 k 的平方的两倍。", "L": [["sub", "p² = 2q² ,    p = 2k"], ["sub", "(2k)² = 4k²"], ["sub", "4k² = 2q²"], ["res", "q² = 2k²"]]},
+
+{"title": "q 是偶数", "sub": "用同一个结果", "clear": 1, "say": "这个等式说明，q 的平方是一个整数的两倍，这个整数是 k 的平方。所以 q 的平方是偶数。根据上面的结果，q 是偶数。", "L": [["sub", "<span style='white-space:nowrap'>q² = 2·k²</span> ,    <span style='white-space:nowrap'>k² ∈ ℤ</span>"], ["sub", "<span style='white-space:nowrap'>q²</span> 是偶数"], ["res", "<span style='white-space:nowrap'>q</span> 是偶数"]]},
+
+{"title": "矛盾", "sub": "p 和 q 有公因数", "clear": 1, "say": "我们总结一下。p 是偶数，q 也是偶数。它们都是二的倍数。所以二是 p 和 q 的公因数。它们的最大公因数至少是二。但是我们取的是既约分数，最大公因数是一。这就矛盾了。换句话说，分数 q 分之 p 还可以用二来约分。而我们已经把它化到最简了。", "L": [["sub", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>q</span>  是偶数"], ["sub", "<span style='white-space:nowrap'>2</span>  整除  <span style='white-space:nowrap'>p</span>  和  <span style='white-space:nowrap'>q</span>   ⇒   <span style='white-space:nowrap'>gcd( p , q ) ≥ 2</span>"], ["bad", "与   <span style='white-space:nowrap'>gcd( p , q ) = 1</span>   矛盾      ✗"]]},
+
+{"title": "结论", "sub": "√2 是无理数", "clear": 1, "say": "结论。假设根号二是有理数，导致了矛盾。所以这个假设是错的。根号二不是有理数。它是无理数。这解释了我们开头看到的现象。分数可以任意接近根号二，但没有一个正好等于根号二。它的小数展开，一点四一四二一三五六，这样一直下去，既不会终止，也不会循环。", "L": [["res", "<span style='white-space:nowrap'>√2 ∈ ℚ</span>   导致矛盾"], ["res", "√2 ∉ ℚ"], ["sub", "分数可以接近,  但没有一个等于 <span style='white-space:nowrap'>√2</span>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 是无理数";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

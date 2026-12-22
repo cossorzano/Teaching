@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 অমূলদ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 2, "titulo": "√2 অমূলদ", "enunciado": "প্রমাণ করো যে দুইয়ের বর্গমূলকে পূর্ণসংখ্যার ভগ্নাংশ হিসেবে লেখা যায় না।", "tesis": "<span dir='ltr'>√2 ∉ ℚ</span>", "datos": ["<span dir='ltr'>ℚ = { p/q :  p , q ∈ ℤ ,  q ≠ 0 }</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"},
+"steps":[
+{"title": "√2 অমূলদ", "sub": "অনুশীলনী · বাস্তব সংখ্যা", "clear": 1, "say": "আমরা প্রমাণ করতে চাই যে দুইয়ের বর্গমূল অমূলদ। অর্থাৎ, দুইয়ের বর্গমূল মূলদ সংখ্যার মধ্যে পড়ে না। মূলদ সংখ্যা হলো দুটি পূর্ণসংখ্যার ভগ্নাংশ। তাহলে আমাদের প্রমাণ করতে হবে যে দুইয়ের বর্গমূলকে পূর্ণসংখ্যার ভগ্নাংশ হিসেবে লেখা যায় না।", "L": [["goal", "<span style='white-space:nowrap'>√2</span>  অমূলদ"], ["goal", "অর্থাৎ :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "<span style='white-space:nowrap'>ℚ</span> :    মূলদ সংখ্যা"], ["hyp", "পূর্ণসংখ্যার ভগ্নাংশ"], ["warn", "<span style='white-space:nowrap'>√2</span> কে ভগ্নাংশ হিসেবে লেখা যায় না"]]},
+
+{"title": "√2 কী?", "sub": "একটি সংখ্যা ও একটি ছবি", "clear": 1, "say": "প্রথমে, দুইয়ের বর্গমূল কী? এটি একটি ধনাত্মক সংখ্যা। আর এর বর্গ হলো দুই। এর একটি জ্যামিতিক অর্থও আছে। আমরা এক বাহুর একটি বর্গক্ষেত্র আঁকি। একটি বাহুর দৈর্ঘ্য এক, অন্য বাহুর দৈর্ঘ্যও এক। এর কর্ণ হলো একটি সমকোণী ত্রিভুজের অতিভুজ। পিথাগোরাসের উপপাদ্য অনুযায়ী, একের বর্গ যোগ একের বর্গ হলো দুই। তাহলে কর্ণের দৈর্ঘ্য দুইয়ের বর্গমূল। এর আসন্ন মান এক দশমিক চার এক চার দুই, আর তারপর আরও অঙ্ক আছে।", "L": [["sub", "√2 > 0"], ["sub", "(√2)² = 2"], ["sub", "<span style='white-space:nowrap'>1² + 1² = 2</span>      (পিথাগোরাস)"], ["res", "কর্ণ = <span style='white-space:nowrap'>√2 ≈ 1.4142…</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"]]},
+
+{"title": "কী প্রমাণ করতে হবে?", "sub": "কোনো ভগ্নাংশ খাটে না", "clear": 1, "say": "অমূলদ মানে কী? একটি সংখ্যা মূলদ, যদি তাকে দুটি পূর্ণসংখ্যার ভগ্নাংশ হিসেবে লেখা যায়, যার হর শূন্য নয়। একটি সংখ্যা অমূলদ, যদি সেটি মূলদ না হয়। দুইয়ের বর্গমূল যে অমূলদ, তা দেখাতে হলে প্রমাণ করতে হবে যে কোনো ভগ্নাংশই খাটে না। ভগ্নাংশ অসীম সংখ্যক। আমরা একটা একটা করে পরীক্ষা করতে পারি না। আমাদের একটি সাধারণ যুক্তি দরকার।", "L": [["hyp", "মূলদ :    <span style='white-space:nowrap'>p / q</span> ,    <span style='white-space:nowrap'>p , q ∈ ℤ ,    q ≠ 0</span>"], ["hyp", "অমূলদ :    যা মূলদ নয়"], ["goal", "কোনো ভগ্নাংশ  <span style='white-space:nowrap'>p/q</span>  এর জন্য নয় :  <span style='white-space:nowrap'>(p/q)² = 2</span>"], ["warn", "ভগ্নাংশ অসীম সংখ্যক :   সাধারণ যুক্তি দরকার"]]},
+
+{"title": "কয়েকটি ভগ্নাংশ পরীক্ষা করি", "sub": "কাছাকাছি, কিন্তু কখনো সমান নয়", "clear": 1, "say": "দুইয়ের বর্গমূলের কাছাকাছি কয়েকটি ভগ্নাংশ পরীক্ষা করি। তিন ভাগ দুই, সাত ভাগ পাঁচ, সতেরো ভাগ বারো, নিরানব্বই ভাগ সত্তর। যদি কোনো ভগ্নাংশ p ভাগ q দুইয়ের বর্গমূলের সমান হতো, তাহলে বর্গ করলে p এর বর্গ হতো দুই গুণ q এর বর্গ। আমরা এই দুটি সংখ্যার তুলনা করি। যখন p তিন আর q দুই, তখন p এর বর্গ নয়, আর দুই গুণ q এর বর্গ আট। সাত আর পাঁচ নিলে, ঊনপঞ্চাশ আর পঞ্চাশ। সতেরো আর বারো নিলে, দুইশো ঊননব্বই আর দুইশো অষ্টআশি। নিরানব্বই আর সত্তর নিলে, নয় হাজার আটশো এক আর নয় হাজার আটশো। এরা খুব কাছে আসে, সবসময় এক দূরত্বে, কিন্তু কখনো মেলে না। আমরা প্রমাণ করতে চাই যে এরা কখনোই মিলবে না।", "L": [["sub", "3/2 :    p² = 9 ,    2q² = 8"], ["sub", "7/5 :    p² = 49 ,    2q² = 50"], ["sub", "17/12 :    p² = 289 ,    2q² = 288"], ["sub", "99/70 :    p² = 9801 ,    2q² = 9800"], ["goal", "কখনো কি  <span style='white-space:nowrap'>p² = 2q²</span> ?"]]},
+
+{"title": "ভাবনা: বিরোধ দিয়ে প্রমাণ", "sub": "ধরি √2 মূলদ", "clear": 1, "say": "ভাবনাটা এই। আমরা বিরোধ দিয়ে প্রমাণ করি। যা প্রমাণ করতে চাই, তার উল্টোটা ধরে নিই, আর একটি অসম্ভব কথায় পৌঁছাই। আমরা ধরে নেব যে দুইয়ের বর্গমূল মূলদ। তখন দুইয়ের বর্গমূলকে p ভাগ q ভগ্নাংশ হিসেবে লিখব। সেখান থেকে জোড় আর বিজোড় সংখ্যা দিয়ে যুক্তি দেব, যতক্ষণ না বিরোধ আসে। বাঁ দিকে লিখে রাখি মূলদের সংজ্ঞা, আর বিরোধ দিয়ে প্রমাণ কাকে বলে।", "L": [["goal", "লক্ষ্য :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "ধরি :    <span style='white-space:nowrap'>√2 ∈ ℚ</span>"], ["goal", "আমরা একটি অসম্ভব কথায় পৌঁছাব"]], "pin": ["মূলদ :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "বিরোধ দিয়ে প্রমাণ :  উল্টোটা ধরি  ⇒  বিরোধ"], "clearpin": 1},
+
+{"title": "একটি লঘিষ্ঠ ভগ্নাংশ", "sub": "পুরোপুরি সরল করি", "clear": 1, "say": "একটি জরুরি কথা। একই ভগ্নাংশকে অনেকভাবে লেখা যায়। ছয় ভাগ চার আর তিন ভাগ দুই একই। আমরা সবসময় সরল করতে পারি, লব আর হরকে তাদের গরিষ্ঠ সাধারণ গুণনীয়ক দিয়ে ভাগ করে। এভাবে আমরা একটি লঘিষ্ঠ ভগ্নাংশে পৌঁছাই, যেখানে p ও q এর কোনো সাধারণ উৎপাদক নেই। অর্থাৎ, তাদের গরিষ্ঠ সাধারণ গুণনীয়ক এক। তাছাড়া, দুইয়ের বর্গমূল ধনাত্মক বলে আমরা p ও q কে ধনাত্মক নিতে পারি। তাহলে দুইয়ের বর্গমূল মূলদ হলে, তাকে একটি লঘিষ্ঠ ভগ্নাংশ হিসেবে লেখা যেত। এটা বাঁ দিকে লিখে রাখি।", "L": [["sub", "<span style='white-space:nowrap'>6/4 = 3/2</span>      (<span style='white-space:nowrap'>2</span> দিয়ে ভাগ)"], ["sub", "লঘিষ্ঠ ভগ্নাংশ :    <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], ["sub", "<span style='white-space:nowrap'>√2 &gt; 0</span>   ⇒   নেওয়া যায়   <span style='white-space:nowrap'>p , q &gt; 0</span>"], ["hyp", "<span style='white-space:nowrap'>√2 = p / q ,    gcd( p , q ) = 1</span>"]], "pin": ["মূলদ :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "বিরোধ দিয়ে প্রমাণ :  উল্টোটা ধরি  ⇒  বিরোধ", "লঘিষ্ঠ :  <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], "clearpin": 1},
+
+{"title": "বর্গ করি", "sub": "p² = 2q²", "clear": 1, "say": "আমরা বর্গ করি। দুইয়ের বর্গমূল যদি p ভাগ q হয়, তার বর্গ হলো দুই। আর p ভাগ q এর বর্গ হলো, p এর বর্গ ভাগ q এর বর্গ। তাহলে p এর বর্গ ভাগ q এর বর্গ, দুইয়ের সমান। আমরা দুই পাশকে q এর বর্গ দিয়ে গুণ করি, যা শূন্য নয়। পাই, p এর বর্গ সমান দুই গুণ q এর বর্গ।", "L": [["hyp", "√2 = p/q"], ["sub", "2 = (√2)² = (p/q)² = p² / q²"], ["sub", "<span style='white-space:nowrap'>q² ≠ 0</span>   দিয়ে গুণ করি"], ["res", "p² = 2q²"]]},
+
+{"title": "p² জোড়", "sub": "এটি একটি পূর্ণসংখ্যার দ্বিগুণ", "clear": 1, "say": "দেখো এই সমতা কী বলছে। p এর বর্গ হলো একটি পূর্ণসংখ্যার দ্বিগুণ, আর সেই পূর্ণসংখ্যা হলো q এর বর্গ। সংজ্ঞা অনুযায়ী, একটি পূর্ণসংখ্যা জোড়, যদি সেটি অন্য একটি পূর্ণসংখ্যার দ্বিগুণ হয়। তাই p এর বর্গ জোড়। বাঁ দিকে লিখে রাখি জোড় ও বিজোড়ের সংজ্ঞা, আর আগের অনুশীলনীর ফল। প্রতিটি পূর্ণসংখ্যা জোড় বা বিজোড়, আর একসঙ্গে দুটোই হতে পারে না।", "L": [["sub", "<span style='white-space:nowrap'>p² = 2·q²</span> ,    <span style='white-space:nowrap'>q² ∈ ℤ</span>"], ["res", "<span style='white-space:nowrap'>p²</span> জোড়"]], "pin": ["জোড় :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "বিজোড় :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "প্রতিটি পূর্ণসংখ্যা জোড় বা বিজোড়, দুটোই নয়"]},
+
+{"title": "একটি মধ্যবর্তী ফল", "sub": "বর্গের জোড়-বিজোড়", "clear": 1, "say": "এবার আমাদের একটি মধ্যবর্তী ফল দরকার। একটি পূর্ণসংখ্যার বর্গ জোড় হলে, পূর্ণসংখ্যাটিও জোড়। উদাহরণ দেখি। একের বর্গ এক, বিজোড়। দুইয়ের বর্গ চার, জোড়। তিনের বর্গ নয়, বিজোড়। চারের বর্গ ষোলো, জোড়। পাঁচের বর্গ পঁচিশ, বিজোড়। ছয়ের বর্গ ছত্রিশ, জোড়। সংখ্যাটি জোড় হলে বর্গও জোড়, বিজোড় হলে বর্গও বিজোড়। ছবিতে নীল রঙে জোড়, আর হলুদ রঙে বিজোড়। এটা প্রমাণ করতে হবে।", "L": [["goal", "লক্ষ্য :    <span style='white-space:nowrap'>n²</span> জোড়   ⇒   <span style='white-space:nowrap'>n</span> জোড়"], ["sub", "<span style='white-space:nowrap'>n²</span>  ও  <span style='white-space:nowrap'>n</span>  একসঙ্গে জোড় বা বিজোড়"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><text x='8.0' y='78' fill='#9fb3aa' font-size='26' text-anchor='start'>n</text><text x='8.0' y='188' fill='#9fb3aa' font-size='26' text-anchor='start'>n²</text><circle cx='100' cy='70' r='24' fill='#ffd166'/><text x='100.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>1</text><line x1='100' y1='98' x2='100' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='100' cy='180' r='26' fill='#ffd166'/><text x='100.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>1</text><circle cx='186' cy='70' r='24' fill='#7cc4ff'/><text x='186.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>2</text><line x1='186' y1='98' x2='186' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='186' cy='180' r='26' fill='#7cc4ff'/><text x='186.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>4</text><circle cx='272' cy='70' r='24' fill='#ffd166'/><text x='272.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>3</text><line x1='272' y1='98' x2='272' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='272' cy='180' r='26' fill='#ffd166'/><text x='272.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>9</text><circle cx='358' cy='70' r='24' fill='#7cc4ff'/><text x='358.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>4</text><line x1='358' y1='98' x2='358' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='358' cy='180' r='26' fill='#7cc4ff'/><text x='358.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>16</text><circle cx='444' cy='70' r='24' fill='#ffd166'/><text x='444.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>5</text><line x1='444' y1='98' x2='444' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='444' cy='180' r='26' fill='#ffd166'/><text x='444.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>25</text><circle cx='530' cy='70' r='24' fill='#7cc4ff'/><text x='530.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>6</text><line x1='530' y1='98' x2='530' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='530' cy='180' r='26' fill='#7cc4ff'/><text x='530.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>36</text><text x='100.0' y='238' fill='#7cc4ff' font-size='22' text-anchor='start'>● জোড়</text><text x='230.0' y='238' fill='#ffd166' font-size='22' text-anchor='start'>● বিজোড়</text></svg>"]]},
+
+{"title": "ফলটির প্রমাণ", "sub": "বিপরীত-নিষেধ দিয়ে", "clear": 1, "say": "আমরা এটা বিপরীত নিষেধ দিয়ে প্রমাণ করি। অর্থাৎ, আমরা প্রমাণ করি যে n বিজোড় হলে n এর বর্গ বিজোড়। ধরি n বিজোড়। তাহলে n হলো দুই m যোগ এক, কোনো একটি পূর্ণসংখ্যা m এর জন্য। বর্গ করলে, n এর বর্গ হলো, দুই m যোগ এক, এই পুরোটার বর্গ। বিস্তার করলে, চার গুণ m এর বর্গ, যোগ চার m, যোগ এক। প্রথম দুটি পদ থেকে দুই বের করে নিলে, এটি হলো দুই গুণ, দুই m এর বর্গ যোগ দুই m, তারপর যোগ এক। এটি একটি পূর্ণসংখ্যার দ্বিগুণ, যোগ এক। তাই n এর বর্গ বিজোড়। আর একটি পূর্ণসংখ্যা একসঙ্গে জোড় ও বিজোড় হতে পারে না বলে, n এর বর্গ জোড় নয়। তাহলে n এর বর্গ জোড় হলে, n বিজোড় হতে পারে না। তাই n জোড়। এটা বাঁ দিকে লিখে রাখি।", "L": [["hyp", "<span style='white-space:nowrap'>n</span> বিজোড় :    <span style='white-space:nowrap'>n = 2m + 1</span>"], ["sub", "n² = (2m + 1)² = 4m² + 4m + 1"], ["sub", "= 2·(2m² + 2m) + 1"], ["res", "<span style='white-space:nowrap'>n²</span>  বিজোড়   ⇒   জোড় নয়"], ["res", "<span style='white-space:nowrap'>n²</span> জোড়   ⇒   <span style='white-space:nowrap'>n</span> জোড়      ✓"]], "pin": ["জোড় :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "বিজোড় :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "প্রতিটি পূর্ণসংখ্যা জোড় বা বিজোড়, দুটোই নয়", "<span style='white-space:nowrap'>n²</span> জোড়   ⇒   <span style='white-space:nowrap'>n</span> জোড়"], "clearpin": 1},
+
+{"title": "p জোড়", "sub": "p = 2k", "clear": 1, "say": "ফলটি p এর উপর প্রয়োগ করি। আমরা জানি p এর বর্গ জোড়। তাই p জোড়। সংজ্ঞা অনুযায়ী, এমন একটি পূর্ণসংখ্যা k আছে, যার জন্য p সমান দুই k।", "L": [["sub", "<span style='white-space:nowrap'>p²</span> জোড়   ⇒   <span style='white-space:nowrap'>p</span> জোড়      (আগের ফল)"], ["res", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>k ∈ ℤ</span>"]]},
+
+{"title": "p = 2k বসাই", "sub": "q² = 2k²", "clear": 1, "say": "আমরা p এর জায়গায় দুই k বসাই, সেই সমতায়, যেখানে p এর বর্গ সমান দুই গুণ q এর বর্গ। দুই k এর বর্গ হলো চার গুণ k এর বর্গ। তাহলে চার গুণ k এর বর্গ সমান দুই গুণ q এর বর্গ। দুই পাশকে দুই দিয়ে ভাগ করি। পাই, দুই গুণ k এর বর্গ সমান q এর বর্গ। অর্থাৎ, q এর বর্গ হলো k এর বর্গের দ্বিগুণ।", "L": [["sub", "p² = 2q² ,    p = 2k"], ["sub", "(2k)² = 4k²"], ["sub", "4k² = 2q²"], ["res", "q² = 2k²"]]},
+
+{"title": "q জোড়", "sub": "একই ফল দিয়ে", "clear": 1, "say": "এই সমতা বলছে যে q এর বর্গ একটি পূর্ণসংখ্যার দ্বিগুণ, আর সেই পূর্ণসংখ্যা হলো k এর বর্গ। তাই q এর বর্গ জোড়। আগের ফল অনুযায়ী, q জোড়।", "L": [["sub", "<span style='white-space:nowrap'>q² = 2·k²</span> ,    <span style='white-space:nowrap'>k² ∈ ℤ</span>"], ["sub", "<span style='white-space:nowrap'>q²</span> জোড়"], ["res", "<span style='white-space:nowrap'>q</span> জোড়"]]},
+
+{"title": "বিরোধ", "sub": "p ও q এর সাধারণ উৎপাদক আছে", "clear": 1, "say": "সংক্ষেপে বলি। p জোড়, আর q জোড়। দুটোই দুইয়ের গুণিতক। তাহলে দুই হলো p ও q এর একটি সাধারণ উৎপাদক। আর তাদের গরিষ্ঠ সাধারণ গুণনীয়ক অন্তত দুই। কিন্তু আমরা নিয়েছিলাম লঘিষ্ঠ ভগ্নাংশ, যার গরিষ্ঠ সাধারণ গুণনীয়ক এক। এটা বিরোধ। অন্যভাবে বললে, p ভাগ q ভগ্নাংশকে দুই দিয়ে ভাগ করে আরও সরল করা যেত। অথচ আমরা আগেই সেটিকে পুরোপুরি সরল করেছিলাম।", "L": [["sub", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>q</span>  জোড়"], ["sub", "<span style='white-space:nowrap'>2</span>  দিয়ে  <span style='white-space:nowrap'>p</span>  ও  <span style='white-space:nowrap'>q</span>  বিভাজ্য   ⇒   <span style='white-space:nowrap'>gcd( p , q ) ≥ 2</span>"], ["bad", "<span style='white-space:nowrap'>gcd( p , q ) = 1</span>   এর বিরোধী      ✗"]]},
+
+{"title": "উপসংহার", "sub": "√2 অমূলদ", "clear": 1, "say": "উপসংহার। দুইয়ের বর্গমূলকে মূলদ ধরে নেওয়ায় আমরা বিরোধে পৌঁছেছি। তাই এই ধারণা ভুল। দুইয়ের বর্গমূল মূলদ নয়। এটি অমূলদ। শুরুতে যা দেখেছিলাম, এটা তার ব্যাখ্যা দেয়। ভগ্নাংশ দুইয়ের বর্গমূলের যত খুশি কাছে আসতে পারে, কিন্তু কোনোটিই ঠিক তার সমান হয় না। এর দশমিক রূপ, এক দশমিক চার এক চার দুই এক তিন পাঁচ ছয় ইত্যাদি, শেষও হয় না, পুনরাবৃত্তও হয় না।", "L": [["res", "<span style='white-space:nowrap'>√2 ∈ ℚ</span>   থেকে বিরোধ আসে"], ["res", "√2 ∉ ℚ"], ["sub", "ভগ্নাংশ কাছে আসে,  কিন্তু কোনোটি <span style='white-space:nowrap'>√2</span> নয়"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 অমূলদ";$('sub').textContent="অনুশীলনী · বাস্তব সংখ্যা";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

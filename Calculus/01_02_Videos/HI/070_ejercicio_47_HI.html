@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 अपरिमेय है</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>याद रखें</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ शुरू करें</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>गति <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">रिकॉर्डिंग मोड (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"hi-IN",
+"meta":{"nivel": 2, "titulo": "√2 अपरिमेय है", "enunciado": "सिद्ध करें कि दो का वर्गमूल पूर्णांकों की भिन्न के रूप में नहीं लिखा जा सकता।", "tesis": "<span dir='ltr'>√2 ∉ ℚ</span>", "datos": ["<span dir='ltr'>ℚ = { p/q :  p , q ∈ ℤ ,  q ≠ 0 }</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"},
+"steps":[
+{"title": "√2 अपरिमेय है", "sub": "अभ्यास · वास्तविक संख्याएँ", "clear": 1, "say": "हम सिद्ध करना चाहते हैं कि दो का वर्गमूल अपरिमेय है। यानी दो का वर्गमूल परिमेय संख्याओं में नहीं है। परिमेय संख्याएँ दो पूर्णांकों की भिन्नें होती हैं। तो हमें यह सिद्ध करना है कि दो का वर्गमूल पूर्णांकों की भिन्न के रूप में नहीं लिखा जा सकता।", "L": [["goal", "<span style='white-space:nowrap'>√2</span>  अपरिमेय है"], ["goal", "यानी :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "<span style='white-space:nowrap'>ℚ</span> :    परिमेय संख्याएँ"], ["hyp", "पूर्णांकों की भिन्नें"], ["warn", "<span style='white-space:nowrap'>√2</span> को भिन्न के रूप में नहीं लिख सकते"]]},
+
+{"title": "√2 क्या है?", "sub": "एक संख्या और एक चित्र", "clear": 1, "say": "पहले, दो का वर्गमूल क्या है? यह एक धनात्मक संख्या है। और इसका वर्ग दो है। इसका एक ज्यामितीय अर्थ भी है। हम एक भुजा वाला वर्ग बनाते हैं। एक भुजा की लंबाई एक है, और दूसरी भुजा की भी एक। इसका विकर्ण एक समकोण त्रिभुज का कर्ण है। पाइथागोरस प्रमेय से, एक का वर्ग जोड़ एक का वर्ग, दो है। तो विकर्ण की लंबाई दो का वर्गमूल है। इसका लगभग मान एक दशमलव चार एक चार दो है, और आगे और भी अंक आते हैं।", "L": [["sub", "√2 > 0"], ["sub", "(√2)² = 2"], ["sub", "<span style='white-space:nowrap'>1² + 1² = 2</span>      (पाइथागोरस)"], ["res", "विकर्ण = <span style='white-space:nowrap'>√2 ≈ 1.4142…</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:420px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='80' y='40' width='170' height='170' fill='none' stroke='#7cc4ff' stroke-width='4'/><line x1='80' y1='210' x2='250' y2='40' stroke='#7be0a0' stroke-width='6'/><path d='M80 190 H100 V210' fill='none' stroke='#9fb3aa' stroke-width='2'/><text x='165.0' y='238' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='58.0' y='134' fill='#7cc4ff' font-size='26' text-anchor='middle'>1</text><text x='215.0' y='128' fill='#7be0a0' font-size='30' text-anchor='middle'>√2</text></svg>"]]},
+
+{"title": "क्या सिद्ध करना है?", "sub": "कोई भिन्न नहीं चलती", "clear": 1, "say": "अपरिमेय होने का क्या अर्थ है? कोई संख्या परिमेय है, यदि उसे दो पूर्णांकों की भिन्न के रूप में लिखा जा सके, जिसका हर शून्य न हो। कोई संख्या अपरिमेय है, यदि वह परिमेय नहीं है। दो का वर्गमूल अपरिमेय है, यह देखने के लिए हमें सिद्ध करना है कि कोई भी भिन्न नहीं चलती। भिन्नें अनंत हैं। हम उन्हें एक एक करके नहीं जाँच सकते। हमें एक सामान्य तर्क चाहिए।", "L": [["hyp", "परिमेय :    <span style='white-space:nowrap'>p / q</span> ,    <span style='white-space:nowrap'>p , q ∈ ℤ ,    q ≠ 0</span>"], ["hyp", "अपरिमेय :    जो परिमेय नहीं"], ["goal", "किसी भिन्न  <span style='white-space:nowrap'>p/q</span>  के लिए नहीं :  <span style='white-space:nowrap'>(p/q)² = 2</span>"], ["warn", "भिन्नें अनंत हैं :   एक सामान्य तर्क चाहिए"]]},
+
+{"title": "कुछ भिन्नें आज़माते हैं", "sub": "पास, पर कभी बराबर नहीं", "clear": 1, "say": "कुछ ऐसी भिन्नें आज़माते हैं जो दो के वर्गमूल के पास हैं। तीन बटा दो, सात बटा पाँच, सत्रह बटा बारह, निन्यानवे बटा सत्तर। यदि कोई भिन्न p बटा q दो के वर्गमूल के बराबर होती, तो वर्ग करने पर p का वर्ग, दो गुणा q के वर्ग के बराबर होता। हम इन दो संख्याओं की तुलना करते हैं। जब p तीन है और q दो है, तो p का वर्ग नौ है, और दो गुणा q का वर्ग आठ है। सात और पाँच के साथ, उनचास और पचास। सत्रह और बारह के साथ, दो सौ नवासी और दो सौ अट्ठासी। निन्यानवे और सत्तर के साथ, नौ हज़ार आठ सौ एक और नौ हज़ार आठ सौ। ये बहुत पास आती हैं, हमेशा एक की दूरी पर, पर कभी बराबर नहीं होतीं। हम सिद्ध करना चाहते हैं कि ये कभी बराबर नहीं होंगी।", "L": [["sub", "3/2 :    p² = 9 ,    2q² = 8"], ["sub", "7/5 :    p² = 49 ,    2q² = 50"], ["sub", "17/12 :    p² = 289 ,    2q² = 288"], ["sub", "99/70 :    p² = 9801 ,    2q² = 9800"], ["goal", "क्या कभी  <span style='white-space:nowrap'>p² = 2q²</span> ?"]]},
+
+{"title": "विचार: विरोधाभास से उपपत्ति", "sub": "मान लें कि √2 परिमेय है", "clear": 1, "say": "विचार यह है। हम विरोधाभास से उपपत्ति का उपयोग करते हैं। जो सिद्ध करना है, उसका उल्टा मान लेते हैं, और किसी असंभव बात पर पहुँचते हैं। हम मान लेंगे कि दो का वर्गमूल परिमेय है। तब दो के वर्गमूल को भिन्न p बटा q के रूप में लिखेंगे। वहाँ से हम सम और विषम संख्याओं से तर्क करेंगे, जब तक विरोधाभास न मिल जाए। हम बाईं ओर परिमेय की परिभाषा लिख लेते हैं, और यह भी कि विरोधाभास से उपपत्ति क्या होती है।", "L": [["goal", "लक्ष्य :    <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "मान लें :    <span style='white-space:nowrap'>√2 ∈ ℚ</span>"], ["goal", "हम किसी असंभव बात पर पहुँचेंगे"]], "pin": ["परिमेय :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "विरोधाभास से :  उल्टा मान लें  ⇒  असंभव बात"], "clearpin": 1},
+
+{"title": "एक सरलतम भिन्न", "sub": "पूरा सरल करते हैं", "clear": 1, "say": "एक ज़रूरी बात। एक ही भिन्न को कई तरह से लिखा जा सकता है। छह बटा चार वही है जो तीन बटा दो। हम हमेशा सरल कर सकते हैं, अंश और हर को उनके महत्तम समापवर्तक से भाग देकर। इस तरह हम एक सरलतम भिन्न पर पहुँचते हैं, जिसमें p और q का कोई उभयनिष्ठ गुणनखंड नहीं होता। यानी उनका महत्तम समापवर्तक एक है। साथ ही, चूँकि दो का वर्गमूल धनात्मक है, हम p और q को धनात्मक ले सकते हैं। तो यदि दो का वर्गमूल परिमेय होता, तो उसे एक सरलतम भिन्न के रूप में लिखा जा सकता। हम इसे बाईं ओर लिख लेते हैं।", "L": [["sub", "<span style='white-space:nowrap'>6/4 = 3/2</span>      (<span style='white-space:nowrap'>2</span> से भाग)"], ["sub", "सरलतम भिन्न :    <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], ["sub", "<span style='white-space:nowrap'>√2 &gt; 0</span>   ⇒   ले सकते हैं   <span style='white-space:nowrap'>p , q &gt; 0</span>"], ["hyp", "<span style='white-space:nowrap'>√2 = p / q ,    gcd( p , q ) = 1</span>"]], "pin": ["परिमेय :  <span style='white-space:nowrap'>p / q</span> ,  <span style='white-space:nowrap'>p , q ∈ ℤ ,  q ≠ 0</span>", "विरोधाभास से :  उल्टा मान लें  ⇒  असंभव बात", "सरलतम :  <span style='white-space:nowrap'>gcd( p , q ) = 1</span>"], "clearpin": 1},
+
+{"title": "वर्ग करते हैं", "sub": "p² = 2q²", "clear": 1, "say": "हम वर्ग करते हैं। यदि दो का वर्गमूल p बटा q है, तो उसका वर्ग दो है। और p बटा q का वर्ग है, p का वर्ग बटा q का वर्ग। तो p का वर्ग बटा q का वर्ग, दो के बराबर है। हम दोनों पक्षों को q के वर्ग से गुणा करते हैं, जो शून्य नहीं है। मिलता है, p का वर्ग बराबर दो गुणा q का वर्ग।", "L": [["hyp", "√2 = p/q"], ["sub", "2 = (√2)² = (p/q)² = p² / q²"], ["sub", "<span style='white-space:nowrap'>q² ≠ 0</span>   से गुणा करते हैं"], ["res", "p² = 2q²"]]},
+
+{"title": "p² सम है", "sub": "यह एक पूर्णांक का दुगुना है", "clear": 1, "say": "देखिए यह समता क्या कहती है। p का वर्ग एक पूर्णांक का दुगुना है, और वह पूर्णांक q का वर्ग है। परिभाषा से, कोई पूर्णांक सम है, यदि वह किसी दूसरे पूर्णांक का दुगुना है। इसलिए p का वर्ग सम है। हम बाईं ओर सम और विषम की परिभाषाएँ लिख लेते हैं, और पिछला अभ्यास भी। हर पूर्णांक सम या विषम होता है, और वह एक साथ दोनों नहीं हो सकता।", "L": [["sub", "<span style='white-space:nowrap'>p² = 2·q²</span> ,    <span style='white-space:nowrap'>q² ∈ ℤ</span>"], ["res", "<span style='white-space:nowrap'>p²</span> सम है"]], "pin": ["सम :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "विषम :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "हर पूर्णांक सम या विषम है, दोनों नहीं"]},
+
+{"title": "एक मध्यवर्ती परिणाम", "sub": "वर्ग की समता", "clear": 1, "say": "अब हमें एक मध्यवर्ती परिणाम चाहिए। यदि किसी पूर्णांक का वर्ग सम है, तो वह पूर्णांक सम है। उदाहरण देखते हैं। एक का वर्ग एक है, विषम। दो का वर्ग चार है, सम। तीन का वर्ग नौ है, विषम। चार का वर्ग सोलह है, सम। पाँच का वर्ग पच्चीस, विषम। छह का वर्ग छत्तीस, सम। वर्ग की समता वही है जो संख्या की है। चित्र में नीले रंग में सम संख्याएँ हैं, और पीले रंग में विषम। इसे सिद्ध करना होगा।", "L": [["goal", "लक्ष्य :    <span style='white-space:nowrap'>n²</span> सम   ⇒   <span style='white-space:nowrap'>n</span> सम"], ["sub", "<span style='white-space:nowrap'>n²</span>  और  <span style='white-space:nowrap'>n</span>  की समता एक ही है"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><text x='8.0' y='78' fill='#9fb3aa' font-size='26' text-anchor='start'>n</text><text x='8.0' y='188' fill='#9fb3aa' font-size='26' text-anchor='start'>n²</text><circle cx='100' cy='70' r='24' fill='#ffd166'/><text x='100.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>1</text><line x1='100' y1='98' x2='100' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='100' cy='180' r='26' fill='#ffd166'/><text x='100.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>1</text><circle cx='186' cy='70' r='24' fill='#7cc4ff'/><text x='186.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>2</text><line x1='186' y1='98' x2='186' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='186' cy='180' r='26' fill='#7cc4ff'/><text x='186.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>4</text><circle cx='272' cy='70' r='24' fill='#ffd166'/><text x='272.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>3</text><line x1='272' y1='98' x2='272' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='272' cy='180' r='26' fill='#ffd166'/><text x='272.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>9</text><circle cx='358' cy='70' r='24' fill='#7cc4ff'/><text x='358.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>4</text><line x1='358' y1='98' x2='358' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='358' cy='180' r='26' fill='#7cc4ff'/><text x='358.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>16</text><circle cx='444' cy='70' r='24' fill='#ffd166'/><text x='444.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>5</text><line x1='444' y1='98' x2='444' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='444' cy='180' r='26' fill='#ffd166'/><text x='444.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>25</text><circle cx='530' cy='70' r='24' fill='#7cc4ff'/><text x='530.0' y='79' fill='#16231f' font-size='26' text-anchor='middle'>6</text><line x1='530' y1='98' x2='530' y2='148' stroke='#9fb3aa' stroke-width='2' stroke-dasharray='4 5'/><circle cx='530' cy='180' r='26' fill='#7cc4ff'/><text x='530.0' y='189' fill='#16231f' font-size='25' text-anchor='middle'>36</text><text x='100.0' y='238' fill='#7cc4ff' font-size='22' text-anchor='start'>● सम</text><text x='230.0' y='238' fill='#ffd166' font-size='22' text-anchor='start'>● विषम</text></svg>"]]},
+
+{"title": "परिणाम की उपपत्ति", "sub": "प्रतिधनात्मक कथन से", "clear": 1, "say": "हम इसे प्रतिधनात्मक कथन से सिद्ध करते हैं। यानी हम सिद्ध करते हैं कि यदि n विषम है, तो n का वर्ग विषम है। मान लें n विषम है। तब n, दो m जोड़ एक है, किसी पूर्णांक m के लिए। वर्ग करने पर, n का वर्ग, दो m जोड़ एक, इस पूरे का वर्ग है। खोलने पर, चार m का वर्ग, जोड़ चार m, जोड़ एक। पहले दो पदों से दो बाहर निकालने पर, यह है दो गुणा, दो m का वर्ग जोड़ दो m, और फिर जोड़ एक। यह एक पूर्णांक का दुगुना, जोड़ एक है। इसलिए n का वर्ग विषम है। और चूँकि कोई पूर्णांक एक साथ सम और विषम नहीं हो सकता, n का वर्ग सम नहीं है। तो यदि n का वर्ग सम है, तो n विषम नहीं हो सकता। इसलिए n सम है। हम इसे बाईं ओर लिख लेते हैं।", "L": [["hyp", "<span style='white-space:nowrap'>n</span> विषम :    <span style='white-space:nowrap'>n = 2m + 1</span>"], ["sub", "n² = (2m + 1)² = 4m² + 4m + 1"], ["sub", "= 2·(2m² + 2m) + 1"], ["res", "<span style='white-space:nowrap'>n²</span>  विषम है   ⇒   सम नहीं"], ["res", "<span style='white-space:nowrap'>n²</span> सम   ⇒   <span style='white-space:nowrap'>n</span> सम      ✓"]], "pin": ["सम :  <span style='white-space:nowrap'>n = 2k</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "विषम :  <span style='white-space:nowrap'>n = 2k + 1</span> ,  <span style='white-space:nowrap'>k ∈ ℤ</span>", "हर पूर्णांक सम या विषम है, दोनों नहीं", "<span style='white-space:nowrap'>n²</span> सम   ⇒   <span style='white-space:nowrap'>n</span> सम"], "clearpin": 1},
+
+{"title": "p सम है", "sub": "p = 2k", "clear": 1, "say": "हम यह परिणाम p पर लगाते हैं। हम जानते हैं कि p का वर्ग सम है। तो p सम है। परिभाषा से, एक पूर्णांक k है, जिसके लिए p, दो k के बराबर है।", "L": [["sub", "<span style='white-space:nowrap'>p²</span> सम   ⇒   <span style='white-space:nowrap'>p</span> सम      (पिछला परिणाम)"], ["res", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>k ∈ ℤ</span>"]]},
+
+{"title": "p = 2k रखते हैं", "sub": "q² = 2k²", "clear": 1, "say": "हम p की जगह दो k रखते हैं, इस समता में कि p का वर्ग, दो गुणा q के वर्ग के बराबर है। दो k का वर्ग है, चार k का वर्ग। तो चार k का वर्ग, दो गुणा q के वर्ग के बराबर है। हम दोनों पक्षों को दो से भाग देते हैं। मिलता है, दो k का वर्ग बराबर q का वर्ग। यानी q का वर्ग, k के वर्ग का दुगुना है।", "L": [["sub", "p² = 2q² ,    p = 2k"], ["sub", "(2k)² = 4k²"], ["sub", "4k² = 2q²"], ["res", "q² = 2k²"]]},
+
+{"title": "q सम है", "sub": "उसी परिणाम से", "clear": 1, "say": "यह समता कहती है कि q का वर्ग एक पूर्णांक का दुगुना है, और वह पूर्णांक k का वर्ग है। तो q का वर्ग सम है। पिछले परिणाम से, q सम है।", "L": [["sub", "<span style='white-space:nowrap'>q² = 2·k²</span> ,    <span style='white-space:nowrap'>k² ∈ ℤ</span>"], ["sub", "<span style='white-space:nowrap'>q²</span> सम है"], ["res", "<span style='white-space:nowrap'>q</span> सम है"]]},
+
+{"title": "विरोधाभास", "sub": "p और q का एक उभयनिष्ठ गुणनखंड है", "clear": 1, "say": "सारांश देखते हैं। p सम है, और q भी सम है। दोनों दो के गुणज हैं। तो दो, p और q का एक उभयनिष्ठ गुणनखंड है। और उनका महत्तम समापवर्तक कम से कम दो है। पर हमने सरलतम भिन्न ली थी, जिसका महत्तम समापवर्तक एक है। यह विरोधाभास है। दूसरे शब्दों में, भिन्न p बटा q को दो से भाग देकर और सरल किया जा सकता था। जबकि हम उसे पहले ही पूरा सरल कर चुके थे।", "L": [["sub", "<span style='white-space:nowrap'>p = 2k</span> ,    <span style='white-space:nowrap'>q</span>  सम है"], ["sub", "<span style='white-space:nowrap'>2</span>  से  <span style='white-space:nowrap'>p</span>  और  <span style='white-space:nowrap'>q</span>  विभाज्य   ⇒   <span style='white-space:nowrap'>gcd( p , q ) ≥ 2</span>"], ["bad", "<span style='white-space:nowrap'>gcd( p , q ) = 1</span>   से विरोध      ✗"]]},
+
+{"title": "निष्कर्ष", "sub": "√2 अपरिमेय है", "clear": 1, "say": "निष्कर्ष। दो के वर्गमूल को परिमेय मानने से हमें विरोधाभास मिला। इसलिए यह मान्यता गलत है। दो का वर्गमूल परिमेय नहीं है। वह अपरिमेय है। यह वह बात समझाता है जो हमने शुरू में देखी थी। भिन्नें दो के वर्गमूल के जितना चाहें उतना पास आ सकती हैं, पर कोई भी ठीक उसके बराबर नहीं होती। उसका दशमलव रूप, एक दशमलव चार एक चार दो एक तीन पाँच छह और इसी तरह आगे, न समाप्त होता है, न दोहराता है।", "L": [["res", "<span style='white-space:nowrap'>√2 ∈ ℚ</span>   से विरोधाभास मिलता है"], ["res", "√2 ∉ ℚ"], ["sub", "भिन्नें पास आती हैं,  पर कोई <span style='white-space:nowrap'>√2</span> नहीं"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' प्लस ').replace(/⊙/g,' गुणा ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ फिर से चलाएँ'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ जारी रखें'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ रोकें';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/madhur|hemant|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 अपरिमेय है";$('sub').textContent="अभ्यास · वास्तविक संख्याएँ";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
