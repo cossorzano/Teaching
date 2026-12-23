@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 is irrational</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Remember</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Start</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Recording mode (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"en-US",
+"meta":{"nivel": 2, "titulo": "√2 + √3 is irrational", "enunciado": "Prove that the sum of the square root of two and the square root of three is an irrational number.", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 is irrational", "sub": "Exercise · Real numbers", "clear": 1, "say": "We want to prove that the square root of two plus the square root of three is irrational. That is, that it cannot be written as a fraction of integers. First, the numbers. The square root of two is approximately one point four one four. The square root of three is approximately one point seven three two. Their sum is approximately three point one four six. On the line, we first move forward the square root of two, in yellow, and from there we move forward the square root of three, in blue. We arrive at the sum. We ask whether that number is a fraction.", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  is irrational"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "What to keep in mind", "sub": "Three facts we will use", "clear": 1, "say": "A warning. Adding two irrational numbers does not always give an irrational number. For example, the square root of two plus minus the square root of two is zero, which is rational. So it is not enough that each term is irrational. We have to prove this particular case. We are going to use three facts. First, the square root of two is irrational. Second, the sum, the difference and the product of two rationals are rational. For example, one half plus three quarters is five quarters. And third, the quotient of two rationals, with a nonzero denominator, is rational. We write them down on the left.", "L": [["warn", "irrational + irrational  is not always irrational"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "fact 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "fact 2 :   sum , difference , product<br>of rationals  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "fact 3 :   quotient of rationals<br>( divisor ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "sum , difference , product of rationals  ∈ ℚ", "quotient of rationals ( divisor ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "The idea: proof by contradiction", "sub": "We suppose the sum is rational", "clear": 1, "say": "The idea is proof by contradiction. We suppose the opposite of what we want to prove. Suppose that the square root of two plus the square root of three is rational. We call that rational number r. So the square root of two plus the square root of three equals r. And r belongs to the rationals. We are going to arrive at something impossible.", "L": [["goal", "we want :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "suppose :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "with   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "we will reach something impossible"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "sum , difference , product of rationals  ∈ ℚ", "quotient of rationals ( divisor ≠ 0 )  ∈ ℚ", "contradiction :  suppose the opposite  ⇒  impossible"], "clearpin": 1},
+
+{"title": "Isolating one root", "sub": "√3 alone", "clear": 1, "say": "Now there are two roots mixed together, and that is difficult. The trick is to isolate one of them. We leave the square root of three alone on one side. To do that, we subtract the square root of two on both sides of the equality. We get the square root of three equals r minus the square root of two.", "L": [["hyp", "√2 + √3 = r"], ["sub", "we subtract  <span style='white-space:nowrap'>√2</span>  on both sides"], ["res", "√3 = r − √2"]]},
+
+{"title": "We square", "sub": "√3 disappears", "clear": 1, "say": "We square both sides. On the left, the square of the square root of three is three. On the right, we have r minus the square root of two, all squared. The goal is to make the square root of three disappear, and to keep only one root, that of two.", "L": [["hyp", "√3 = r − √2"], ["sub", "we square"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "Expanding the square", "sub": "Square of a difference", "clear": 1, "say": "We expand the square on the right with the usual formula. The square of a minus b is a squared, minus two a b, plus b squared. Here a is r, and b is the square root of two. So we have r squared, minus two r times the square root of two, plus the square of the square root of two, which is two. So three equals r squared, minus two r times the square root of two, plus two.", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "Simplifying", "sub": "We subtract 2", "clear": 1, "say": "We subtract two on both sides. On the left, three minus two is one. On the right, the two disappears. We get one equals r squared, minus two r times the square root of two.", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "we subtract  <span style='white-space:nowrap'>2</span>  on both sides"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "Solving for the term with the root", "sub": "2r√2 = r² − 1", "clear": 1, "say": "Now we solve for the term with the square root of two. We add two r times the square root of two on both sides. We get one plus two r times the square root of two equals r squared. And we subtract one on both sides. We get two r times the square root of two equals r squared minus one.", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "we add  <span style='white-space:nowrap'>2r√2</span>  on both sides"], ["sub", "1 + 2r√2 = r²"], ["sub", "we subtract  <span style='white-space:nowrap'>1</span>  on both sides"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "Checking that r is not zero", "sub": "So that we can divide", "clear": 1, "say": "We want to leave the square root of two alone, so we are going to divide by two r. But careful, we cannot divide by zero. Let's check that r is not zero. The square root of two is positive. The square root of three is also positive. Their sum is positive. And the sum is r. So r is greater than zero. In particular, r is different from zero, and so is two r.", "L": [["warn", "to divide by  <span style='white-space:nowrap'>2r</span>  we need  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   and   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "Solving for √2", "sub": "We divide by 2r", "clear": 1, "say": "We divide both sides by two r. On the left, two r times the square root of two, over two r, is the square root of two. On the right, r squared minus one, over two r. We get the square root of two equals r squared minus one, over two r. Let's check with numbers. r is approximately three point one four six three. r squared is approximately nine point eight nine nine. The quotient of r squared minus one by two r is approximately one point four one four. It is the square root of two.", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "we divide by  <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "The right side is rational", "sub": "We use facts 2 and 3", "clear": 1, "say": "Now we use that r is rational. First, r squared is r times r, a product of rationals, so it is rational. Second, r squared minus one is a difference of rationals, so it is rational. Third, two r is a product of rationals, so it is rational, and it is not zero. And finally, the quotient of r squared minus one by two r is a quotient of rationals, with a nonzero divisor. So it is rational. This uses facts two and three on the left.", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "The contradiction", "sub": "√2 would be rational", "clear": 1, "say": "Let's sum up. We have found that the square root of two equals a rational number. That is, the square root of two is rational. But this contradicts fact one, which says that the square root of two is irrational. This is a contradiction.", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "contradicts   <span style='white-space:nowrap'>√2 ∉ ℚ</span>      ✗"]]},
+
+{"title": "Conclusion", "sub": "√2 + √3 is irrational", "clear": 1, "say": "Conclusion. Supposing that the square root of two plus the square root of three is rational leads to a contradiction. Therefore it is false. The square root of two plus the square root of three is irrational. Notice the method. We isolated one root, we squared, and that left only the square root of two, multiplied by rational numbers. And we used that the square root of two is irrational.", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   leads to a contradiction"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "method :   isolate one root ,  then square"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' plus ').replace(/⊙/g,' times ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Replay'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Resume'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pause';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pause';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/andrew|guy|brian|christopher|eric|david|mark|male|google us english$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 is irrational";$('sub').textContent="Exercise · Real numbers";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

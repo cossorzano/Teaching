@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 é irracional</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Lembre-se</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Começar</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Velocidade <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Modo gravação (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"pt-BR",
+"meta":{"nivel": 2, "titulo": "√2 + √3 é irracional", "enunciado": "Demonstrar que a soma da raiz quadrada de dois e da raiz quadrada de três é um número irracional.", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 é irracional", "sub": "Exercício · Números reais", "clear": 1, "say": "Queremos demonstrar que raiz de dois mais raiz de três é irracional. Ou seja, que não pode ser escrito como uma fração de inteiros. Primeiro, os números. Raiz de dois vale aproximadamente um vírgula quatro um quatro. Raiz de três vale aproximadamente um vírgula sete três dois. Sua soma vale aproximadamente três vírgula um quatro seis. Na reta, primeiro avançamos raiz de dois, em amarelo, e daí avançamos raiz de três, em azul. Chegamos à soma. Perguntamos se esse número é uma fração.", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  é irracional"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "O que temos de levar em conta", "sub": "Três fatos que usaremos", "clear": 1, "say": "Uma advertência. Somar dois números irracionais nem sempre dá um irracional. Por exemplo, raiz de dois mais menos raiz de dois é zero, que é racional. Então não basta que cada parcela seja irracional. É preciso provar este caso concreto. Vamos usar três fatos. Primeiro, raiz de dois é irracional. Segundo, a soma, a diferença e o produto de dois racionais são racionais. Por exemplo, um meio mais três quartos é cinco quartos. E terceiro, o quociente de dois racionais, com denominador diferente de zero, é racional. Anotamos os três à esquerda.", "L": [["warn", "irracional + irracional  nem sempre é irracional"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "fato 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "fato 2 :   soma , diferença , produto<br>de racionais  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "fato 3 :   quociente de racionais<br>( divisor ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "soma , diferença , produto de racionais  ∈ ℚ", "quociente de racionais ( divisor ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "A ideia: redução ao absurdo", "sub": "Supomos que a soma é racional", "clear": 1, "say": "A ideia é a redução ao absurdo. Supomos o contrário do que queremos provar. Suponhamos que raiz de dois mais raiz de três é racional. Chamamos r a esse número racional. Então raiz de dois mais raiz de três é igual a r. E r pertence aos racionais. Vamos chegar a algo impossível.", "L": [["goal", "queremos :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "suponhamos :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "com   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "chegaremos a algo impossível"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "soma , diferença , produto de racionais  ∈ ℚ", "quociente de racionais ( divisor ≠ 0 )  ∈ ℚ", "redução ao absurdo :  supor o contrário  ⇒  contradição"], "clearpin": 1},
+
+{"title": "Isolamos uma raiz", "sub": "Raiz de três sozinha", "clear": 1, "say": "Agora há duas raízes misturadas, e isso é difícil. O truque é isolar uma delas. Deixamos raiz de três sozinha de um lado. Para isso subtraímos raiz de dois dos dois lados da igualdade. Fica raiz de três igual a r menos raiz de dois.", "L": [["hyp", "√2 + √3 = r"], ["sub", "subtraímos  <span style='white-space:nowrap'>√2</span>  dos dois lados"], ["res", "√3 = r − √2"]]},
+
+{"title": "Elevamos ao quadrado", "sub": "√3 desaparece", "clear": 1, "say": "Elevamos ao quadrado os dois lados. À esquerda, o quadrado de raiz de três é três. À direita, fica r menos raiz de dois, tudo ao quadrado. O objetivo é que desapareça a raiz de três, e que fique só uma raiz, a de dois.", "L": [["hyp", "√3 = r − √2"], ["sub", "elevamos ao quadrado"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "Desenvolvemos o quadrado", "sub": "Produto notável", "clear": 1, "say": "Desenvolvemos o quadrado da direita com o produto notável. O quadrado de a menos b é a ao quadrado, menos dois a b, mais b ao quadrado. Aqui a é r, e b é raiz de dois. Então temos r ao quadrado, menos dois r vezes raiz de dois, mais o quadrado de raiz de dois, que é dois. Assim, três é igual a r ao quadrado, menos dois r raiz de dois, mais dois.", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "Simplificamos", "sub": "Subtraímos 2", "clear": 1, "say": "Subtraímos dois dos dois lados. À esquerda, três menos dois é um. À direita, desaparece o dois. Fica um igual a r ao quadrado, menos dois r raiz de dois.", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "subtraímos  <span style='white-space:nowrap'>2</span>  dos dois lados"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "Isolamos o termo com raiz", "sub": "2r√2 = r² − 1", "clear": 1, "say": "Agora isolamos o termo com raiz de dois. Somamos dois r raiz de dois aos dois lados. Fica um mais dois r raiz de dois igual a r ao quadrado. E subtraímos um dos dois lados. Fica dois r raiz de dois igual a r ao quadrado menos um.", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "somamos  <span style='white-space:nowrap'>2r√2</span>  aos dois lados"], ["sub", "1 + 2r√2 = r²"], ["sub", "subtraímos  <span style='white-space:nowrap'>1</span>  dos dois lados"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "Verificamos que r não é zero", "sub": "Para poder dividir", "clear": 1, "say": "Queremos deixar raiz de dois sozinha, então vamos dividir por dois r. Mas cuidado, não se pode dividir por zero. Verifiquemos que r não é zero. Raiz de dois é positiva. Raiz de três também é positiva. Sua soma é positiva. E a soma é r. Então r é maior que zero. Em particular, r é diferente de zero, e dois r também.", "L": [["warn", "para dividir por  <span style='white-space:nowrap'>2r</span>  precisamos de  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   e   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "Isolamos √2", "sub": "Dividimos por 2r", "clear": 1, "say": "Dividimos os dois lados por dois r. À esquerda, dois r raiz de dois sobre dois r é raiz de dois. À direita, r ao quadrado menos um, sobre dois r. Fica raiz de dois igual a r ao quadrado menos um, sobre dois r. Verificamos com números. r vale aproximadamente três vírgula um quatro seis três. r ao quadrado vale aproximadamente nove vírgula oito nove nove. O quociente de r ao quadrado menos um por dois r vale aproximadamente um vírgula quatro um quatro. É raiz de dois.", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "dividimos por  <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "O lado direito é racional", "sub": "Usamos os fatos 2 e 3", "clear": 1, "say": "Agora usamos que r é racional. Primeiro, r ao quadrado é r vezes r, um produto de racionais, logo é racional. Segundo, r ao quadrado menos um é uma diferença de racionais, logo é racional. Terceiro, dois r é um produto de racionais, logo é racional, e não é zero. E por último, o quociente de r ao quadrado menos um por dois r é um quociente de racionais, com divisor diferente de zero. Logo é racional. Isso usa os fatos dois e três, à esquerda.", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "A contradição", "sub": "√2 seria racional", "clear": 1, "say": "Resumimos. Chegamos a que raiz de dois é igual a um número racional. Ou seja, raiz de dois é racional. Mas isso contradiz o fato um, que diz que raiz de dois é irracional. É uma contradição.", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "contradiz   <span style='white-space:nowrap'>√2 ∉ ℚ</span>      ✗"]]},
+
+{"title": "Conclusão", "sub": "√2 + √3 é irracional", "clear": 1, "say": "Conclusão. Supor que raiz de dois mais raiz de três é racional leva a uma contradição. Portanto é falso. Raiz de dois mais raiz de três é irracional. Observe o método. Isolamos uma raiz, elevamos ao quadrado, e assim ficou só a raiz de dois, multiplicada por números racionais. E usamos que raiz de dois é irracional.", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   leva a uma contradição"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "método :   isolar uma raiz ,  elevar ao quadrado"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' mais ').replace(/⊙/g,' vezes ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Repetir'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Continuar'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Pausa';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Pausa';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/antonio|antônio|donato|fabio|duarte|male|google português$/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 é irracional";$('sub').textContent="Exercício · Números reais";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

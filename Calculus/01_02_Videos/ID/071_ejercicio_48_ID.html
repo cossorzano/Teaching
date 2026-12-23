@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 irasional</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>Ingat</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ Mulai</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>Kecepatan <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">Mode rekam (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"id-ID",
+"meta":{"nivel": 2, "titulo": "√2 + √3 irasional", "enunciado": "Buktikan bahwa jumlah akar kuadrat dari dua dan akar kuadrat dari tiga adalah bilangan irasional.", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 irasional", "sub": "Latihan · Bilangan real", "clear": 1, "say": "Kita ingin membuktikan bahwa akar dua ditambah akar tiga irasional. Artinya, bilangan itu tidak dapat ditulis sebagai pecahan bilangan bulat. Pertama, nilainya. Akar dua kira-kira satu koma empat satu empat. Akar tiga kira-kira satu koma tujuh tiga dua. Jumlahnya kira-kira tiga koma satu empat enam. Pada garis bilangan, mula-mula kita maju sejauh akar dua, berwarna kuning, lalu dari sana kita maju sejauh akar tiga, berwarna biru. Kita sampai di jumlahnya. Kita bertanya apakah bilangan itu sebuah pecahan.", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  irasional"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "Yang perlu diingat", "sub": "Tiga fakta yang akan dipakai", "clear": 1, "say": "Satu peringatan. Menjumlahkan dua bilangan irasional tidak selalu menghasilkan bilangan irasional. Contohnya, akar dua ditambah minus akar dua adalah nol, yang rasional. Jadi tidak cukup bahwa setiap sukunya irasional. Kita harus membuktikan kasus ini secara khusus. Kita akan memakai tiga fakta. Pertama, akar dua irasional. Kedua, jumlah, selisih, dan hasil kali dua bilangan rasional adalah rasional. Contohnya, setengah ditambah tiga perempat adalah lima perempat. Dan ketiga, hasil bagi dua bilangan rasional, dengan penyebut tidak nol, adalah rasional. Kita catat semuanya di sebelah kiri.", "L": [["warn", "irasional + irasional  tidak selalu irasional"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "fakta 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "fakta 2 :   jumlah , selisih , hasil kali<br>bilangan rasional  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "fakta 3 :   hasil bagi bilangan rasional<br>( pembagi ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "jumlah , selisih , hasil kali bilangan rasional  ∈ ℚ", "hasil bagi bilangan rasional ( pembagi ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "Idenya: bukti dengan kontradiksi", "sub": "Misalkan jumlahnya rasional", "clear": 1, "say": "Idenya adalah bukti dengan kontradiksi. Kita misalkan kebalikan dari yang ingin kita buktikan. Misalkan akar dua ditambah akar tiga rasional. Kita sebut bilangan rasional itu r. Maka akar dua ditambah akar tiga sama dengan r. Dan r adalah bilangan rasional. Kita akan sampai pada sesuatu yang mustahil.", "L": [["goal", "tujuan :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "misalkan :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "dengan   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "kita akan sampai pada hal yang mustahil"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "jumlah , selisih , hasil kali bilangan rasional  ∈ ℚ", "hasil bagi bilangan rasional ( pembagi ≠ 0 )  ∈ ℚ", "kontradiksi :  misalkan sebaliknya  ⇒  mustahil"], "clearpin": 1},
+
+{"title": "Memisahkan satu akar", "sub": "Akar tiga sendirian", "clear": 1, "say": "Sekarang ada dua akar yang bercampur, dan itu sulit. Triknya adalah memisahkan salah satunya. Kita biarkan akar tiga sendirian di satu ruas. Untuk itu kita kurangi kedua ruas persamaan dengan akar dua. Didapat akar tiga sama dengan r dikurangi akar dua.", "L": [["hyp", "√2 + √3 = r"], ["sub", "kurangi kedua ruas dengan  <span style='white-space:nowrap'>√2</span>"], ["res", "√3 = r − √2"]]},
+
+{"title": "Kita kuadratkan", "sub": "√3 hilang", "clear": 1, "say": "Kita kuadratkan kedua ruas. Di kiri, kuadrat dari akar tiga adalah tiga. Di kanan, ada kuadrat dari r dikurangi akar dua. Tujuannya agar akar tiga hilang, dan hanya tersisa satu akar, yaitu akar dua.", "L": [["hyp", "√3 = r − √2"], ["sub", "kuadratkan kedua ruas"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "Menjabarkan kuadrat", "sub": "Kuadrat selisih", "clear": 1, "say": "Kita jabarkan kuadrat di ruas kanan dengan rumus kuadrat selisih. Kuadrat dari a dikurangi b adalah a kuadrat, dikurangi dua a b, ditambah b kuadrat. Di sini a adalah r, dan b adalah akar dua. Jadi kita punya r kuadrat, dikurangi dua r kali akar dua, ditambah kuadrat dari akar dua, yaitu dua. Jadi tiga sama dengan r kuadrat, dikurangi dua r akar dua, ditambah dua.", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "Menyederhanakan", "sub": "Dikurangi 2", "clear": 1, "say": "Kita kurangi kedua ruas dengan dua. Di kiri, tiga dikurangi dua adalah satu. Di kanan, angka dua hilang. Didapat satu sama dengan r kuadrat, dikurangi dua r akar dua.", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "kurangi kedua ruas dengan  <span style='white-space:nowrap'>2</span>"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "Memisahkan suku yang berakar", "sub": "2r√2 = r² − 1", "clear": 1, "say": "Sekarang kita pisahkan suku yang memuat akar dua. Kita tambahkan dua r akar dua pada kedua ruas. Didapat satu ditambah dua r akar dua sama dengan r kuadrat. Lalu kita kurangi kedua ruas dengan satu. Didapat dua r akar dua sama dengan r kuadrat dikurangi satu.", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "tambah kedua ruas dengan  <span style='white-space:nowrap'>2r√2</span>"], ["sub", "1 + 2r√2 = r²"], ["sub", "kurangi kedua ruas dengan  <span style='white-space:nowrap'>1</span>"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "Memeriksa bahwa r bukan nol", "sub": "Agar bisa membagi", "clear": 1, "say": "Kita ingin akar dua sendirian, jadi kita akan membagi dengan dua r. Tetapi hati-hati, kita tidak boleh membagi dengan nol. Mari kita periksa bahwa r bukan nol. Akar dua positif. Akar tiga juga positif. Jumlahnya positif. Dan jumlah itu adalah r. Jadi r lebih besar dari nol. Khususnya, r tidak sama dengan nol, dan dua r juga tidak.", "L": [["warn", "untuk membagi dengan  <span style='white-space:nowrap'>2r</span>  perlu  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   dan   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "Menyelesaikan √2", "sub": "Dibagi 2r", "clear": 1, "say": "Kita bagi kedua ruas dengan dua r. Di kiri, dua r akar dua dibagi dua r adalah akar dua. Di kanan, r kuadrat dikurangi satu, dibagi dua r. Didapat akar dua sama dengan r kuadrat dikurangi satu, dibagi dua r. Kita periksa dengan angka. r kira-kira tiga koma satu empat enam tiga. r kuadrat kira-kira sembilan koma delapan sembilan sembilan. Hasil bagi r kuadrat dikurangi satu dengan dua r kira-kira satu koma empat satu empat. Itulah akar dua.", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "bagi dengan  <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "Ruas kanan rasional", "sub": "Memakai fakta 2 dan 3", "clear": 1, "say": "Sekarang kita gunakan bahwa r rasional. Pertama, r kuadrat adalah r kali r, hasil kali bilangan rasional, jadi rasional. Kedua, r kuadrat dikurangi satu adalah selisih bilangan rasional, jadi rasional. Ketiga, dua r adalah hasil kali bilangan rasional, jadi rasional, dan bukan nol. Dan terakhir, hasil bagi r kuadrat dikurangi satu dengan dua r adalah hasil bagi bilangan rasional, dengan pembagi tidak nol. Jadi rasional. Ini memakai fakta dua dan tiga di sebelah kiri.", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "Kontradiksinya", "sub": "√2 akan rasional", "clear": 1, "say": "Kita rangkum. Kita telah sampai pada hasil bahwa akar dua sama dengan sebuah bilangan rasional. Artinya, akar dua rasional. Tetapi ini bertentangan dengan fakta satu, yang mengatakan bahwa akar dua irasional. Ini kontradiksi.", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "bertentangan dengan   <span style='white-space:nowrap'>√2 ∉ ℚ</span>      ✗"]]},
+
+{"title": "Kesimpulan", "sub": "√2 + √3 irasional", "clear": 1, "say": "Kesimpulan. Pemisalan bahwa akar dua ditambah akar tiga rasional membawa kontradiksi. Karena itu pemisalan itu salah. Akar dua ditambah akar tiga irasional. Perhatikan caranya. Kita pisahkan satu akar, kita kuadratkan, dan yang tersisa hanya akar dua, dikalikan dengan bilangan rasional. Lalu kita gunakan bahwa akar dua irasional.", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   membawa kontradiksi"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "cara :   pisahkan satu akar ,  lalu kuadratkan"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' tambah ').replace(/⊙/g,' kali ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ Ulangi'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ Lanjutkan'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ Jeda';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ Jeda';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/ardi|andika|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 irasional";$('sub').textContent="Latihan · Bilangan real";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

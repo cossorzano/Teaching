@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العدد ⁦√2 + √3⁩ غير نسبي</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-inline-end:2px dashed #3d5a50;padding-inline-end:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-inline-start:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+span[dir='ltr']{white-space:nowrap}
+svg{direction:ltr}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>تذكّر</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ ابدأ</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>السرعة <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">وضع التسجيل (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"ar-SA",
+"meta":{"nivel": 2, "titulo": "العدد ⁦√2 + √3⁩ غير نسبي", "enunciado": "أثبت أن مجموع الجذر التربيعي لاثنين والجذر التربيعي لثلاثة عدد غير نسبي.", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "العدد ⁦√2 + √3⁩ غير نسبي", "sub": "تمرين · الأعداد الحقيقية", "clear": 1, "say": "نريد أن نثبت أن الجذر التربيعي لاثنين زائد الجذر التربيعي لثلاثة عدد غير نسبي. أي أنه لا يمكن كتابته على شكل كسر من أعداد صحيحة. أولًا، القيم. الجذر التربيعي لاثنين يساوي تقريبًا واحد فاصلة أربعة واحد أربعة. الجذر التربيعي لثلاثة يساوي تقريبًا واحد فاصلة سبعة ثلاثة اثنان. ومجموعهما يساوي تقريبًا ثلاثة فاصلة واحد أربعة ستة. على المستقيم، نتقدم أولًا بمقدار الجذر التربيعي لاثنين، بالأصفر، ومن هناك نتقدم بمقدار الجذر التربيعي لثلاثة، بالأزرق. نصل إلى المجموع. ونتساءل هل هذا العدد كسر.", "L": [["goal", "<span dir='ltr' style='white-space:nowrap'>√2 + √3</span>  غير نسبي"], ["sub", "<span dir='ltr'>√2 ≈ 1.414</span>"], ["sub", "<span dir='ltr'>√3 ≈ 1.732</span>"], ["sub", "<span dir='ltr'>√2 + √3 ≈ 3.146</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "ما يجب الانتباه إليه", "sub": "ثلاث حقائق سنستعملها", "clear": 1, "say": "تنبيه. جمع عددين غير نسبيين لا يعطي دائمًا عددًا غير نسبي. مثلًا، الجذر التربيعي لاثنين زائد سالب الجذر التربيعي لاثنين يساوي صفرًا، وهو عدد نسبي. إذن لا يكفي أن يكون كل حد غير نسبي. يجب أن نثبت هذه الحالة بالذات. سنستعمل ثلاث حقائق. الأولى، الجذر التربيعي لاثنين غير نسبي. الثانية، مجموع وفرق وجداء عددين نسبيين عدد نسبي. مثلًا، نصف زائد ثلاثة أرباع يساوي خمسة أرباع. والثالثة، خارج قسمة عددين نسبيين، بمقام غير معدوم، عدد نسبي. نسجلها في الجانب.", "L": [["warn", "مجموع عددين غير نسبيين قد يكون نسبيًا"], ["sub", "<span dir='ltr'>√2 + ( −√2 ) = 0 ∈ ℚ</span>"], ["hyp", "الحقيقة الأولى :   <span dir='ltr' style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "الحقيقة الثانية :   مجموع وفرق وجداء<br>الأعداد النسبية نسبي"], ["sub", "<span dir='ltr'>1/2 + 3/4 = 5/4 ∈ ℚ</span>"], ["hyp", "الحقيقة الثالثة :   قسمة عددين نسبيين نسبية<br>إذا كان المقسوم عليه غير معدوم"]], "pin": ["<span dir='ltr' style='white-space:nowrap'>√2 ∉ ℚ</span>", "مجموع وفرق وجداء الأعداد النسبية نسبي", "قسمة عددين نسبيين نسبية، إذا كان المقسوم عليه غير معدوم"], "clearpin": 1},
+
+{"title": "الفكرة: البرهان بالخلف", "sub": "نفرض أن المجموع نسبي", "clear": 1, "say": "الفكرة هي البرهان بالخلف. نفرض عكس ما نريد إثباته. لنفرض أن الجذر التربيعي لاثنين زائد الجذر التربيعي لثلاثة عدد نسبي. نسمي هذا العدد النسبي r. إذن الجذر التربيعي لاثنين زائد الجذر التربيعي لثلاثة يساوي r. و r عدد نسبي. سنصل إلى شيء مستحيل.", "L": [["goal", "المطلوب :   <span dir='ltr' style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "نفرض :   <span dir='ltr' style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "حيث   <span dir='ltr' style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "سنصل إلى شيء مستحيل"]], "pin": ["<span dir='ltr' style='white-space:nowrap'>√2 ∉ ℚ</span>", "مجموع وفرق وجداء الأعداد النسبية نسبي", "قسمة عددين نسبيين نسبية، إذا كان المقسوم عليه غير معدوم", "البرهان بالخلف :  نفرض العكس  <span dir='ltr'>⇐</span>  تناقض"], "clearpin": 1},
+
+{"title": "نعزل أحد الجذرين", "sub": "العدد ⁦√3⁩ وحده", "clear": 1, "say": "لدينا الآن جذران ممتزجان، وهذا صعب. الحيلة هي أن نعزل أحدهما. نترك الجذر التربيعي لثلاثة وحده في طرف. لذلك نطرح الجذر التربيعي لاثنين من طرفي المساواة. نحصل على الجذر التربيعي لثلاثة يساوي r ناقص الجذر التربيعي لاثنين.", "L": [["hyp", "<span dir='ltr'>√2 + √3 = r</span>"], ["sub", "نطرح  <span dir='ltr' style='white-space:nowrap'>√2</span>  من الطرفين"], ["res", "<span dir='ltr'>√3 = r − √2</span>"]]},
+
+{"title": "نربع الطرفين", "sub": "يختفي العدد ⁦√3⁩", "clear": 1, "say": "نربع الطرفين. في الطرف الأول، مربع الجذر التربيعي لثلاثة هو ثلاثة. وفي الطرف الثاني، مربع الفرق، r ناقص الجذر التربيعي لاثنين. الهدف أن يختفي الجذر التربيعي لثلاثة، وأن يبقى جذر واحد فقط، هو الجذر التربيعي لاثنين.", "L": [["hyp", "<span dir='ltr'>√3 = r − √2</span>"], ["sub", "نربع الطرفين"], ["sub", "<span dir='ltr'>( √3 )² = 3</span>"], ["res", "<span dir='ltr'>3 = ( r − √2 )²</span>"]]},
+
+{"title": "ننشر المربع", "sub": "مربع الفرق", "clear": 1, "say": "ننشر المربع في الطرف الثاني بمتطابقة مربع الفرق. مربع a ناقص b هو a تربيع، ناقص اثنين a b، زائد b تربيع. هنا a هو r، و b هو الجذر التربيعي لاثنين. إذن لدينا r تربيع، ناقص اثنين r في الجذر التربيعي لاثنين، زائد مربع الجذر التربيعي لاثنين، وهو اثنان. وهكذا ثلاثة يساوي r تربيع، ناقص اثنين r في الجذر التربيعي لاثنين، زائد اثنين.", "L": [["sub", "<span dir='ltr'>( a − b )² = a² − 2ab + b²</span>"], ["sub", "<span dir='ltr'>a = r ,    b = √2 ,    b² = 2</span>"], ["sub", "<span dir='ltr'>( r − √2 )² = r² − 2r√2 + 2</span>"], ["res", "<span dir='ltr'>3 = r² − 2r√2 + 2</span>"]]},
+
+{"title": "نبسط", "sub": "نطرح ⁦2⁩", "clear": 1, "say": "نطرح اثنين من الطرفين. في الطرف الأول، ثلاثة ناقص اثنين يساوي واحدًا. وفي الطرف الثاني، يختفي العدد اثنان. نحصل على واحد يساوي r تربيع، ناقص اثنين r في الجذر التربيعي لاثنين.", "L": [["hyp", "<span dir='ltr'>3 = r² − 2r√2 + 2</span>"], ["sub", "نطرح  <span dir='ltr' style='white-space:nowrap'>2</span>  من الطرفين"], ["res", "<span dir='ltr'>1 = r² − 2r√2</span>"]]},
+
+{"title": "نعزل الحد الذي فيه الجذر", "sub": "⁦2r√2 = r² − 1⁩", "clear": 1, "say": "نعزل الآن الحد الذي فيه الجذر التربيعي لاثنين. نضيف اثنين r في الجذر التربيعي لاثنين إلى الطرفين. نحصل على واحد زائد اثنين r في الجذر التربيعي لاثنين، يساوي r تربيع. ثم نطرح واحدًا من الطرفين. نحصل على اثنين r في الجذر التربيعي لاثنين، يساوي r تربيع ناقص واحد.", "L": [["hyp", "<span dir='ltr'>1 = r² − 2r√2</span>"], ["sub", "نضيف  <span dir='ltr' style='white-space:nowrap'>2r√2</span>  إلى الطرفين"], ["sub", "<span dir='ltr'>1 + 2r√2 = r²</span>"], ["sub", "نطرح  <span dir='ltr' style='white-space:nowrap'>1</span>  من الطرفين"], ["res", "<span dir='ltr'>2r√2 = r² − 1</span>"]]},
+
+{"title": "نتحقق أن ⁦r⁩ غير معدوم", "sub": "لكي نتمكن من القسمة", "clear": 1, "say": "نريد أن نترك الجذر التربيعي لاثنين وحده، لذلك سنقسم على اثنين r. لكن انتبه، لا يمكن القسمة على الصفر. لنتحقق أن r غير معدوم. الجذر التربيعي لاثنين موجب. والجذر التربيعي لثلاثة موجب أيضًا. ومجموعهما موجب. وهذا المجموع هو r. إذن r أكبر من الصفر. وبشكل خاص، r يختلف عن الصفر، وكذلك اثنان r.", "L": [["warn", "للقسمة على  <span dir='ltr' style='white-space:nowrap'>2r</span>  نحتاج إلى  <span dir='ltr' style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "<span dir='ltr'>√2 > 0</span>"], ["sub", "<span dir='ltr'>√3 > 0</span>"], ["sub", "<span dir='ltr'>r = √2 + √3 > 0</span>"], ["res", "<span dir='ltr' style='white-space:nowrap'>r ≠ 0</span>   و   <span dir='ltr' style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "نعزل العدد ⁦√2⁩", "sub": "نقسم على ⁦2r⁩", "clear": 1, "say": "نقسم الطرفين على اثنين r. في الطرف الأول، اثنان r في الجذر التربيعي لاثنين، على اثنين r، هو الجذر التربيعي لاثنين. وفي الطرف الثاني، r تربيع ناقص واحد، الكل على اثنين r. نحصل على الجذر التربيعي لاثنين يساوي r تربيع ناقص واحد، الكل على اثنين r. نتحقق بالأعداد. r يساوي تقريبًا ثلاثة فاصلة واحد أربعة ستة ثلاثة. و r تربيع يساوي تقريبًا تسعة فاصلة ثمانية تسعة تسعة. وخارج قسمة r تربيع ناقص واحد على اثنين r يساوي تقريبًا واحد فاصلة أربعة واحد أربعة. وهو الجذر التربيعي لاثنين.", "L": [["hyp", "<span dir='ltr'>2r√2 = r² − 1</span>"], ["sub", "نقسم على  <span dir='ltr' style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "<span dir='ltr'>√2 = ( r² − 1 ) / ( 2r )</span>"], ["sub", "<span dir='ltr'>r ≈ 3.1463</span>"], ["sub", "<span dir='ltr'>r² ≈ 9.899</span>"], ["sub", "<span dir='ltr'>( r² − 1 ) / ( 2r ) ≈ 1.414</span>"]]},
+
+{"title": "الطرف الأيمن نسبي", "sub": "نستعمل الحقيقتين الثانية والثالثة", "clear": 1, "say": "الآن نستعمل أن r نسبي. أولًا، r تربيع هو r في r، جداء عددين نسبيين، إذن هو نسبي. ثانيًا، r تربيع ناقص واحد هو فرق عددين نسبيين، إذن هو نسبي. ثالثًا، اثنان r جداء عددين نسبيين، إذن هو نسبي، وهو غير معدوم. وأخيرًا، خارج قسمة r تربيع ناقص واحد على اثنين r هو قسمة عددين نسبيين، والمقسوم عليه غير معدوم. إذن هو نسبي. استعملنا هنا الحقيقتين الثانية والثالثة المسجلتين في الجانب.", "L": [["sub", "<span dir='ltr'>r ∈ ℚ   ⇒   r² = r · r ∈ ℚ</span>"], ["sub", "<span dir='ltr'>r² − 1 ∈ ℚ</span>"], ["sub", "<span dir='ltr'>2r ∈ ℚ ,    2r ≠ 0</span>"], ["res", "<span dir='ltr'>( r² − 1 ) / ( 2r ) ∈ ℚ</span>"]]},
+
+{"title": "التناقض", "sub": "سيكون ⁦√2⁩ نسبيًا", "clear": 1, "say": "نلخص. وصلنا إلى أن الجذر التربيعي لاثنين يساوي عددًا نسبيًا. أي أن الجذر التربيعي لاثنين نسبي. لكن هذا يناقض الحقيقة الأولى، التي تقول إن الجذر التربيعي لاثنين غير نسبي. هذا تناقض.", "L": [["sub", "<span dir='ltr'>√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ</span>"], ["res", "<span dir='ltr'>√2 ∈ ℚ</span>"], ["bad", "يناقض   <span dir='ltr' style='white-space:nowrap'>√2 ∉ ℚ</span>      ✗"]]},
+
+{"title": "الخلاصة", "sub": "العدد ⁦√2 + √3⁩ غير نسبي", "clear": 1, "say": "الخلاصة. افتراض أن الجذر التربيعي لاثنين زائد الجذر التربيعي لثلاثة نسبي يؤدي إلى تناقض. إذن هذا الافتراض خاطئ. الجذر التربيعي لاثنين زائد الجذر التربيعي لثلاثة عدد غير نسبي. لاحظ الطريقة. عزلنا جذرًا، ثم ربعنا، فبقي الجذر التربيعي لاثنين فقط، مضروبًا في أعداد نسبية. واستعملنا أن الجذر التربيعي لاثنين غير نسبي.", "L": [["res", "<span dir='ltr' style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   يؤدي إلى تناقض"], ["res", "<span dir='ltr'>√2 + √3 ∉ ℚ</span>"], ["sub", "الطريقة :   نعزل جذرًا ،  ثم نربع"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' زائد ').replace(/⊙/g,' ضرب ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ إعادة'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ متابعة'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ إيقاف مؤقت';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ إيقاف مؤقت';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/hamed|shakir|naayf|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="العدد ⁦√2 + √3⁩ غير نسبي";$('sub').textContent="تمرين · الأعداد الحقيقية";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

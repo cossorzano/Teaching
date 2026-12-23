@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 अपरिमेय है</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>याद रखें</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ शुरू करें</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>गति <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">रिकॉर्डिंग मोड (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"hi-IN",
+"meta":{"nivel": 2, "titulo": "√2 + √3 अपरिमेय है", "enunciado": "सिद्ध करें कि दो के वर्गमूल और तीन के वर्गमूल का योग एक अपरिमेय संख्या है।", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 अपरिमेय है", "sub": "अभ्यास · वास्तविक संख्याएँ", "clear": 1, "say": "हम सिद्ध करना चाहते हैं कि दो का वर्गमूल जोड़ तीन का वर्गमूल अपरिमेय है। यानी इसे पूर्णांकों की भिन्न के रूप में नहीं लिखा जा सकता। पहले संख्याएँ देखते हैं। दो का वर्गमूल लगभग एक दशमलव चार एक चार है। तीन का वर्गमूल लगभग एक दशमलव सात तीन दो है। इनका योग लगभग तीन दशमलव एक चार छह है। रेखा पर, पहले हम दो के वर्गमूल जितना आगे बढ़ते हैं, पीले रंग में, और वहाँ से तीन के वर्गमूल जितना आगे बढ़ते हैं, नीले रंग में। हम योग पर पहुँच जाते हैं। सवाल यह है कि क्या यह संख्या एक भिन्न है।", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  अपरिमेय है"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "किन बातों का ध्यान रखें", "sub": "तीन तथ्य जो काम आएँगे", "clear": 1, "say": "एक चेतावनी। दो अपरिमेय संख्याओं को जोड़ने से हमेशा अपरिमेय संख्या नहीं मिलती। जैसे, दो का वर्गमूल जोड़ ऋण दो का वर्गमूल, शून्य है, जो परिमेय है। इसलिए हर पद का अपरिमेय होना काफ़ी नहीं है। हमें यह विशेष स्थिति सिद्ध करनी होगी। हम तीन तथ्यों का उपयोग करेंगे। पहला, दो का वर्गमूल अपरिमेय है। दूसरा, दो परिमेय संख्याओं का योग, अंतर और गुणनफल परिमेय होता है। जैसे, एक बटा दो जोड़ तीन बटा चार, पाँच बटा चार है। और तीसरा, दो परिमेय संख्याओं का भागफल, जब हर शून्य न हो, परिमेय होता है। हम इन्हें बाईं ओर लिख लेते हैं।", "L": [["warn", "अपरिमेय + अपरिमेय  हमेशा अपरिमेय नहीं"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "तथ्य 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "तथ्य 2 :   परिमेयों का योग , अंतर , गुणनफल  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "तथ्य 3 :   परिमेयों का भागफल ( भाजक ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "परिमेयों का योग , अंतर , गुणनफल  ∈ ℚ", "परिमेयों का भागफल ( भाजक ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "विचार: विरोधाभास से उपपत्ति", "sub": "मान लें कि योग परिमेय है", "clear": 1, "say": "विचार है विरोधाभास से उपपत्ति। जो सिद्ध करना है, उसका उल्टा मान लेते हैं। मान लें कि दो का वर्गमूल जोड़ तीन का वर्गमूल परिमेय है। उस परिमेय संख्या को हम r कहते हैं। तो दो का वर्गमूल जोड़ तीन का वर्गमूल, r के बराबर है। और r परिमेय है। हम किसी असंभव बात पर पहुँचेंगे।", "L": [["goal", "लक्ष्य :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "मान लें :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "जहाँ   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "हम किसी असंभव बात पर पहुँचेंगे"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "परिमेयों का योग , अंतर , गुणनफल  ∈ ℚ", "परिमेयों का भागफल ( भाजक ≠ 0 )  ∈ ℚ", "विरोधाभास से :  उल्टा मान लें  ⇒  असंभव बात"], "clearpin": 1},
+
+{"title": "एक मूल को अलग करते हैं", "sub": "√3 अकेला", "clear": 1, "say": "अभी दो मूल मिले हुए हैं, और यह कठिन है। तरकीब यह है कि उनमें से एक को अलग कर लें। हम तीन के वर्गमूल को एक ओर अकेला छोड़ते हैं। इसके लिए हम समता के दोनों पक्षों से दो का वर्गमूल घटाते हैं। मिलता है, तीन का वर्गमूल बराबर r घटा दो का वर्गमूल।", "L": [["hyp", "√2 + √3 = r"], ["sub", "दोनों पक्षों से  <span style='white-space:nowrap'>√2</span>  घटाते हैं"], ["res", "√3 = r − √2"]]},
+
+{"title": "वर्ग करते हैं", "sub": "√3 गायब हो जाता है", "clear": 1, "say": "हम दोनों पक्षों का वर्ग करते हैं। बाईं ओर, तीन के वर्गमूल का वर्ग तीन है। दाईं ओर, r घटा दो का वर्गमूल, इस पूरे का वर्ग है। उद्देश्य यह है कि तीन का वर्गमूल गायब हो जाए, और केवल एक मूल बचे, दो का वर्गमूल।", "L": [["hyp", "√3 = r − √2"], ["sub", "वर्ग करते हैं"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "वर्ग को खोलते हैं", "sub": "अंतर का वर्ग", "clear": 1, "say": "हम दाईं ओर के वर्ग को अंतर के वर्ग के सूत्र से खोलते हैं। a घटा b का वर्ग है, a का वर्ग, घटा दो a b, जोड़ b का वर्ग। यहाँ a, r है, और b, दो का वर्गमूल है। तो मिलता है, r का वर्ग, घटा दो r गुणा दो का वर्गमूल, जोड़ दो के वर्गमूल का वर्ग, जो दो है। इस तरह तीन बराबर है, r का वर्ग, घटा दो r गुणा दो का वर्गमूल, जोड़ दो।", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "सरल करते हैं", "sub": "2 घटाते हैं", "clear": 1, "say": "हम दोनों पक्षों से दो घटाते हैं। बाईं ओर, तीन घटा दो, एक है। दाईं ओर, वह दो गायब हो जाता है। मिलता है, एक बराबर r का वर्ग, घटा दो r गुणा दो का वर्गमूल।", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "दोनों पक्षों से  <span style='white-space:nowrap'>2</span>  घटाते हैं"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "मूल वाला पद अलग करते हैं", "sub": "2r√2 = r² − 1", "clear": 1, "say": "अब हम दो के वर्गमूल वाला पद अलग करते हैं। दोनों पक्षों में दो r गुणा दो का वर्गमूल जोड़ते हैं। मिलता है, एक जोड़ दो r गुणा दो का वर्गमूल, बराबर r का वर्ग। फिर दोनों पक्षों से एक घटाते हैं। मिलता है, दो r गुणा दो का वर्गमूल, बराबर r का वर्ग घटा एक।", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "दोनों पक्षों में  <span style='white-space:nowrap'>2r√2</span>  जोड़ते हैं"], ["sub", "1 + 2r√2 = r²"], ["sub", "दोनों पक्षों से  <span style='white-space:nowrap'>1</span>  घटाते हैं"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "जाँचते हैं कि r शून्य नहीं है", "sub": "ताकि भाग दे सकें", "clear": 1, "say": "हम दो के वर्गमूल को अकेला करना चाहते हैं, इसलिए दो r से भाग देंगे। पर ध्यान रहे, शून्य से भाग नहीं दिया जा सकता। जाँचते हैं कि r शून्य नहीं है। दो का वर्गमूल धनात्मक है। तीन का वर्गमूल भी धनात्मक है। उनका योग धनात्मक है। और वह योग r है। तो r शून्य से बड़ा है। खासकर, r शून्य नहीं है, और दो r भी शून्य नहीं है।", "L": [["warn", "<span style='white-space:nowrap'>2r</span>  से भाग देने के लिए चाहिए  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   और   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "√2 निकालते हैं", "sub": "2r से भाग देते हैं", "clear": 1, "say": "हम दोनों पक्षों को दो r से भाग देते हैं। बाईं ओर, दो r गुणा दो का वर्गमूल, बटा दो r, दो का वर्गमूल है। दाईं ओर, r का वर्ग घटा एक, पूरा बटा दो r। मिलता है, दो का वर्गमूल बराबर r का वर्ग घटा एक, पूरा बटा दो r। संख्याओं से जाँचते हैं। r लगभग तीन दशमलव एक चार छह तीन है। r का वर्ग लगभग नौ दशमलव आठ नौ नौ है। r का वर्ग घटा एक, बटा दो r, लगभग एक दशमलव चार एक चार है। यही दो का वर्गमूल है।", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "भाग देते हैं :   <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "दायाँ पक्ष परिमेय है", "sub": "तथ्य 2 और 3 से", "clear": 1, "say": "अब हम यह उपयोग करते हैं कि r परिमेय है। पहला, r का वर्ग, r गुणा r है, परिमेयों का गुणनफल, इसलिए परिमेय है। दूसरा, r का वर्ग घटा एक, परिमेयों का अंतर है, इसलिए परिमेय है। तीसरा, दो r परिमेयों का गुणनफल है, इसलिए परिमेय है, और शून्य नहीं है। और अंत में, r का वर्ग घटा एक, बटा दो r, परिमेयों का भागफल है, जिसका भाजक शून्य नहीं है। इसलिए वह परिमेय है। इसमें बाईं ओर के तथ्य दो और तीन काम आए।", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "विरोधाभास", "sub": "√2 परिमेय होता", "clear": 1, "say": "सारांश देखते हैं। हम इस पर पहुँचे कि दो का वर्गमूल एक परिमेय संख्या के बराबर है। यानी दो का वर्गमूल परिमेय है। पर यह तथ्य एक का विरोध करता है, जो कहता है कि दो का वर्गमूल अपरिमेय है। यह विरोधाभास है।", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>√2 ∉ ℚ</span>   से विरोध      ✗"]]},
+
+{"title": "निष्कर्ष", "sub": "√2 + √3 अपरिमेय है", "clear": 1, "say": "निष्कर्ष। दो का वर्गमूल जोड़ तीन का वर्गमूल, इसे परिमेय मानने से विरोधाभास मिलता है। इसलिए यह मान्यता गलत है। दो का वर्गमूल जोड़ तीन का वर्गमूल अपरिमेय है। तरीके पर ध्यान दें। हमने एक मूल को अलग किया, वर्ग किया, और तब केवल दो का वर्गमूल बचा, जो परिमेय संख्याओं से गुणा है। और हमने यह उपयोग किया कि दो का वर्गमूल अपरिमेय है।", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   से विरोधाभास मिलता है"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "तरीका :   एक मूल अलग करें ,  फिर वर्ग करें"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' प्लस ').replace(/⊙/g,' गुणा ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ फिर से चलाएँ'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ जारी रखें'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ रोकें';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ रोकें';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^hi/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/madhur|hemant|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 अपरिमेय है";$('sub').textContent="अभ्यास · वास्तविक संख्याएँ";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

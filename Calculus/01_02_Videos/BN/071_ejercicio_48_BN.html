@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 অমূলদ</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>মনে রাখুন</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ শুরু</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>গতি <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">রেকর্ডিং মোড (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"bn-BD",
+"meta":{"nivel": 2, "titulo": "√2 + √3 অমূলদ", "enunciado": "প্রমাণ করো যে দুইয়ের বর্গমূল ও তিনের বর্গমূলের যোগফল একটি অমূলদ সংখ্যা।", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 অমূলদ", "sub": "অনুশীলনী · বাস্তব সংখ্যা", "clear": 1, "say": "আমরা প্রমাণ করতে চাই যে দুইয়ের বর্গমূল যোগ তিনের বর্গমূল অমূলদ। অর্থাৎ, একে পূর্ণসংখ্যার ভগ্নাংশ হিসেবে লেখা যায় না। প্রথমে সংখ্যাগুলো দেখি। দুইয়ের বর্গমূল প্রায় এক দশমিক চার এক চার। তিনের বর্গমূল প্রায় এক দশমিক সাত তিন দুই। এদের যোগফল প্রায় তিন দশমিক এক চার ছয়। সংখ্যারেখায়, প্রথমে আমরা দুইয়ের বর্গমূল পরিমাণ এগোই, হলুদ রঙে, আর সেখান থেকে তিনের বর্গমূল পরিমাণ এগোই, নীল রঙে। আমরা যোগফলে পৌঁছাই। প্রশ্ন হলো, এই সংখ্যাটি কি একটি ভগ্নাংশ।", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  অমূলদ"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "যা মনে রাখতে হবে", "sub": "তিনটি তথ্য যা কাজে লাগবে", "clear": 1, "say": "একটি সতর্কতা। দুটি অমূলদ সংখ্যা যোগ করলে সবসময় অমূলদ পাওয়া যায় না। যেমন, দুইয়ের বর্গমূল যোগ ঋণাত্মক দুইয়ের বর্গমূল হলো শূন্য, যা মূলদ। তাই প্রতিটি পদ অমূলদ হওয়াই যথেষ্ট নয়। এই বিশেষ ক্ষেত্রটি প্রমাণ করতে হবে। আমরা তিনটি তথ্য ব্যবহার করব। প্রথমত, দুইয়ের বর্গমূল অমূলদ। দ্বিতীয়ত, দুটি মূলদের যোগফল, বিয়োগফল ও গুণফল মূলদ। যেমন, এক ভাগ দুই যোগ তিন ভাগ চার হলো পাঁচ ভাগ চার। আর তৃতীয়ত, দুটি মূলদের ভাগফল, হর শূন্য না হলে, মূলদ। এগুলো বাঁ দিকে লিখে রাখি।", "L": [["warn", "অমূলদ + অমূলদ  সবসময় অমূলদ নয়"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "তথ্য 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "তথ্য 2 :   মূলদের যোগফল , বিয়োগফল ,<br>গুণফল  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "তথ্য 3 :   মূলদের ভাগফল ( ভাজক ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "মূলদের যোগফল , বিয়োগফল , গুণফল  ∈ ℚ", "মূলদের ভাগফল ( ভাজক ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "ভাবনা: বিরোধ দিয়ে প্রমাণ", "sub": "ধরি যোগফল মূলদ", "clear": 1, "say": "ভাবনা হলো বিরোধ দিয়ে প্রমাণ। যা প্রমাণ করতে চাই, তার উল্টোটা ধরে নিই। ধরি, দুইয়ের বর্গমূল যোগ তিনের বর্গমূল মূলদ। সেই মূলদ সংখ্যাটির নাম দিই r। তাহলে দুইয়ের বর্গমূল যোগ তিনের বর্গমূল, r এর সমান। আর r মূলদ। আমরা একটি অসম্ভব কথায় পৌঁছাব।", "L": [["goal", "লক্ষ্য :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "ধরি :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "যেখানে   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "আমরা একটি অসম্ভব কথায় পৌঁছাব"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "মূলদের যোগফল , বিয়োগফল , গুণফল  ∈ ℚ", "মূলদের ভাগফল ( ভাজক ≠ 0 )  ∈ ℚ", "বিরোধ দিয়ে প্রমাণ :  উল্টোটা ধরি  ⇒  বিরোধ"], "clearpin": 1},
+
+{"title": "একটি মূল আলাদা করি", "sub": "√3 একা", "clear": 1, "say": "এখন দুটি মূল মিশে আছে, আর সেটা কঠিন। কৌশল হলো, একটিকে আলাদা করা। আমরা তিনের বর্গমূলকে এক পাশে একা রাখি। এর জন্য সমতার দুই পাশ থেকে দুইয়ের বর্গমূল বিয়োগ করি। পাই, তিনের বর্গমূল সমান r বিয়োগ দুইয়ের বর্গমূল।", "L": [["hyp", "√2 + √3 = r"], ["sub", "দুই পাশ থেকে  <span style='white-space:nowrap'>√2</span>  বিয়োগ করি"], ["res", "√3 = r − √2"]]},
+
+{"title": "বর্গ করি", "sub": "√3 চলে যায়", "clear": 1, "say": "আমরা দুই পাশের বর্গ করি। বাঁ দিকে, তিনের বর্গমূলের বর্গ হলো তিন। ডান দিকে থাকে, r বিয়োগ দুইয়ের বর্গমূল, এই পুরোটার বর্গ। উদ্দেশ্য হলো তিনের বর্গমূল যেন চলে যায়, আর শুধু একটি মূল থাকে, দুইয়ের বর্গমূল।", "L": [["hyp", "√3 = r − √2"], ["sub", "বর্গ করি"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "বর্গের বিস্তার", "sub": "বিয়োগফলের বর্গ", "clear": 1, "say": "ডান দিকের বর্গটি বিয়োগফলের বর্গের সূত্র দিয়ে বিস্তার করি। a বিয়োগ b এর বর্গ হলো, a এর বর্গ, বিয়োগ দুই a b, যোগ b এর বর্গ। এখানে a হলো r, আর b হলো দুইয়ের বর্গমূল। তাহলে পাই, r এর বর্গ, বিয়োগ দুই r গুণ দুইয়ের বর্গমূল, যোগ দুইয়ের বর্গমূলের বর্গ, যা দুই। তাই তিন সমান, r এর বর্গ, বিয়োগ দুই r গুণ দুইয়ের বর্গমূল, যোগ দুই।", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "সরল করি", "sub": "2 বিয়োগ করি", "clear": 1, "say": "দুই পাশ থেকে দুই বিয়োগ করি। বাঁ দিকে, তিন বিয়োগ দুই হলো এক। ডান দিকে, দুই চলে যায়। পাই, এক সমান r এর বর্গ, বিয়োগ দুই r গুণ দুইয়ের বর্গমূল।", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "দুই পাশ থেকে  <span style='white-space:nowrap'>2</span>  বিয়োগ করি"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "মূলওয়ালা পদটি আলাদা করি", "sub": "2r√2 = r² − 1", "clear": 1, "say": "এবার দুইয়ের বর্গমূলওয়ালা পদটি আলাদা করি। দুই পাশে দুই r গুণ দুইয়ের বর্গমূল যোগ করি। পাই, এক যোগ দুই r গুণ দুইয়ের বর্গমূল, সমান r এর বর্গ। তারপর দুই পাশ থেকে এক বিয়োগ করি। পাই, দুই r গুণ দুইয়ের বর্গমূল, সমান r এর বর্গ বিয়োগ এক।", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "দুই পাশে  <span style='white-space:nowrap'>2r√2</span>  যোগ করি"], ["sub", "1 + 2r√2 = r²"], ["sub", "দুই পাশ থেকে  <span style='white-space:nowrap'>1</span>  বিয়োগ করি"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "দেখি r শূন্য নয়", "sub": "যাতে ভাগ করা যায়", "clear": 1, "say": "আমরা দুইয়ের বর্গমূলকে একা রাখতে চাই, তাই দুই r দিয়ে ভাগ করব। কিন্তু সাবধান, শূন্য দিয়ে ভাগ করা যায় না। দেখি যে r শূন্য নয়। দুইয়ের বর্গমূল ধনাত্মক। তিনের বর্গমূলও ধনাত্মক। এদের যোগফল ধনাত্মক। আর সেই যোগফল হলো r। তাহলে r শূন্যের চেয়ে বড়। বিশেষ করে, r শূন্য নয়, আর দুই r ও শূন্য নয়।", "L": [["warn", "<span style='white-space:nowrap'>2r</span>  দিয়ে ভাগ করতে দরকার  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   আর   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "√2 বের করি", "sub": "2r দিয়ে ভাগ করি", "clear": 1, "say": "দুই পাশকে দুই r দিয়ে ভাগ করি। বাঁ দিকে, দুই r গুণ দুইয়ের বর্গমূল, ভাগ দুই r, হলো দুইয়ের বর্গমূল। ডান দিকে, r এর বর্গ বিয়োগ এক, পুরোটা ভাগ দুই r। পাই, দুইয়ের বর্গমূল সমান, r এর বর্গ বিয়োগ এক, পুরোটা ভাগ দুই r। সংখ্যা দিয়ে মিলিয়ে দেখি। r প্রায় তিন দশমিক এক চার ছয় তিন। r এর বর্গ প্রায় নয় দশমিক আট নয় নয়। r এর বর্গ বিয়োগ এক, ভাগ দুই r, প্রায় এক দশমিক চার এক চার। এটাই দুইয়ের বর্গমূল।", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "ভাগ করি :   <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "ডান পাশ মূলদ", "sub": "তথ্য 2 ও 3 ব্যবহার করি", "clear": 1, "say": "এবার ব্যবহার করি যে r মূলদ। প্রথমত, r এর বর্গ হলো r গুণ r, মূলদের গুণফল, তাই মূলদ। দ্বিতীয়ত, r এর বর্গ বিয়োগ এক হলো মূলদের বিয়োগফল, তাই মূলদ। তৃতীয়ত, দুই r হলো মূলদের গুণফল, তাই মূলদ, আর এটি শূন্য নয়। আর শেষে, r এর বর্গ বিয়োগ এক, ভাগ দুই r, হলো মূলদের ভাগফল, যার ভাজক শূন্য নয়। তাই এটি মূলদ। এখানে বাঁ দিকের তথ্য দুই ও তিন কাজে লেগেছে।", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "বিরোধ", "sub": "√2 মূলদ হতো", "clear": 1, "say": "সংক্ষেপে বলি। আমরা পেয়েছি যে দুইয়ের বর্গমূল একটি মূলদ সংখ্যার সমান। অর্থাৎ, দুইয়ের বর্গমূল মূলদ। কিন্তু এটা তথ্য একের বিরোধী, যা বলে যে দুইয়ের বর্গমূল অমূলদ। এটা বিরোধ।", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "<span style='white-space:nowrap'>√2 ∉ ℚ</span>   এর বিরোধী      ✗"]]},
+
+{"title": "উপসংহার", "sub": "√2 + √3 অমূলদ", "clear": 1, "say": "উপসংহার। দুইয়ের বর্গমূল যোগ তিনের বর্গমূলকে মূলদ ধরলে বিরোধ আসে। তাই এই ধারণা ভুল। দুইয়ের বর্গমূল যোগ তিনের বর্গমূল অমূলদ। পদ্ধতিটি লক্ষ করো। আমরা একটি মূল আলাদা করেছি, বর্গ করেছি, আর তখন শুধু দুইয়ের বর্গমূল থেকে গেছে, মূলদ সংখ্যা দিয়ে গুণ করা। আর আমরা ব্যবহার করেছি যে দুইয়ের বর্গমূল অমূলদ।", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   থেকে বিরোধ আসে"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "পদ্ধতি :   একটি মূল আলাদা করা ,  তারপর বর্গ করা"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' প্লাস ').replace(/⊙/g,' গুণ ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ আবার চালান'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ চালিয়ে যান'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ বিরতি';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ বিরতি';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^bn/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/pradeep|bashkar|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 অমূলদ";$('sub').textContent="অনুশীলনী · বাস্তব সংখ্যা";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>

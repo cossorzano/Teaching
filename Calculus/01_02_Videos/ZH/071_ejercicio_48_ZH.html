@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>√2 + √3 是无理数</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "√2 + √3 是无理数", "enunciado": "证明：二的平方根与三的平方根之和是无理数。", "tesis": "<span dir='ltr'>√2 + √3 ∉ ℚ</span>", "datos": ["<span dir='ltr'>√2 ∉ ℚ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"},
+"steps":[
+{"title": "√2 + √3 是无理数", "sub": "练习 · 实数", "clear": 1, "say": "我们要证明根号二加根号三是无理数。也就是说，它不能写成整数的分数。先看数值。根号二约等于一点四一四。根号三约等于一点七三二。它们的和约等于三点一四六。在数轴上，我们先前进根号二，用黄色表示，再从那里前进根号三，用蓝色表示。就到了它们的和。我们要问，这个数是不是一个分数。", "L": [["goal", "<span style='white-space:nowrap'>√2 + √3</span>  是无理数"], ["sub", "√2 ≈ 1.414"], ["sub", "√3 ≈ 1.732"], ["sub", "√2 + √3 ≈ 3.146"], ["txt", "<svg dir='ltr' viewBox='0 0 620 220' width='100%' style='max-width:520px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='100' x2='590' y2='100' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='94' x2='60' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='185' y1='94' x2='185' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='185.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='310' y1='94' x2='310' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='435' y1='94' x2='435' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='435.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='560' y1='94' x2='560' y2='106' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='126' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><line x1='60' y1='158' x2='236.77625' y2='158' stroke='#ffd166' stroke-width='6'/><line x1='236.77625' y1='184' x2='453.28249999999997' y2='184' stroke='#7cc4ff' stroke-width='6'/><text x='148.4' y='146' fill='#ffd166' font-size='22' text-anchor='middle'>√2</text><text x='345.0' y='172' fill='#7cc4ff' font-size='22' text-anchor='middle'>√3</text><circle cx='236.77625' cy='100' r='7' fill='#ffd166'/><text x='228.8' y='76' fill='#ffd166' font-size='24' text-anchor='end'>√2</text><circle cx='276.50625' cy='100' r='7' fill='#7cc4ff'/><text x='284.5' y='76' fill='#7cc4ff' font-size='24' text-anchor='start'>√3</text><circle cx='453.28249999999997' cy='100' r='7' fill='#7be0a0'/><text x='453.3' y='76' fill='#7be0a0' font-size='24' text-anchor='middle'>√2 + √3</text></svg>"]]},
+
+{"title": "需要注意什么", "sub": "我们要用的三个事实", "clear": 1, "say": "有一点要注意。两个无理数相加，不一定得到无理数。比如，根号二加上负根号二等于零，而零是有理数。所以，只知道每一项是无理数是不够的。我们必须证明这个具体的情形。我们要用三个事实。第一，根号二是无理数。第二，两个有理数的和、差、积都是有理数。比如，二分之一加四分之三等于四分之五。第三，两个有理数的商，只要分母不为零，也是有理数。我们把它们记在左边。", "L": [["warn", "无理数 + 无理数  不一定是无理数"], ["sub", "√2 + ( −√2 ) = 0 ∈ ℚ"], ["hyp", "事实 1 :   <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["hyp", "事实 2 :   有理数的和 , 差 , 积  ∈ ℚ"], ["sub", "1/2 + 3/4 = 5/4 ∈ ℚ"], ["hyp", "事实 3 :   有理数的商 ( 除数 ≠ 0 )  ∈ ℚ"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "有理数的和 , 差 , 积  ∈ ℚ", "有理数的商 ( 除数 ≠ 0 )  ∈ ℚ"], "clearpin": 1},
+
+{"title": "思路：反证法", "sub": "假设这个和是有理数", "clear": 1, "say": "思路是反证法。我们假设与要证的结论相反。假设根号二加根号三是有理数。我们把这个有理数叫做 r。那么根号二加根号三等于 r。而 r 是有理数。我们将得到一个不可能的结果。", "L": [["goal", "目标 :   <span style='white-space:nowrap'>√2 + √3 ∉ ℚ</span>"], ["hyp", "假设 :   <span style='white-space:nowrap'>√2 + √3 = r</span>"], ["hyp", "其中   <span style='white-space:nowrap'>r ∈ ℚ</span>"], ["goal", "我们会得到不可能的结果"]], "pin": ["<span style='white-space:nowrap'>√2 ∉ ℚ</span>", "有理数的和 , 差 , 积  ∈ ℚ", "有理数的商 ( 除数 ≠ 0 )  ∈ ℚ", "反证法 :  假设相反的结论  ⇒  矛盾"], "clearpin": 1},
+
+{"title": "分离一个根式", "sub": "√3 单独在一边", "clear": 1, "say": "现在有两个根式混在一起，这很难处理。诀窍是把其中一个分离出来。我们让根号三单独留在一边。为此，在等式两边同时减去根号二。得到根号三等于 r 减根号二。", "L": [["hyp", "√2 + √3 = r"], ["sub", "两边减去  <span style='white-space:nowrap'>√2</span>"], ["res", "√3 = r − √2"]]},
+
+{"title": "两边平方", "sub": "√3 消失了", "clear": 1, "say": "我们把两边平方。左边，根号三的平方是三。右边，是 r 减根号二的差的平方。目的是让根号三消失，只剩下一个根式，就是根号二。", "L": [["hyp", "√3 = r − √2"], ["sub", "两边平方"], ["sub", "( √3 )² = 3"], ["res", "3 = ( r − √2 )²"]]},
+
+{"title": "展开平方", "sub": "差的平方公式", "clear": 1, "say": "我们用公式展开右边的平方。a 减 b 的差的平方，等于 a 的平方，减去二 a b，加上 b 的平方。这里 a 是 r，b 是根号二。于是我们有 r 的平方，减去二 r 乘以根号二，再加上根号二的平方，也就是二。所以三等于 r 的平方，减去二 r 乘以根号二，加二。", "L": [["sub", "( a − b )² = a² − 2ab + b²"], ["sub", "a = r ,    b = √2 ,    b² = 2"], ["sub", "( r − √2 )² = r² − 2r√2 + 2"], ["res", "3 = r² − 2r√2 + 2"]]},
+
+{"title": "化简", "sub": "减去 2", "clear": 1, "say": "两边减去二。左边，三减二等于一。右边，那个二消失了。得到一等于 r 的平方，减去二 r 乘以根号二。", "L": [["hyp", "3 = r² − 2r√2 + 2"], ["sub", "两边减去  <span style='white-space:nowrap'>2</span>"], ["res", "1 = r² − 2r√2"]]},
+
+{"title": "解出含根号的项", "sub": "2r√2 = r² − 1", "clear": 1, "say": "现在我们解出含根号二的项。两边加上二 r 乘以根号二。得到一加上二 r 乘以根号二，等于 r 的平方。然后两边减去一。得到二 r 乘以根号二，等于 r 的平方减一。", "L": [["hyp", "1 = r² − 2r√2"], ["sub", "两边加上  <span style='white-space:nowrap'>2r√2</span>"], ["sub", "1 + 2r√2 = r²"], ["sub", "两边减去  <span style='white-space:nowrap'>1</span>"], ["res", "2r√2 = r² − 1"]]},
+
+{"title": "检查 r 不等于零", "sub": "这样才能相除", "clear": 1, "say": "我们想让根号二单独留下，所以要除以二 r。但是要小心，不能除以零。我们来检查 r 不等于零。根号二是正数。根号三也是正数。它们的和是正数。而这个和就是 r。所以 r 大于零。特别地，r 不等于零，二 r 也不等于零。", "L": [["warn", "要除以  <span style='white-space:nowrap'>2r</span>  需要  <span style='white-space:nowrap'>r ≠ 0</span>"], ["sub", "√2 > 0"], ["sub", "√3 > 0"], ["sub", "r = √2 + √3 > 0"], ["res", "<span style='white-space:nowrap'>r ≠ 0</span>   且   <span style='white-space:nowrap'>2r ≠ 0</span>"]]},
+
+{"title": "解出 √2", "sub": "除以 2r", "clear": 1, "say": "两边除以二 r。左边，二 r 乘以根号二，除以二 r，就是根号二。右边，是 r 的平方减一的差，除以二 r。得到根号二等于 r 的平方减一的差，除以二 r。我们用数值检验。r 约等于三点一四六三。r 的平方约等于九点八九九。r 的平方减一，再除以二 r，约等于一点四一四。这正是根号二。", "L": [["hyp", "2r√2 = r² − 1"], ["sub", "两边除以  <span style='white-space:nowrap'>2r ≠ 0</span>"], ["res", "√2 = ( r² − 1 ) / ( 2r )"], ["sub", "r ≈ 3.1463"], ["sub", "r² ≈ 9.899"], ["sub", "( r² − 1 ) / ( 2r ) ≈ 1.414"]]},
+
+{"title": "右边是有理数", "sub": "用事实二和事实三", "clear": 1, "say": "现在我们用 r 是有理数这一点。第一，r 的平方是 r 乘以 r，是有理数的积，所以是有理数。第二，r 的平方减一是有理数的差，所以是有理数。第三，二 r 是有理数的积，所以是有理数，而且不等于零。最后，r 的平方减一的差除以二 r，是有理数的商，除数不为零。所以它是有理数。这里用到了左边的事实二和事实三。", "L": [["sub", "r ∈ ℚ   ⇒   r² = r · r ∈ ℚ"], ["sub", "r² − 1 ∈ ℚ"], ["sub", "2r ∈ ℚ ,    2r ≠ 0"], ["res", "( r² − 1 ) / ( 2r ) ∈ ℚ"]]},
+
+{"title": "矛盾", "sub": "√2 会是有理数", "clear": 1, "say": "我们总结一下。我们得到，根号二等于一个有理数。也就是说，根号二是有理数。但这与事实一矛盾，因为事实一说根号二是无理数。这就是矛盾。", "L": [["sub", "√2 = ( r² − 1 ) / ( 2r )  ∈ ℚ"], ["res", "√2 ∈ ℚ"], ["bad", "与   <span style='white-space:nowrap'>√2 ∉ ℚ</span>   矛盾      ✗"]]},
+
+{"title": "结论", "sub": "√2 + √3 是无理数", "clear": 1, "say": "结论。假设根号二加根号三是有理数，会导致矛盾。所以这个假设是错的。根号二加根号三是无理数。注意这里的方法。我们分离一个根式，再平方，这样就只剩下根号二，它乘以有理数。然后我们用到了根号二是无理数。", "L": [["res", "<span style='white-space:nowrap'>√2 + √3 ∈ ℚ</span>   导致矛盾"], ["res", "√2 + √3 ∉ ℚ"], ["sub", "方法 :   分离一个根式 ,  再平方"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="√2 + √3 是无理数";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
