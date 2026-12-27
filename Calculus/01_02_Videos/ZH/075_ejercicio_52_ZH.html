@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一个数列的下确界与上确界</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "一个数列的下确界与上确界", "enunciado": "计算一个由自然数定义的集合的下确界和上确界，并判断它们是否属于这个集合。", "tesis": "<span dir='ltr'>inf A = 0 ,   sup A = 1</span>", "datos": ["<span dir='ltr'>A = { 1/2 ± n / ( 2n + 1 ) :  n ≥ 1 }</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 230' width='100%' style='max-width:580px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='110' x2='580' y2='110' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='102' x2='60' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='150' fill='#ff9f80' font-size='24' text-anchor='middle'>0</text><line x1='310.0' y1='102' x2='310.0' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='150' fill='#9fb3aa' font-size='24' text-anchor='middle'>1/2</text><line x1='560' y1='102' x2='560' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='150' fill='#ff9f80' font-size='24' text-anchor='middle'>1</text><circle cx='143.33333333333331' cy='110' r='7' fill='#7cc4ff'/><circle cx='476.6666666666667' cy='110' r='7' fill='#ffd166'/><text x='143.3' y='78' fill='#7cc4ff' font-size='19' text-anchor='middle'>1/6</text><text x='476.7' y='78' fill='#ffd166' font-size='19' text-anchor='middle'>5/6</text><circle cx='110.0' cy='110' r='7' fill='#7cc4ff'/><circle cx='510.0' cy='110' r='7' fill='#ffd166'/><text x='110.0' y='138' fill='#7cc4ff' font-size='19' text-anchor='middle'>1/10</text><text x='510.0' y='138' fill='#ffd166' font-size='19' text-anchor='middle'>9/10</text><circle cx='95.71428571428572' cy='110' r='7' fill='#7cc4ff'/><circle cx='524.2857142857142' cy='110' r='7' fill='#ffd166'/><circle cx='87.77777777777777' cy='110' r='7' fill='#7cc4ff'/><circle cx='532.2222222222222' cy='110' r='7' fill='#ffd166'/><circle cx='82.72727272727272' cy='110' r='7' fill='#7cc4ff'/><circle cx='537.2727272727273' cy='110' r='7' fill='#ffd166'/><circle cx='79.23076923076923' cy='110' r='7' fill='#7cc4ff'/><circle cx='540.7692307692307' cy='110' r='7' fill='#ffd166'/><circle cx='76.66666666666667' cy='110' r='7' fill='#7cc4ff'/><circle cx='543.3333333333333' cy='110' r='7' fill='#ffd166'/><circle cx='74.70588235294117' cy='110' r='7' fill='#7cc4ff'/><circle cx='545.2941176470588' cy='110' r='7' fill='#ffd166'/><circle cx='73.15789473684211' cy='110' r='7' fill='#7cc4ff'/><circle cx='546.8421052631579' cy='110' r='7' fill='#ffd166'/><circle cx='60' cy='110' r='8' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><circle cx='560' cy='110' r='8' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><text x='60.0' y='190' fill='#ff9f80' font-size='22' text-anchor='middle'>inf</text><text x='560.0' y='190' fill='#ff9f80' font-size='22' text-anchor='middle'>sup</text><text x='190.0' y='50' fill='#7cc4ff' font-size='22' text-anchor='middle'>● A⁻</text><text x='430.0' y='50' fill='#ffd166' font-size='22' text-anchor='middle'>● A⁺</text><text x='310.0' y='50' fill='#9fb3aa' font-size='18' text-anchor='middle'>对称</text></svg>"},
+"steps":[
+{"title": "一个数列的下确界与上确界", "sub": "练习 · 实数", "clear": 1, "say": "我们有集合 A。它的元素是二分之一加上二 n 加一分之 n，以及二分之一减去二 n 加一分之 n，其中 n 是大于或等于一的自然数。加减号表示每个 n 给出两个数。一个用加号，一个用减号。我们要计算 A 的下确界和上确界。", "L": [["hyp", "A = { 1/2 ± n / ( 2n + 1 ) :    n ∈ ℕ ,   n ≥ 1 }"], ["sub", "每个  <span style='white-space:nowrap'>n</span>  给出两个数：<br><span style='white-space:nowrap'>1/2 + n/(2n+1)</span>    和    <span style='white-space:nowrap'>1/2 − n/(2n+1)</span>"], ["goal", "计算   <span style='white-space:nowrap'>inf A</span>   和   <span style='white-space:nowrap'>sup A</span>"]]},
+
+{"title": "前几个元素", "sub": "计算 n = 1 , 2 , 3 , 4", "clear": 1, "say": "先计算前几个元素。当 n 等于一时，二 n 加一分之 n 是三分之一。二分之一加三分之一是六分之五。二分之一减三分之一是六分之一。当 n 等于二时，它是五分之二。二分之一加五分之二是十分之九。二分之一减五分之二是十分之一。当 n 等于三时，它是七分之三。得到十四分之十三和十四分之一。当 n 等于四时，它是九分之四。得到十八分之十七和十八分之一。上面的数趋近于一。下面的数趋近于零。", "L": [["sub", "n = 1 :   1/2 ± 1/3   →   5/6 ,   1/6"], ["sub", "n = 2 :   1/2 ± 2/5   →   9/10 ,   1/10"], ["sub", "n = 3 :   1/2 ± 3/7   →   13/14 ,   1/14"], ["sub", "n = 4 :   1/2 ± 4/9   →   17/18 ,   1/18"], ["res", "上面的趋近于 <span style='white-space:nowrap'>1</span> ，<br>下面的趋近于 <span style='white-space:nowrap'>0</span>"]]},
+
+{"title": "画出这些元素", "sub": "聚集在 0 和 1 附近", "clear": 1, "say": "把它们画在数轴上。蓝色是用减号得到的数。它们是六分之一、十分之一、十四分之一，等等，趋近于零。黄色是用加号得到的数。它们是六分之五、十分之九、十四分之十三，趋近于一。这两组数关于二分之一对称。我们猜想下确界是零，上确界是一。注意，零和一都不是 A 的元素。这需要证明。", "L": [["goal", "猜想：   <span style='white-space:nowrap'>inf A = 0</span> ，      <span style='white-space:nowrap'>sup A = 1</span>"], ["sub", "0 ∉ A ,      1 ∉ A"], ["txt", "<svg dir='ltr' viewBox='0 0 620 230' width='100%' style='max-width:580px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='110' x2='580' y2='110' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='102' x2='60' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='150' fill='#ff9f80' font-size='24' text-anchor='middle'>0</text><line x1='310.0' y1='102' x2='310.0' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='310.0' y='150' fill='#9fb3aa' font-size='24' text-anchor='middle'>1/2</text><line x1='560' y1='102' x2='560' y2='118' stroke='#9fb3aa' stroke-width='2'/><text x='560.0' y='150' fill='#ff9f80' font-size='24' text-anchor='middle'>1</text><circle cx='143.33333333333331' cy='110' r='7' fill='#7cc4ff'/><circle cx='476.6666666666667' cy='110' r='7' fill='#ffd166'/><text x='143.3' y='78' fill='#7cc4ff' font-size='19' text-anchor='middle'>1/6</text><text x='476.7' y='78' fill='#ffd166' font-size='19' text-anchor='middle'>5/6</text><circle cx='110.0' cy='110' r='7' fill='#7cc4ff'/><circle cx='510.0' cy='110' r='7' fill='#ffd166'/><text x='110.0' y='138' fill='#7cc4ff' font-size='19' text-anchor='middle'>1/10</text><text x='510.0' y='138' fill='#ffd166' font-size='19' text-anchor='middle'>9/10</text><circle cx='95.71428571428572' cy='110' r='7' fill='#7cc4ff'/><circle cx='524.2857142857142' cy='110' r='7' fill='#ffd166'/><circle cx='87.77777777777777' cy='110' r='7' fill='#7cc4ff'/><circle cx='532.2222222222222' cy='110' r='7' fill='#ffd166'/><circle cx='82.72727272727272' cy='110' r='7' fill='#7cc4ff'/><circle cx='537.2727272727273' cy='110' r='7' fill='#ffd166'/><circle cx='79.23076923076923' cy='110' r='7' fill='#7cc4ff'/><circle cx='540.7692307692307' cy='110' r='7' fill='#ffd166'/><circle cx='76.66666666666667' cy='110' r='7' fill='#7cc4ff'/><circle cx='543.3333333333333' cy='110' r='7' fill='#ffd166'/><circle cx='74.70588235294117' cy='110' r='7' fill='#7cc4ff'/><circle cx='545.2941176470588' cy='110' r='7' fill='#ffd166'/><circle cx='73.15789473684211' cy='110' r='7' fill='#7cc4ff'/><circle cx='546.8421052631579' cy='110' r='7' fill='#ffd166'/><circle cx='60' cy='110' r='8' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><circle cx='560' cy='110' r='8' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><text x='60.0' y='190' fill='#ff9f80' font-size='22' text-anchor='middle'>inf</text><text x='560.0' y='190' fill='#ff9f80' font-size='22' text-anchor='middle'>sup</text><text x='190.0' y='50' fill='#7cc4ff' font-size='22' text-anchor='middle'>● A⁻</text><text x='430.0' y='50' fill='#ffd166' font-size='22' text-anchor='middle'>● A⁺</text><text x='310.0' y='50' fill='#9fb3aa' font-size='18' text-anchor='middle'>对称</text></svg>"]]},
+
+{"title": "分成两个集合", "sub": "A = A⁺ ∪ A⁻", "clear": 1, "say": "把 A 分成两个集合。A 加包含用加号得到的数。A 减包含用减号得到的数。A 是这两个集合的并集。这样可以分别研究每一个。我们在左边写下下确界和上确界的定义，以及阿基米德性质。", "L": [["hyp", "A⁺ = { 1/2 + n/(2n+1) :   n ≥ 1 }"], ["hyp", "A⁻ = { 1/2 − n/(2n+1) :   n ≥ 1 }"], ["res", "A = A⁺ ∪ A⁻"]], "pin": ["<span style='white-space:nowrap'>S</span> 的下界：   对每个  <span style='white-space:nowrap'>x ∈ S</span>  有   <span style='white-space:nowrap'>l ≤ x</span>", "<span style='white-space:nowrap'>inf S = l</span>   ⇔   <span style='white-space:nowrap'>( i ) l</span>  是下界     <span style='white-space:nowrap'>( ii ) ∀ ε &gt; 0  ∃ x ∈ S :  x &lt; l + ε</span>", "<span style='white-space:nowrap'>S</span> 的上界：   对每个  <span style='white-space:nowrap'>x ∈ S</span>  有   <span style='white-space:nowrap'>u ≥ x</span>", "<span style='white-space:nowrap'>sup S = u</span>   ⇔   <span style='white-space:nowrap'>( i ) u</span>  是上界     <span style='white-space:nowrap'>( ii ) ∀ ε &gt; 0  ∃ x ∈ S :  x &gt; u − ε</span>", "阿基米德：   <span style='white-space:nowrap'>∀ ε &gt; 0  ∃ n ∈ ℕ :   n &gt; 1 / ε</span>"], "clearpin": 1},
+
+{"title": "化简 A⁻", "sub": "通分", "clear": 1, "say": "化简 A 减的元素。把二分之一写成分母为二乘以二 n 加一的分数。二分之一等于二乘以二 n 加一分之二 n 加一。二 n 加一分之 n 等于二乘以二 n 加一分之二 n。相减。得到二乘以二 n 加一分之，二 n 加一减二 n。分子是一。所以二分之一减二 n 加一分之 n，等于二乘以二 n 加一分之一。用 n 等于一检验。二乘三分之一是六分之一。吻合。", "L": [["sub", "1/2 = ( 2n + 1 ) / ( 2( 2n + 1 ) )"], ["sub", "n/( 2n + 1 ) = 2n / ( 2( 2n + 1 ) )"], ["sub", "相减：   <span style='white-space:nowrap'>( 2n + 1 − 2n ) / ( 2( 2n + 1 ) )</span>"], ["res", "1/2 − n/( 2n + 1 ) = 1 / ( 2( 2n + 1 ) )"], ["sub", "n = 1 :   1 / ( 2 · 3 ) = 1/6      ✓"]]},
+
+{"title": "化简 A⁺", "sub": "等于一减去一个小数", "clear": 1, "say": "对 A 加做同样的事。用同一个公分母相加。得到二乘以二 n 加一分之，二 n 加一加二 n。分子是四 n 加一。这是分母减一，因为二乘以二 n 加一等于四 n 加二。所以这个商等于一减去二乘以二 n 加一分之一。用 n 等于一检验。一减六分之一是六分之五。吻合。", "L": [["sub", "相加：   <span style='white-space:nowrap'>( 2n + 1 + 2n ) / ( 2( 2n + 1 ) )</span><br><span style='white-space:nowrap'>= ( 4n + 1 ) / ( 4n + 2 )</span>"], ["sub", "4n + 1 = ( 4n + 2 ) − 1"], ["res", "1/2 + n/( 2n + 1 ) = 1 − 1 / ( 2( 2n + 1 ) )"], ["sub", "n = 1 :   1 − 1/6 = 5/6      ✓"]]},
+
+{"title": "改写 A", "sub": "一切取决于 dₙ = 1 / ( 4n + 2 )", "clear": 1, "say": "总结一下。所有元素都取决于同一个数，四 n 加二分之一。我们把它叫做 d n。它是正的，并且随着 n 增大越来越小。所以 A 减是由数 d n 组成的集合。A 加是由数一减 d n 组成的集合。因此这两个集合关于二分之一对称。d n 属于 A 减，当且仅当一减 d n 属于 A 加。现在一切都取决于 d n。", "L": [["hyp", "d<sub>n</sub> = 1 / ( 4n + 2 )      ( n ≥ 1 )"], ["sub", "<span style='white-space:nowrap'>d<sub>n</sub> &gt; 0</span> ，    越来越小"], ["res", "A⁻ = { d<sub>n</sub> :   n ≥ 1 }"], ["res", "A⁺ = { 1 − d<sub>n</sub> :   n ≥ 1 }"], ["sub", "对称：   <span style='white-space:nowrap'>d<sub>n</sub> ∈ A⁻   ⇔   1 − d<sub>n</sub> ∈ A⁺</span>"]]},
+
+{"title": "下界", "sub": "对 A 中每个 x 有 0 ≤ x", "clear": 1, "say": "先看界。下界。A 减的元素是数 d n，它们是正的，所以大于零。A 加的元素是一减 d n。因为 d n 最多是六分之一，所以一减 d n 至少是六分之五，也是正的。所以零是 A 的下界。", "L": [["sub", "x ∈ A⁻ :   x = d<sub>n</sub> > 0"], ["sub", "x ∈ A⁺ :   x = 1 − d<sub>n</sub> ≥ 1 − 1/6 = 5/6 > 0"], ["res", "对每个  <span style='white-space:nowrap'>x ∈ A</span>  有   <span style='white-space:nowrap'>x &gt; 0</span>"], ["res", "<span style='white-space:nowrap'>0</span>  是  <span style='white-space:nowrap'>A</span>  的下界      <span style='white-space:nowrap'>( i )</span>"]]},
+
+{"title": "上界", "sub": "对 A 中每个 x 有 x ≤ 1", "clear": 1, "say": "上界。A 加的元素是一减 d n。因为 d n 是正的，所以一减 d n 小于一。A 减的元素是 d n，它最多是六分之一，所以小于一。所以一是 A 的上界。", "L": [["sub", "x ∈ A⁺ :   x = 1 − d<sub>n</sub> < 1      ( d<sub>n</sub> > 0 )"], ["sub", "x ∈ A⁻ :   x = d<sub>n</sub> ≤ 1/6 < 1"], ["res", "对每个  <span style='white-space:nowrap'>x ∈ A</span>  有   <span style='white-space:nowrap'>x &lt; 1</span>"], ["res", "<span style='white-space:nowrap'>1</span>  是  <span style='white-space:nowrap'>A</span>  的上界      <span style='white-space:nowrap'>( i )</span>"]]},
+
+{"title": "下确界：一个例子", "sub": "找一个小于 ε 的元素", "clear": 1, "say": "现在看下确界。还差条件二。对每个正的艾普西隆，要找 A 的一个元素小于艾普西隆。我们找 n，使 d n 小于艾普西隆。试一个例子。设艾普西隆等于零点零一。我们要 d n 小于零点零一。因为 d n 是四 n 加二分之一，这等价于四 n 加二大于一百。当 n 等于二十五时，四 n 加二是一百零二。所以 d 二十五是一百零二分之一，大约是零点零零九八，小于零点零一。", "L": [["goal", "给定  <span style='white-space:nowrap'>ε &gt; 0</span> ，   找   <span style='white-space:nowrap'>x ∈ A</span>   使   <span style='white-space:nowrap'>x &lt; ε</span>"], ["sub", "找  <span style='white-space:nowrap'>n</span>  使   <span style='white-space:nowrap'>d<sub>n</sub> &lt; ε</span>"], ["sub", "例子：   <span style='white-space:nowrap'>ε = 0.01</span>"], ["sub", "d<sub>n</sub> < 0.01   ⇔   4n + 2 > 100"], ["res", "n = 25 :   d<sub>25</sub> = 1 / 102 ≈ 0.0098 < 0.01      ✓"]]},
+
+{"title": "下确界：一般情形", "sub": "用阿基米德性质", "clear": 1, "say": "现在看一般情形。给定正的艾普西隆，根据阿基米德性质，存在自然数 n，使 n 大于艾普西隆分之一。那么 n 分之一小于艾普西隆。而四 n 加二大于 n。所以 d n，也就是四 n 加二分之一，小于 n 分之一。合起来，d n 小于艾普西隆。而 d n 是 A 减的元素，所以也是 A 的元素。", "L": [["sub", "阿基米德：   存在  <span style='white-space:nowrap'>n ≥ 1</span>  使   <span style='white-space:nowrap'>n &gt; 1/ε</span>"], ["sub", "于是   <span style='white-space:nowrap'>1/n &lt; ε</span>"], ["sub", "4n + 2 > n   ⇒   d<sub>n</sub> = 1/( 4n + 2 ) < 1/n"], ["res", "d<sub>n</sub> < 1/n < ε"], ["res", "<span style='white-space:nowrap'>d<sub>n</sub> ∈ A⁻ ⊆ A</span>      且      <span style='white-space:nowrap'>d<sub>n</sub> &lt; ε</span>      <span style='white-space:nowrap'>( ii )</span>"]]},
+
+{"title": "下确界的结论", "sub": "inf A = 0", "clear": 1, "say": "下确界的结论。零是 A 的下界。并且对每个正的艾普西隆，存在 A 的元素小于艾普西隆。根据刻画，A 的下确界是零。又因为 A 的所有元素都是正的，零不属于 A。所以 A 没有最小值。", "L": [["res", "<span style='white-space:nowrap'>( i )</span>   <span style='white-space:nowrap'>0</span>  是下界      ✓"], ["res", "( ii )   ∀ ε   ∃ x ∈ A :   x < ε      ✓"], ["res", "inf A = 0"], ["sub", "<span style='white-space:nowrap'>0 ∉ A</span>   ⇒   <span style='white-space:nowrap'>A</span>  没有最小值"]]},
+
+{"title": "上确界", "sub": "n 很大时同样的条件", "clear": 1, "say": "现在看上确界。还差条件二。对每个正的艾普西隆，要找 A 的一个元素大于一减艾普西隆。A 加的元素是一减 d n。一减 d n 大于一减艾普西隆，恰好当 d n 小于艾普西隆时成立。这和前面的条件一样。同一个 n 就行。用前面的例子，艾普西隆是零点零一，n 等于二十五，元素是一减 d 二十五，也就是一百零二分之一百零一。它大约是零点九九零二，大于零点九九。", "L": [["goal", "给定  <span style='white-space:nowrap'>ε &gt; 0</span> ，   找   <span style='white-space:nowrap'>x ∈ A</span>   使   <span style='white-space:nowrap'>x &gt; 1 − ε</span>"], ["sub", "x = 1 − d<sub>n</sub> > 1 − ε   ⇔   d<sub>n</sub> < ε"], ["sub", "同样的条件 ，   同一个  <span style='white-space:nowrap'>n</span>  就行"], ["res", "1 − d<sub>n</sub> ∈ A⁺ ⊆ A      ( ii )"], ["sub", "例子：   <span style='white-space:nowrap'>ε = 0.01 ,  n = 25</span> :<br><span style='white-space:nowrap'>1 − d<sub>25</sub> = 101/102 ≈ 0.9902 &gt; 0.99</span>      ✓"]]},
+
+{"title": "上确界的结论", "sub": "sup A = 1", "clear": 1, "say": "上确界的结论。一是 A 的上界。并且对每个正的艾普西隆，存在 A 的元素大于一减艾普西隆。所以 A 的上确界是一。A 的所有元素都小于一，所以一不属于 A，A 没有最大值。总结一下。A 的下确界是零。A 的上确界是一。它们都不属于 A。", "L": [["res", "<span style='white-space:nowrap'>( i )</span>   <span style='white-space:nowrap'>1</span>  是上界      ✓"], ["res", "( ii )   ∀ ε   ∃ x ∈ A :   x > 1 − ε      ✓"], ["res", "sup A = 1"], ["sub", "<span style='white-space:nowrap'>1 ∉ A</span>   ⇒   <span style='white-space:nowrap'>A</span>  没有最大值"], ["res", "inf A = 0 ,      sup A = 1"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="一个数列的下确界与上确界";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
