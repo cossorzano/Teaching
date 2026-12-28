@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于 (1+x)ⁿ 的不等式</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "关于 (1+x)ⁿ 的不等式", "enunciado": "求满足该不等式的第一个正整数，并证明其后的所有整数也都满足它。", "tesis": "<span dir='ltr'>( 1 + x )ⁿ &gt; 1 + nx + nx²</span>", "datos": ["<span dir='ltr'>x &gt; 0</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 270' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='50' y1='220' x2='580' y2='220' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='20' x2='60' y2='226' stroke='#9fb3aa' stroke-width='2'/><text x='80.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><text x='190.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><text x='300.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><text x='410.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><text x='520.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>5</text><line x1='54' y1='167.0' x2='66' y2='167.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='173.0' fill='#9fb3aa' font-size='16' text-anchor='end'>10</text><line x1='54' y1='114.0' x2='66' y2='114.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='120.0' fill='#9fb3aa' font-size='16' text-anchor='end'>20</text><line x1='54' y1='61.0' x2='66' y2='61.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='67.0' fill='#9fb3aa' font-size='16' text-anchor='end'>30</text><polyline points='80,209.4 190,198.8 300,177.6 410,135.2 520,50.400000000000006' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='80' cy='209.4' r='7' fill='#7cc4ff'/><circle cx='190' cy='198.8' r='7' fill='#7cc4ff'/><circle cx='300' cy='177.6' r='7' fill='#7cc4ff'/><circle cx='410' cy='135.2' r='7' fill='#7cc4ff'/><circle cx='520' cy='50.400000000000006' r='7' fill='#7cc4ff'/><polyline points='80,204.1 190,193.5 300,182.9 410,172.3 520,161.7' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='80' cy='204.1' r='7' fill='#ffd166'/><circle cx='190' cy='193.5' r='7' fill='#ffd166'/><circle cx='300' cy='182.9' r='7' fill='#ffd166'/><circle cx='410' cy='172.3' r='7' fill='#ffd166'/><circle cx='520' cy='161.7' r='7' fill='#ffd166'/><line x1='300' y1='24' x2='300' y2='220' stroke='#ff9f80' stroke-width='2' stroke-dasharray='5 5'/><text x='300.0' y='16' fill='#ff9f80' font-size='22' text-anchor='middle'>n = 3</text><text x='534' y='56.400000000000006' fill='#7cc4ff' font-size='20'>(1+x)<tspan dy='-8' font-size='14'>n</tspan></text><text x='514' y='191.7' fill='#ffd166' font-size='19' text-anchor='middle'>1+nx+nx<tspan dy='-8' font-size='13'>2</tspan></text></svg>"},
+"steps":[
+{"title": "关于 (1+x)ⁿ 的不等式", "sub": "练习 · 实数", "clear": 1, "say": "设 x 是一个固定的正实数。我们比较两个量。第一个是，一加 x 的和的 n 次方。第二个是，一加 n x 加 n x 平方。我们把 n 一定义为，使第一个量大于第二个量的第一个正整数。我们要做两件事。第一，求 n 一。第二，证明对所有大于 n 一的整数 n，不等式仍然成立。", "L": [["hyp", "<span style='white-space:nowrap'>x &gt; 0</span>   固定"], ["sub", "<span style='white-space:nowrap'>( 1 + x )<sup>n</sup></span>      对比      <span style='white-space:nowrap'>1 + nx + nx²</span>"], ["hyp", "<span style='white-space:nowrap'>n₁</span> = 满足下式的第一个正整数<br><span style='white-space:nowrap'>( 1 + x )<sup>n₁</sup> &gt; 1 + n₁x + n₁x²</span>"], ["goal", "1.   求  <span style='white-space:nowrap'>n₁</span>"], ["goal", "2.   对任意  <span style='white-space:nowrap'>n &gt; n₁</span> :   <span style='white-space:nowrap'>( 1 + x )<sup>n</sup> &gt; 1 + nx + nx²</span>"]]},
+
+{"title": "用 x = 1 试一试", "sub": "n = 1 , 2 , 3 , 4 , 5", "clear": 1, "say": "先用数字试一试。设 x 等于一。那么，一加 x 的和的 n 次方，就是二的 n 次方。而一加 n x 加 n x 平方，就是一加二 n。当 n 等于一时，是二对三。二不大于三。不成立。当 n 等于二时，四对五。也不成立。当 n 等于三时，八对七。八大于七。成立。当 n 等于四时，十六对九。成立。当 n 等于五时，三十二对十一。也成立。", "L": [["hyp", "<span style='white-space:nowrap'>x = 1</span> :     <span style='white-space:nowrap'>2<sup>n</sup></span>   对比   <span style='white-space:nowrap'>1 + 2n</span>"], ["bad", "n = 1 :     2  >  3      ✗"], ["bad", "n = 2 :     4  >  5      ✗"], ["res", "n = 3 :     8  >  7      ✓"], ["res", "n = 4 :     16  >  9      ✓"], ["res", "n = 5 :     32  >  11      ✓"]]},
+
+{"title": "画出这两个量", "sub": "在 n = 2 和 n = 3 之间相交", "clear": 1, "say": "我们把它画出来。横轴是 n。蓝色的是，一加 x 的和的 n 次方，其中 x 等于一。它们是二，四，八，十六和三十二。黄色的是，一加 n x 加 n x 平方。它们是三，五，七，九和十一。开始时黄色在上面。但是蓝色增长得快得多。在 n 等于二和 n 等于三之间，它们相交。我们用橙色标出 n 等于三。这就是对 n 一的猜想。但这只是 x 等于一的情形。题目要求 x 是任意正数。必须用代数来验证。", "L": [["goal", "猜想 :   <span style='white-space:nowrap'>n₁ = 3</span>"], ["warn", "目前只试过   <span style='white-space:nowrap'>x = 1</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 270' width='100%' style='max-width:560px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='50' y1='220' x2='580' y2='220' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='20' x2='60' y2='226' stroke='#9fb3aa' stroke-width='2'/><text x='80.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><text x='190.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><text x='300.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><text x='410.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>4</text><text x='520.0' y='248' fill='#9fb3aa' font-size='20' text-anchor='middle'>5</text><line x1='54' y1='167.0' x2='66' y2='167.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='173.0' fill='#9fb3aa' font-size='16' text-anchor='end'>10</text><line x1='54' y1='114.0' x2='66' y2='114.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='120.0' fill='#9fb3aa' font-size='16' text-anchor='end'>20</text><line x1='54' y1='61.0' x2='66' y2='61.0' stroke='#9fb3aa' stroke-width='2'/><text x='44.0' y='67.0' fill='#9fb3aa' font-size='16' text-anchor='end'>30</text><polyline points='80,209.4 190,198.8 300,177.6 410,135.2 520,50.400000000000006' fill='none' stroke='#7cc4ff' stroke-width='3'/><circle cx='80' cy='209.4' r='7' fill='#7cc4ff'/><circle cx='190' cy='198.8' r='7' fill='#7cc4ff'/><circle cx='300' cy='177.6' r='7' fill='#7cc4ff'/><circle cx='410' cy='135.2' r='7' fill='#7cc4ff'/><circle cx='520' cy='50.400000000000006' r='7' fill='#7cc4ff'/><polyline points='80,204.1 190,193.5 300,182.9 410,172.3 520,161.7' fill='none' stroke='#ffd166' stroke-width='3'/><circle cx='80' cy='204.1' r='7' fill='#ffd166'/><circle cx='190' cy='193.5' r='7' fill='#ffd166'/><circle cx='300' cy='182.9' r='7' fill='#ffd166'/><circle cx='410' cy='172.3' r='7' fill='#ffd166'/><circle cx='520' cy='161.7' r='7' fill='#ffd166'/><line x1='300' y1='24' x2='300' y2='220' stroke='#ff9f80' stroke-width='2' stroke-dasharray='5 5'/><text x='300.0' y='16' fill='#ff9f80' font-size='22' text-anchor='middle'>n = 3</text><text x='534' y='56.400000000000006' fill='#7cc4ff' font-size='20'>(1+x)<tspan dy='-8' font-size='14'>n</tspan></text><text x='514' y='191.7' fill='#ffd166' font-size='19' text-anchor='middle'>1+nx+nx<tspan dy='-8' font-size='13'>2</tspan></text></svg>"]]},
+
+{"title": "n = 1 和 n = 2，x 任意", "sub": "不等式不成立", "clear": 1, "say": "现在 x 是任意正数。当 n 等于一时，一加 x 的和的一次方，就是一加 x。另一边是一加 x 加 x 平方。一加 x 更小，因为少了 x 平方，而 x 平方是正的。不成立。当 n 等于二时，一加 x 的和的平方，是一加二 x 加 x 平方。另一边是一加二 x 加二 x 平方。又是右边更大，多出 x 平方。也不成立。", "L": [["sub", "n = 1 :     ( 1 + x )<sup>1</sup> = 1 + x"], ["sub", "1 + nx + nx² = 1 + x + x²"], ["bad", "1 + x  <  1 + x + x²      ( x² > 0 )      ✗"], ["sub", "n = 2 :     ( 1 + x )² = 1 + 2x + x²"], ["sub", "1 + 2x + 2x²"], ["bad", "1 + 2x + x²  <  1 + 2x + 2x²      ( x² > 0 )      ✗"]]},
+
+{"title": "n = 3", "sub": "这时成立", "clear": 1, "say": "当 n 等于三时。一加 x 的和的立方，等于一加 x 的和的平方，乘以一加 x。一加 x 的和的平方，是一加二 x 加 x 平方。再乘以一加 x。得到一加三 x 加三 x 平方，加 x 立方。另一边是一加三 x 加三 x 平方。前三项相同。差是 x 立方。因为 x 是正的，x 立方也是正的。成立。所以 n 一等于三，因为取一和取二时不成立，而取三时成立。", "L": [["sub", "( 1 + x )³ = ( 1 + x )² ( 1 + x )<br>= ( 1 + 2x + x² )( 1 + x )"], ["sub", "= 1 + 3x + 3x² + x³"], ["sub", "1 + 3x + 3x²"], ["res", "( 1 + x )³ − ( 1 + 3x + 3x² ) = x³ > 0      ✓"], ["res", "n₁ = 3"]]},
+
+{"title": "定义 Aₙ", "sub": "两个量之差", "clear": 1, "say": "还差第二部分。证明对所有大于三的 n，不等式成立。我们把 A n 定义为两者之差。就是，一加 x 的和的 n 次方，减去，一加 n x 加 n x 平方。那么 A n 为正，就等同于不等式成立。当 x 等于一时，n 等于一，差是负一。n 等于二，差是负一。n 等于三，差是一。n 等于四，差是七。n 等于五，差是二十一。我们要证明，对所有大于三的 n，A n 都是正的。我们用归纳法。如果 A n 是正的，那么 A n 加一也是正的。我们把定义记在左边。", "L": [["hyp", "A<sub>n</sub> = ( 1 + x )<sup>n</sup> − ( 1 + nx + nx² )"], ["sub", "<span style='white-space:nowrap'>A<sub>n</sub> &gt; 0</span>   ⇔   该不等式成立"], ["sub", "x = 1 :   A₁ = −1 ,   A₂ = −1 ,<br>A₃ = 1 ,   A₄ = 7 ,   A₅ = 21"], ["goal", "要证 :   <span style='white-space:nowrap'>A<sub>n</sub> &gt; 0</span>   对任意   <span style='white-space:nowrap'>n &gt; 3</span>"], ["goal", "思路 :   <span style='white-space:nowrap'>A<sub>n</sub> &gt; 0   ⇒   A<sub>n+1</sub> &gt; 0</span>"]], "pin": ["A<sub>n</sub> = (1+x)<sup>n</sup> − ( 1 + nx + nx² )", "A<sub>n</sub> > 0   ⇔   (1+x)<sup>n</sup> > 1 + nx + nx²", "x > 0"], "clearpin": 1},
+
+{"title": "写出 Aₙ₊₁", "sub": "出现 ( 1 + x )ⁿ", "clear": 1, "say": "要从 n 走到 n 加一，必须把 A n 加一和 A n 联系起来。我们写出 A n 加一。它是，一加 x 的和的 n 加一次方，减去，一，加 n 加一的和乘以 x，加 n 加一的和乘以 x 平方。而一加 x 的和的 n 加一次方，等于一加 x，乘以，一加 x 的和的 n 次方。这样就出现了，一加 x 的和的 n 次方，它也在 A n 里面。", "L": [["sub", "A<sub>n+1</sub> = ( 1 + x )<sup>n+1</sup> − ( 1 + (n+1)x + (n+1)x² )"], ["sub", "( 1 + x )<sup>n+1</sup> = ( 1 + x ) ( 1 + x )<sup>n</sup>"], ["res", "A<sub>n+1</sub> = ( 1 + x ) ( 1 + x )<sup>n</sup><br>− ( 1 + (n+1)x + (n+1)x² )"]]},
+
+{"title": "加上再减去", "sub": "让 Aₙ 出现的技巧", "clear": 1, "say": "我们希望出现 A n，它是，一加 x 的和的 n 次方，减去，一加 n x 加 n x 平方。为此，我们加上再减去同一个数。加上再减去一加 x，乘以，一加 n x 加 n x 平方。什么都没有改变，因为加上和减去的是同一个数。得到，首先，一加 x，乘以，一加 x 的和的 n 次方，减去一加 x，乘以，一加 n x 加 n x 平方。然后，再加上一加 x，乘以，一加 n x 加 n x 平方，减去，一，加 n 加一的和乘以 x，加 n 加一的和乘以 x 平方。", "L": [["sub", "A<sub>n+1</sub> = ( 1 + x )( 1 + x )<sup>n</sup><br>− ( 1 + (n+1)x + (n+1)x² )"], ["sub", "加上再减去   <span style='white-space:nowrap'>( 1 + x )( 1 + nx + nx² )</span>"], ["res", "A<sub>n+1</sub> = ( 1 + x )( 1 + x )<sup>n</sup><br>− ( 1 + x )( 1 + nx + nx² )"], ["res", "+ (1+x)(1+nx+nx²) − (1+(n+1)x+(n+1)x²)"]]},
+
+{"title": "分组", "sub": "Aₙ₊₁ = ( 1 + x ) Aₙ + Rₙ", "clear": 1, "say": "我们把前两项分为一组。提出公因子一加 x。得到一加 x，乘以，一加 x 的和的 n 次方，减去，一加 n x 加 n x 平方，的差。与一加 x 相乘的，恰好就是 A n。另外两项，我们叫做 R n。那么 A n 加一，等于一加 x 乘以 A n，再加上 R n。我们把它作为公式一，记在左边。", "L": [["sub", "( 1 + x )( 1 + x )<sup>n</sup> − ( 1 + x )( 1 + nx + nx² )<br>= ( 1 + x ) · A<sub>n</sub>"], ["hyp", "R<sub>n</sub> = ( 1 + x )( 1 + nx + nx² )<br>− ( 1 + (n+1)x + (n+1)x² )"], ["res", "A<sub>n+1</sub> = ( 1 + x ) A<sub>n</sub> + R<sub>n</sub>      ( 1 )"]], "pin": ["A<sub>n+1</sub> = ( 1 + x ) A<sub>n</sub> + R<sub>n</sub>      ( 1 )"]},
+
+{"title": "展开一个乘积", "sub": "为了计算 Rₙ", "clear": 1, "say": "我们来计算 R n。首先，展开一加 x，乘以，一加 n x 加 n x 平方。用一乘以每一项。得到一，加 n x，加 n x 平方。再用 x 乘以每一项。得到 x，加 n x 平方，加 n x 立方。相加。一，加 n x 加 x，也就是 n 加一的和乘以 x。加 n x 平方，再加 n x 平方，也就是二 n x 平方。再加 n x 立方。", "L": [["sub", "1 · ( 1 + nx + nx² ) = 1 + nx + nx²"], ["sub", "x · ( 1 + nx + nx² ) = x + nx² + nx³"], ["sub", "相加 :   <span style='white-space:nowrap'>1 + nx + x + nx² + nx² + nx³</span>"], ["res", "( 1 + x )( 1 + nx + nx² )<br>= 1 + (n+1)x + 2n x² + n x³"]]},
+
+{"title": "计算 Rₙ", "sub": "Rₙ = ( n − 1 ) x² + n x³", "clear": 1, "say": "现在减去，一，加 n 加一的和乘以 x，加 n 加一的和乘以 x 平方。一消去了。n 加一的和乘以 x 这一项，也消去了。剩下含 x 平方的项。二 n x 平方，减去 n 加一的和乘以 x 平方。系数是二 n 减 n 减一，也就是 n 减一，乘以 x 平方。还剩下 n x 立方这一项。所以 R n 等于 n 减一的差乘以 x 平方，加 n x 立方。用 n 等于三来检验。R 三等于二 x 平方，加三 x 立方。当 x 等于一时，它等于五。由公式一，A 四等于二乘以 A 三，再加五。就是二乘以一，加五，等于七。与前面的表一致。", "L": [["sub", "R<sub>n</sub> = 1+(n+1)x+2nx²+nx³<br>− 1 − (n+1)x − (n+1)x²"], ["sub", "( 2n − (n+1) ) x² = ( n − 1 ) x²"], ["res", "R<sub>n</sub> = ( n − 1 ) x² + n x³"], ["sub", "n = 3 ,  x = 1 :   R₃ = 2 + 3 = 5"], ["sub", "A₄ = ( 1 + x ) A₃ + R₃ = 2 · 1 + 5 = 7      ✓"]]},
+
+{"title": "Rₙ 的符号", "sub": "Rₙ ≥ 0", "clear": 1, "say": "现在看 R n 的符号。x 是正的，所以 x 平方和 x 立方都是正的。当 n 大于或等于一时，n 减一大于或等于零，而 n 是正的。那么 R n 是两个大于或等于零的项之和。所以 R n 大于或等于零。我们把它记在左边。", "L": [["sub", "x > 0   ⇒   x² > 0 ,   x³ > 0"], ["sub", "n ≥ 1   ⇒   n − 1 ≥ 0 ,   n > 0"], ["res", "R<sub>n</sub> = ( n − 1 ) x² + n x³ ≥ 0"]], "pin": ["R<sub>n</sub> ≥ 0"]},
+
+{"title": "归纳步骤", "sub": "若 Aₙ > 0 则 Aₙ₊₁ > 0", "clear": 1, "say": "现在是归纳步骤。假设 A n 是正的。一加 x 是正的，所以一加 x 乘以 A n 是正的。R n 大于或等于零。由公式一，A n 加一，是一个正数与一个大于或等于零的数之和。所以 A n 加一是正的。", "L": [["hyp", "假设   <span style='white-space:nowrap'>A<sub>n</sub> &gt; 0</span>"], ["sub", "1 + x > 0   ⇒   ( 1 + x ) A<sub>n</sub> > 0"], ["sub", "R<sub>n</sub> ≥ 0"], ["res", "A<sub>n+1</sub> = ( 1 + x ) A<sub>n</sub> + R<sub>n</sub> > 0"], ["res", "A<sub>n</sub> > 0   ⇒   A<sub>n+1</sub> > 0"]]},
+
+{"title": "结论", "sub": "n₁ = 3，且不等式一直成立", "clear": 1, "say": "结论。我们知道 A 三是正的，因为它等于 x 立方。由归纳步骤，A 四是正的。于是 A 五是正的。A 六也是，一直这样下去。就像多米诺骨牌。第一张倒下，每一张都推倒下一张。所以对所有大于或等于三的 n，A n 都是正的。也就是说，对所有大于或等于三的 n，一加 x 的和的 n 次方，大于，一加 n x 加 n x 平方。总结一下。n 一等于三。并且对所有大于 n 一的 n，不等式都成立。而且这个 n 一不依赖于 x。", "L": [["res", "<span style='white-space:nowrap'>A₃ = x³ &gt; 0</span>      ( 起始情形 )"], ["res", "A₃ > 0  ⇒  A₄ > 0  ⇒  A₅ > 0  ⇒  …"], ["res", "<span style='white-space:nowrap'>A<sub>n</sub> &gt; 0</span>   对任意  <span style='white-space:nowrap'>n ≥ 3</span>"], ["res", "<span style='white-space:nowrap'>n₁ = 3</span><br><span style='white-space:nowrap'>( 1 + x )<sup>n</sup> &gt; 1 + nx + nx²</span>   对任意  <span style='white-space:nowrap'>n &gt; n₁</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 110' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='14' y='28' width='76' height='46' rx='8' fill='none' stroke='#7be0a0' stroke-width='3'/><text x='52' y='57' fill='#7be0a0' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>3</tspan><tspan dy='-6'> &gt; 0</tspan></text><path d='M92 51 H110 M104 44 L111 51 L104 58' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='114' y='28' width='76' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='152' y='57' fill='#7cc4ff' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>4</tspan><tspan dy='-6'> &gt; 0</tspan></text><path d='M192 51 H210 M204 44 L211 51 L204 58' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='214' y='28' width='76' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='252' y='57' fill='#7cc4ff' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>5</tspan><tspan dy='-6'> &gt; 0</tspan></text><path d='M292 51 H310 M304 44 L311 51 L304 58' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='314' y='28' width='76' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='352' y='57' fill='#7cc4ff' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>6</tspan><tspan dy='-6'> &gt; 0</tspan></text><path d='M392 51 H410 M404 44 L411 51 L404 58' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='414' y='28' width='76' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='452' y='57' fill='#7cc4ff' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>7</tspan><tspan dy='-6'> &gt; 0</tspan></text><path d='M492 51 H510 M504 44 L511 51 L504 58' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='514' y='28' width='76' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='552' y='57' fill='#7cc4ff' font-size='21' text-anchor='middle'>A<tspan dy='6' font-size='14'>8</tspan><tspan dy='-6'> &gt; 0</tspan></text><text x='52.0' y='100' fill='#7be0a0' font-size='17' text-anchor='middle'>成立</text><text x='560.0' y='100' fill='#9fb3aa' font-size='20' text-anchor='middle'>…</text></svg>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="关于 (1+x)ⁿ 的不等式";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script></body></html>
