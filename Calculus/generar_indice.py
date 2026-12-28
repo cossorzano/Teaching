@@ -2,6 +2,7 @@
 
 Uso (desde cualquier sitio):  python Calculus/generar_indice.py
 Estructura esperada: Calculus/<NN>_<MM>_Videos/<IDIOMA>/<fichero>.html  (tópico NN.MM)
+Además añade el contador de Cloudflare Web Analytics al índice y a las pizarras que aún no lo tengan.
 """
 import html
 import re
@@ -19,6 +20,22 @@ TEMAS = {  # nombre de cada tópico; la carpeta <NN>_<MM>_Videos es el tópico N
     "1.1": "Algebra Foundations · Set Theory",
     "1.2": "Algebra Foundations · Real Numbers",
 }
+
+
+CONTADOR = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+            "data-cf-beacon='{\"token\": \"e809e49947104366a98a6392460277ae\"}'></script><!-- End Cloudflare Web Analytics -->")
+
+
+def con_contador(f):
+    """Inserta el contador antes del último </body> si la pizarra aún no lo lleva. Devuelve True si cambió."""
+    s = f.read_bytes().decode("utf-8")
+    if "cloudflareinsights" in s:
+        return False
+    i = s.rfind("</body>")
+    if i < 0:
+        return False
+    f.write_bytes((s[:i] + CONTADOR + "\n" + s[i:]).encode("utf-8"))
+    return True
 
 
 def titulo(f):
@@ -67,10 +84,13 @@ a{{color:var(--link);text-decoration:none}} a:hover{{text-decoration:underline}}
   <h1>Calculus · Interactive whiteboards</h1>
   <p class="sub">C.O.S. Sorzano · Step-by-step narrated solutions. Open a page and press ▶ (or the space bar).</p>
 {chr(10).join(secciones)}
+{CONTADOR}
 </body></html>
 """
     (AQUI / "index.html").write_text(pagina, encoding="utf-8")
     print(f"index.html: {len(secciones)} tema(s)")
+    nuevas = sum(con_contador(f) for t in temas for f in t.glob("*/*.html"))
+    print(f"contador añadido a {nuevas} pizarra(s)")
 
 
 if __name__ == "__main__":
