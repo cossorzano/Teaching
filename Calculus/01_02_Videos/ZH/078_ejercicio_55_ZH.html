@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>域公理的推论</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "域公理的推论", "enunciado": "只用域公理证明 a · 0 = 0、符号法则，以及乘积为零当且仅当某个因子为零。", "tesis": "<span dir='ltr'>( −a ) b = − ( ab ) ,    ( −a )( −b ) = ab</span><br><span dir='ltr'>ab = 0   ⇔   a = 0  ∨  b = 0</span>", "datos": ["<span dir='ltr'>a , b ∈ ℝ</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:480px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><text x='300.0' y='50' fill='#ffd166' font-size='26' text-anchor='middle'>· 4</text><text x='450.0' y='50' fill='#ffd166' font-size='26' text-anchor='middle'>· (−4)</text><text x='100.0' y='118' fill='#7cc4ff' font-size='28' text-anchor='middle'>3</text><rect x='230' y='80' width='140' height='60' rx='8' fill='#7be0a0' fill-opacity='0.25' stroke='#7be0a0' stroke-width='3'/><text x='300.0' y='120' fill='#7be0a0' font-size='30' text-anchor='middle'>12</text><rect x='380' y='80' width='140' height='60' rx='8' fill='#ff6b6b' fill-opacity='0.25' stroke='#ff6b6b' stroke-width='3'/><text x='450.0' y='120' fill='#ff6b6b' font-size='30' text-anchor='middle'>−12</text><text x='100.0' y='198' fill='#7cc4ff' font-size='28' text-anchor='middle'>(−3)</text><rect x='230' y='160' width='140' height='60' rx='8' fill='#ff6b6b' fill-opacity='0.25' stroke='#ff6b6b' stroke-width='3'/><text x='300.0' y='200' fill='#ff6b6b' font-size='30' text-anchor='middle'>−12</text><rect x='380' y='160' width='140' height='60' rx='8' fill='#7be0a0' fill-opacity='0.25' stroke='#7be0a0' stroke-width='3'/><text x='450.0' y='200' fill='#7be0a0' font-size='30' text-anchor='middle'>12</text></svg>"},
+"steps":[
+{"title": "域公理的推论", "sub": "练习 · 实数", "clear": 1, "say": "对实数 a 和 b，我们要证明四条性质。第一，a 乘零等于零。第二，负 a 乘 b 是 a 乘 b 的相反数。第三，负 a 乘负 b 等于 a 乘 b。第四，a 乘 b 等于零，当且仅当 a 等于零，或 b 等于零。我们只能用域公理来证明。不能用任何背下来的法则。这些是我们平时不假思索就用的法则，现在来看它们从哪里来。", "L": [["goal", "( 1 )   a · 0 = 0"], ["goal", "( 2 )   ( −a ) b = − ( ab )"], ["goal", "( 3 )   ( −a )( −b ) = ab"], ["goal", "<span style='white-space:nowrap'>( 4 )   ab = 0</span>   ⇔   <span style='white-space:nowrap'>a = 0</span>   或   <span style='white-space:nowrap'>b = 0</span>"], ["hyp", "只能使用域公理"]]},
+
+{"title": "用数字看", "sub": "符号法则", "clear": 1, "say": "证明之前，先用数字看看它们是否合理。第一，五乘零等于零。第二，负三乘四等于负十二。它是三乘四的相反数。第三，负三乘负四等于十二，和三乘四一样。我们在表中看到。三乘四，十二。三乘负四，负十二。负三乘四，负十二。负三乘负四，十二。第四，如果三乘 b 等于零，那么 b 等于零。", "L": [["sub", "5 · 0 = 0"], ["sub", "( −3 ) · 4 = −12 = − ( 3 · 4 )"], ["sub", "( −3 ) · ( −4 ) = 12 = 3 · 4"], ["sub", "3b = 0   ⇒   b = 0"], ["txt", "<svg dir='ltr' viewBox='0 0 620 250' width='100%' style='max-width:480px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><text x='300.0' y='50' fill='#ffd166' font-size='26' text-anchor='middle'>· 4</text><text x='450.0' y='50' fill='#ffd166' font-size='26' text-anchor='middle'>· (−4)</text><text x='100.0' y='118' fill='#7cc4ff' font-size='28' text-anchor='middle'>3</text><rect x='230' y='80' width='140' height='60' rx='8' fill='#7be0a0' fill-opacity='0.25' stroke='#7be0a0' stroke-width='3'/><text x='300.0' y='120' fill='#7be0a0' font-size='30' text-anchor='middle'>12</text><rect x='380' y='80' width='140' height='60' rx='8' fill='#ff6b6b' fill-opacity='0.25' stroke='#ff6b6b' stroke-width='3'/><text x='450.0' y='120' fill='#ff6b6b' font-size='30' text-anchor='middle'>−12</text><text x='100.0' y='198' fill='#7cc4ff' font-size='28' text-anchor='middle'>(−3)</text><rect x='230' y='160' width='140' height='60' rx='8' fill='#ff6b6b' fill-opacity='0.25' stroke='#ff6b6b' stroke-width='3'/><text x='300.0' y='200' fill='#ff6b6b' font-size='30' text-anchor='middle'>−12</text><rect x='380' y='160' width='140' height='60' rx='8' fill='#7be0a0' fill-opacity='0.25' stroke='#7be0a0' stroke-width='3'/><text x='450.0' y='200' fill='#7be0a0' font-size='30' text-anchor='middle'>12</text></svg>"]]},
+
+{"title": "一个规律", "sub": "每步减少 4", "clear": 1, "say": "有一种方法可以看出为什么负乘正得负。我们看一列乘以四的积。三乘四，十二。二乘四，八。一乘四，四。零乘四，零。第一个数每减少一，积就减少四。继续下去，负一乘四等于负四。负二乘四等于负八。以此类推。这提示负 a 乘 b 等于负 a b。但这只是提示，不是证明。现在用公理来证明。", "L": [["sub", "3 · 4 = 12"], ["sub", "2 · 4 = 8"], ["sub", "1 · 4 = 4"], ["sub", "0 · 4 = 0"], ["sub", "( −1 ) · 4 = −4"], ["sub", "( −2 ) · 4 = −8"], ["warn", "这是提示 ， 不是证明"]]},
+
+{"title": "要用的公理", "sub": "加法 、 乘法与分配律", "clear": 1, "say": "写下可以使用的公理。加法满足结合律和交换律。零是单位元，a 加零等于 a。每个数 a 都有相反数，负 a，a 加负 a 等于零。乘法满足结合律和交换律。一是单位元，a 乘一等于 a。如果 a 不等于零，它有逆元，a 的负一次方，a 乘它的逆元等于一。还有分配律，a 乘，b 加 c，等于 a b 加 a c。把它们记在左边。", "L": [["hyp", "加法 ：   结合律 ， 交换律"], ["hyp", "0 :   a + 0 = a"], ["hyp", "相反数 ：   <span style='white-space:nowrap'>a + ( −a ) = 0</span>"], ["hyp", "乘法 ：   结合律 ， 交换律"], ["hyp", "1 :   a · 1 = a"], ["hyp", "逆元 ：   <span style='white-space:nowrap'>a ≠ 0  ⇒  a · a⁻¹ = 1</span>"], ["hyp", "分配律 ：   <span style='white-space:nowrap'>a ( b + c ) = ab + ac</span>"]], "pin": ["加法与乘法 ：   结合律与交换律", "单位元 ：   <span style='white-space:nowrap'>a + 0 = a ,   a · 1 = a</span>", "相反数 ：   <span style='white-space:nowrap'>a + ( −a ) = 0</span> ；   逆元 ：   <span style='white-space:nowrap'>a ≠ 0  ⇒  a · a⁻¹ = 1</span>", "分配律 ：   <span style='white-space:nowrap'>a ( b + c ) = ab + ac</span>"], "clearpin": 1},
+
+{"title": "性质 1 : a · 0 = 0", "sub": "写成 0 = 0 + 0", "clear": 1, "say": "性质一。a 乘零等于零。先把零换一种写法。零等于零加零，因为零是加法的单位元。所以 a 乘零等于 a 乘，零加零。", "L": [["goal", "( 1 )   a · 0 = 0"], ["sub", "<span style='white-space:nowrap'>0 + 0 = 0</span>      （ <span style='white-space:nowrap'>0</span> 是单位元 ）"], ["res", "a · 0 = a · ( 0 + 0 )"]]},
+
+{"title": "使用分配律", "sub": "x = x + x", "clear": 1, "say": "现在用分配律。a 乘，零加零，等于 a 乘零，加 a 乘零。所以 a 乘零等于 a 乘零，加 a 乘零。也就是说，a 乘零这个数等于它自己加它自己。用一个具体的数，比如五乘零，这就是说 x 等于 x 加 x，其中 x 等于五乘零。而这只有在 x 等于零时才可能。我们要用公理来证明。", "L": [["sub", "<span style='white-space:nowrap'>a · ( 0 + 0 ) = a · 0 + a · 0</span>      （ 分配律 ）"], ["res", "a · 0 = a · 0 + a · 0"], ["sub", "记  <span style='white-space:nowrap'>x = a · 0</span> ：     <span style='white-space:nowrap'>x = x + x</span>"], ["goal", "要证 ：   <span style='white-space:nowrap'>x = 0</span>"]]},
+
+{"title": "加上相反数", "sub": "得到  a · 0 = 0", "clear": 1, "say": "两边同时加上 a 乘零的相反数。左边，a 乘零加它的相反数，等于零。右边，是 a 乘零，加 a 乘零，再加相反数。由结合律，等于 a 乘零，加上，a 乘零加它的相反数。括号里是零，而 a 乘零加零等于 a 乘零。所以零等于 a 乘零。我们证明了性质一。把它记在左边。", "L": [["sub", "左边 ：   <span style='white-space:nowrap'>a·0 + ( −( a·0 ) ) = 0</span>"], ["sub", "右边 ：   <span style='white-space:nowrap'>( a·0 + a·0 ) + ( −( a·0 ) )</span>"], ["sub", "<span style='white-space:nowrap'>= a·0 + ( a·0 + ( −( a·0 ) ) )</span>      （ 结合律 ）"], ["sub", "= a·0 + 0 = a·0"], ["res", "0 = a · 0      ✓"]], "pin": ["( 1 )   a · 0 = 0 ,    0 · a = 0"]},
+
+{"title": "引理：相反数唯一", "sub": "x + y = 0  且  x + z = 0  ⇒  y = z", "clear": 1, "say": "为了证明其他性质，需要一个辅助结果。一个数的相反数是唯一的。也就是说，如果 x 加 y 等于零，且 x 加 z 等于零，那么 y 等于 z。我们来证明。y 等于 y 加零。因为零等于 x 加 z，所以 y 等于 y 加，x 加 z。由结合律，等于 y 加 x，再加 z。由交换律，y 加 x 等于 x 加 y，也就是零。剩下零加 z，等于 z。所以 y 等于 z。把唯一性记在左边。", "L": [["goal", "若   <span style='white-space:nowrap'>x + y = 0</span>   且   <span style='white-space:nowrap'>x + z = 0</span>   则   <span style='white-space:nowrap'>y = z</span>"], ["sub", "y = y + 0 = y + ( x + z )"], ["sub", "<span style='white-space:nowrap'>= ( y + x ) + z</span>      （ 结合律 ）"], ["sub", "<span style='white-space:nowrap'>= ( x + y ) + z = 0 + z</span>      （ 交换律 ）"], ["res", "y = z      ✓"]], "pin": ["唯一性 ：   <span style='white-space:nowrap'>x + y = 0 ,  x + z = 0  ⇒  y = z</span>"]},
+
+{"title": "性质 2 : ( −a ) b = −( ab )", "sub": "验证和为零", "clear": 1, "say": "性质二。负 a 乘 b 等于负 a b。思路是验证负 a 乘 b 是 a b 的一个相反数。也就是说，a b 加负 a 乘 b 等于零。我们来计算。用分配律提出公因子 b。a b 加负 a 乘 b，等于，a 加负 a，乘 b。而 a 加负 a 等于零。所以剩下零乘 b。由性质一和交换律，零乘 b 等于零。", "L": [["goal", "( 2 )   ( −a ) b = − ( ab )"], ["sub", "思路 ：   证明   <span style='white-space:nowrap'>( −a ) b</span>   是   <span style='white-space:nowrap'>ab</span>   的相反数"], ["sub", "<span style='white-space:nowrap'>ab + ( −a ) b = ( a + ( −a ) ) b</span>      （ 分配律 ）"], ["sub", "<span style='white-space:nowrap'>= 0 · b = b · 0 = 0</span>      （ 性质 <span style='white-space:nowrap'>1</span> ）"], ["res", "ab + ( −a ) b = 0"]]},
+
+{"title": "使用唯一性", "sub": "两个相反数相同", "clear": 1, "say": "所以，a b 加负 a 乘 b 等于零。按定义，负 a 乘 b 是 a b 的一个相反数。但 a b 已经有另一个相反数，就是我们记作负 a b 的那个。因为相反数唯一，这两个相同。也就是说，负 a 乘 b 等于负 a b。用数字验证。a 等于三，b 等于四。三乘四加负三乘四，是十二加负十二，等于零。而负三乘四，等于负十二，是十二的相反数。把性质二记在左边。", "L": [["sub", "<span style='white-space:nowrap'>ab + ( −a ) b = 0</span> :<br><span style='white-space:nowrap'>( −a ) b</span>  是  <span style='white-space:nowrap'>ab</span>  的相反数"], ["sub", "<span style='white-space:nowrap'>ab + ( −( ab ) ) = 0</span> :<br><span style='white-space:nowrap'>−( ab )</span>  是  <span style='white-space:nowrap'>ab</span>  的相反数"], ["sub", "相反数的唯一性"], ["res", "( −a ) b = − ( ab )      ✓"], ["sub", "a = 3 ,  b = 4 :   12 + ( −12 ) = 0"]], "pin": ["( 2 )   ( −a ) b = − ( ab )"]},
+
+{"title": "引理：相反数的相反数", "sub": "− ( −x ) = x", "clear": 1, "say": "另一个辅助结果。x 的相反数的相反数是 x。我们知道 x 加负 x 等于零。这说明 x 是负 x 的一个相反数。而按定义，负 x 的相反数是负负 x。因为相反数唯一，x 等于负负 x。例如，负七的相反数是七。把它记在左边。", "L": [["goal", "− ( −x ) = x"], ["sub", "<span style='white-space:nowrap'>x + ( −x ) = 0</span>   ⇒   <span style='white-space:nowrap'>x</span>  是  <span style='white-space:nowrap'>−x</span>  的相反数"], ["sub", "<span style='white-space:nowrap'>− ( −x )</span>  也是  <span style='white-space:nowrap'>−x</span>  的相反数"], ["res", "<span style='white-space:nowrap'>− ( −x ) = x</span>      （ 唯一性 ）"], ["sub", "例 ：   <span style='white-space:nowrap'>− ( −7 ) = 7</span>"]], "pin": ["− ( −x ) = x"]},
+
+{"title": "性质 3 : ( −a )( −b ) = ab", "sub": "使用性质 2", "clear": 1, "say": "性质三。负 a 乘负 b 等于 a b。应用性质二，把 b 换成负 b。负 a 乘 c 等于负 a c，其中 c 等于负 b。所以负 a 乘负 b 等于负的，a 乘负 b。", "L": [["goal", "( 3 )   ( −a )( −b ) = ab"], ["sub", "在 <span style='white-space:nowrap'>( 2 )</span> 中取   <span style='white-space:nowrap'>c = −b</span> ：   <span style='white-space:nowrap'>( −a ) c = − ( ac )</span>"], ["res", "( −a )( −b ) = − ( a ( −b ) )"]]},
+
+{"title": "完成性质 3", "sub": "负负得正", "clear": 1, "say": "现在计算 a 乘负 b。由交换律，等于负 b 乘 a。由性质二，等于负 b a。再由交换律，等于负 a b。所以负 a 乘负 b 等于负的负 a b。由引理，负负 a b 等于 a b。验证一下。负三乘负四等于负的，三乘负四。三乘负四等于负十二。负负十二等于十二。就是三乘四。", "L": [["sub", "<span style='white-space:nowrap'>a ( −b ) = ( −b ) a</span>      （ 交换律 ）"], ["sub", "<span style='white-space:nowrap'>= − ( ba ) = − ( ab )</span>      （ 性质 <span style='white-space:nowrap'>2</span> ）"], ["sub", "( −a )( −b ) = − ( a ( −b ) ) = − ( −( ab ) )"], ["res", "<span style='white-space:nowrap'>( −a )( −b ) = ab</span>      ✓      （ 引理 ）"], ["sub", "( −3 )( −4 ) = − ( −12 ) = 12"]]},
+
+{"title": "性质 4 : 若某个因子为 0", "sub": "蕴含  ⇐", "clear": 1, "say": "性质四。a 乘 b 等于零，当且仅当 a 等于零，或 b 等于零。有两个方向。左边保留公理和性质一，这是我们要用的。先证从右到左的方向。如果 a 等于零，或 b 等于零，那么 a 乘 b 等于零。如果 b 等于零，由性质一，a 乘零等于零。如果 a 等于零，由交换律，零乘 b 等于 b 乘零，再由性质一，它等于零。两种情况下，a 乘 b 都等于零。", "L": [["goal", "<span style='white-space:nowrap'>( 4 )   ab = 0</span>   ⇔   <span style='white-space:nowrap'>a = 0</span>   或   <span style='white-space:nowrap'>b = 0</span>"], ["sub", "<span style='white-space:nowrap'>( ⇐ )</span>   若  <span style='white-space:nowrap'>b = 0</span> ：   <span style='white-space:nowrap'>a · 0 = 0</span>      （ 性质 <span style='white-space:nowrap'>1</span> ）"], ["sub", "若  <span style='white-space:nowrap'>a = 0</span> ：   <span style='white-space:nowrap'>0 · b = b · 0 = 0</span>      （ 性质 <span style='white-space:nowrap'>1</span> ）"], ["res", "<span style='white-space:nowrap'>a = 0</span>   或   <span style='white-space:nowrap'>b = 0</span>   ⇒   <span style='white-space:nowrap'>ab = 0</span>      ✓"]], "pin": ["加法与乘法 ：   结合律与交换律", "单位元 ：   <span style='white-space:nowrap'>a + 0 = a ,   a · 1 = a</span>", "相反数 ：   <span style='white-space:nowrap'>a + ( −a ) = 0</span> ；   逆元 ：   <span style='white-space:nowrap'>a ≠ 0  ⇒  a · a⁻¹ = 1</span>", "分配律 ：   <span style='white-space:nowrap'>a ( b + c ) = ab + ac</span>", "<span style='white-space:nowrap'>( 1 )   a · 0 = 0 ,    0 · a = 0</span>"], "clearpin": 1},
+
+{"title": "性质 4 : 若 ab = 0", "sub": "蕴含  ⇒", "clear": 1, "say": "现在证从左到右的方向。设 a 乘 b 等于零。要证 a 等于零，或 b 等于零。如果 a 等于零，就证完了。设 a 不等于零。那么它有逆元。把 a 乘 b 等于零两边乘以 a 的逆元。右边，由性质一，a 的逆元乘零等于零。左边，由结合律，等于 a 的逆元乘 a，再乘 b。a 的逆元乘 a 等于一。一乘 b 等于 b。所以 b 等于零。", "L": [["hyp", "<span style='white-space:nowrap'>( ⇒ )</span>   设   <span style='white-space:nowrap'>ab = 0 ,   a ≠ 0</span>"], ["sub", "乘以  <span style='white-space:nowrap'>a⁻¹</span> :<br><span style='white-space:nowrap'>a⁻¹ ( ab ) = a⁻¹ · 0 = 0</span>      （ 性质 <span style='white-space:nowrap'>1</span> ）"], ["sub", "a⁻¹ ( ab ) = ( a⁻¹ a ) b = 1 · b = b"], ["res", "b = 0      ✓"], ["sub", "所以 ：   <span style='white-space:nowrap'>a = 0</span>   或   <span style='white-space:nowrap'>b = 0</span>"]]},
+
+{"title": "结论", "sub": "四条性质", "clear": 1, "say": "总结一下。我们只用公理证明了四条性质。a 乘零等于零。负 a 乘 b 是 a b 的相反数。负 a 乘负 b 等于 a b。乘积等于零，恰好当某个因子等于零。最后一条性质用得很多。例如，用来解方程。如果 x 减二，乘 x 减五，等于零，那么 x 减二等于零，或 x 减五等于零。也就是说，x 等于二，或 x 等于五。", "L": [["res", "( 1 )   a · 0 = 0"], ["res", "( 2 )   ( −a ) b = − ( ab )"], ["res", "( 3 )   ( −a )( −b ) = ab"], ["res", "<span style='white-space:nowrap'>( 4 )   ab = 0</span>   ⇔   <span style='white-space:nowrap'>a = 0</span>   或   <span style='white-space:nowrap'>b = 0</span>"], ["sub", "例 ：   <span style='white-space:nowrap'>( x − 2 )( x − 5 ) = 0</span>   ⇒   <span style='white-space:nowrap'>x = 2</span>   或   <span style='white-space:nowrap'>x = 5</span>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="域公理的推论";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e809e49947104366a98a6392460277ae"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
