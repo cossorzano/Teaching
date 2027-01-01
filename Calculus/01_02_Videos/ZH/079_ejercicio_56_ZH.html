@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>有理数的不完备性</title>
+<style>
+:root{--bg:#16231f;--fg:#f1efe4;--hyp:#7cc4ff;--sub:#ffd166;--res:#7be0a0;--goal:#ff9f80;--warn:#ff6b6b;--mut:#9fb3aa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+#app{display:flex;flex-direction:column;height:100%;padding:16px 24px}
+h1{margin:0 0 4px;font-size:clamp(20px,3vw,34px);font-weight:600}
+#sub{color:var(--mut);margin-bottom:12px;font-size:clamp(14px,1.8vw,20px)}
+#main{flex:1;display:flex;gap:24px;min-height:0}
+#pin{width:32%;border-right:2px dashed #3d5a50;padding-right:16px;overflow:auto}
+#pin h2{font-size:18px;color:var(--mut);margin:0 0 8px;font-weight:400}
+#board{flex:1;overflow:auto}
+.l{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:clamp(20px,3vw,38px);margin:10px 0;padding:6px 12px;border-left:6px solid;animation:in .6s ease both;line-height:1.35}
+.pin .l{font-size:clamp(13px,1.5vw,20px);margin:6px 0;padding:4px 10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hyp{color:var(--hyp);border-color:var(--hyp)}.sub{color:var(--sub);border-color:var(--sub)}
+.res{color:var(--res);border-color:var(--res);background:#1f3a30}.goal{color:var(--goal);border-color:var(--goal)}
+.warn{color:var(--warn);border-color:var(--warn)}
+.txt{color:var(--fg);border-color:transparent;font-family:Georgia,serif;font-size:clamp(16px,2.2vw,26px)}
+.tag{font:13px sans-serif;color:var(--mut);display:block}
+mark{background:#6b5a14;color:inherit;padding:0 4px;border-radius:4px}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;font:14px sans-serif}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #4b6b5f;background:#22362f;color:var(--fg);cursor:pointer}
+#cap{color:var(--mut);margin-left:auto}
+.rec #bar,.rec #cap{display:none}
+.bad{color:var(--warn);border-color:var(--warn);background:#3d1f1f}</style></head><body><div id="app">
+<h1 id="t"></h1><div id="sub"></div>
+<div id="main"><div id="pin" class="pin"><h2>备忘</h2><div id="pins"></div></div><div id="board"></div></div>
+<div id="bar">
+<button id="prev">◀</button><button id="play">▶ 开始</button><button id="next">▶|</button>
+<select id="voice"></select>
+<label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+<button id="rec">录制模式 (H)</button><span id="cap"></span></div></div>
+<script type="application/json" id="data">{"lang":"zh-CN",
+"meta":{"nivel": 2, "titulo": "有理数的不完备性", "enunciado": "证明集合 A 在 ℚ 中有上界，但在 ℚ 中没有上确界。", "tesis": "<span dir='ltr'>q < 2     ∀ q ∈ A</span><br><span dir='ltr'>∄  sup<sub>ℚ</sub> A</span>", "datos": ["<span dir='ltr'>A = { q ∈ ℚ :   q ≥ 0 ,   q² < 2 }</span>"], "figura": "<svg dir='ltr' viewBox='0 0 620 240' width='100%' style='max-width:580px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='130' x2='590' y2='130' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='124' x2='60' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='230' y1='124' x2='230' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='230.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='400' y1='124' x2='400' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='400.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='570' y1='124' x2='570' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='570.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='60' y1='130' x2='300.41630560342617' y2='130' stroke='#ffd166' stroke-width='8'/><line x1='300.41630560342617' y1='130' x2='578' y2='130' stroke='#7cc4ff' stroke-width='8'/><path d='M570 121 L584 130 L570 139' fill='none' stroke='#7cc4ff' stroke-width='4'/><circle cx='60' cy='130' r='8' fill='#ffd166'/><circle cx='230' cy='130' r='7' fill='#ffd166'/><text x='230.0' y='112' fill='#ffd166' font-size='20' text-anchor='middle'>1</text><circle cx='400' cy='130' r='7' fill='#7cc4ff'/><text x='400.0' y='112' fill='#7cc4ff' font-size='20' text-anchor='middle'>2</text><circle cx='300.41630560342617' cy='130' r='9' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><text x='300.4' y='192' fill='#ff9f80' font-size='24' text-anchor='middle'>√2 ∉ ℚ</text><text x='300.4' y='218' fill='#ff9f80' font-size='18' text-anchor='middle'>空隙</text><text x='179.0' y='52' fill='#ffd166' font-size='26' text-anchor='middle'>A</text><text x='451.0' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>有理上界</text><line x1='68.5' y1='64' x2='290.41630560342617' y2='64' stroke='#ffd166' stroke-width='2'/><line x1='310.41630560342617' y1='64' x2='570' y2='64' stroke='#7cc4ff' stroke-width='2'/></svg>"},
+"steps":[
+{"title": "有理数的不完备性", "sub": "练习 · 实数", "clear": 1, "say": "设 A 是满足 q 大于或等于零、且 q 的平方小于二的有理数 q 组成的集合。我们要证明两件事。第一，A 在有理数中有上界。也就是说，存在一个有理数，大于或等于 A 的所有元素。第二，A 在有理数中没有上确界。也就是说，在有理上界中没有最小的一个。这说明有理数有空隙。", "L": [["hyp", "A = { q ∈ ℚ :   q ≥ 0 ,   q² < 2 }"], ["goal", "<span style='white-space:nowrap'>1.</span>   <span style='white-space:nowrap'>A</span>  在  <span style='white-space:nowrap'>ℚ</span>  中有上界"], ["goal", "<span style='white-space:nowrap'>2.</span>   <span style='white-space:nowrap'>A</span>  在  <span style='white-space:nowrap'>ℚ</span>  中没有上确界"]]},
+
+{"title": "哪些数属于 A", "sub": "一些例子", "clear": 1, "say": "看看哪些数属于 A。一属于 A，因为一的平方是一，小于二。五分之七属于 A，因为它的平方是二十五分之四十九，即一点九六。二十九分之四十一也属于 A，因为它的平方约为一点九九九。但二分之三不属于 A，因为它的平方是二点二五。二也不属于，因为它的平方是四。负一也不属于，因为它不大于或等于零，尽管它的平方是一。A 中的数越来越接近根号二，但根号二不是有理数。", "L": [["res", "1 ∈ A      ( 1² = 1 < 2 )"], ["res", "7/5 ∈ A      ( ( 7/5 )² = 1.96 < 2 )"], ["res", "41/29 ∈ A      ( ( 41/29 )² ≈ 1.999 < 2 )"], ["bad", "3/2 ∉ A      ( ( 3/2 )² = 2.25 > 2 )"], ["bad", "2 ∉ A      ( 2² = 4 > 2 )"], ["bad", "−1 ∉ A      ( −1 < 0 )"]]},
+
+{"title": "画在数轴上", "sub": "√2 处有一个空隙", "clear": 1, "say": "把它画在数轴上。黄色是 A 中的有理数。它们从零到根号二，但达不到根号二。蓝色是有理上界。它们从根号二之后开始。比如二。黄色的一属于 A。中间橙色的是根号二。但根号二不是有理数。它是有理数中的一个空隙。上确界必须恰好在这个空隙里。而那里没有任何有理数。", "L": [["res", "<span style='white-space:nowrap'>A  =</span>  <span style='white-space:nowrap'>[ 0 , √2 )</span>  中的有理数"], ["res", "有理上界  =<br><span style='white-space:nowrap'>( √2 , ∞ )</span>  中的有理数"], ["warn", "上确界应当是  <span style='white-space:nowrap'>√2</span> ，   但  <span style='white-space:nowrap'>√2 ∉ ℚ</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 240' width='100%' style='max-width:580px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><line x1='40' y1='130' x2='590' y2='130' stroke='#9fb3aa' stroke-width='2'/><line x1='60' y1='124' x2='60' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='60.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>0</text><line x1='230' y1='124' x2='230' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='230.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>1</text><line x1='400' y1='124' x2='400' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='400.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>2</text><line x1='570' y1='124' x2='570' y2='136' stroke='#9fb3aa' stroke-width='2'/><text x='570.0' y='160' fill='#9fb3aa' font-size='20' text-anchor='middle'>3</text><line x1='60' y1='130' x2='300.41630560342617' y2='130' stroke='#ffd166' stroke-width='8'/><line x1='300.41630560342617' y1='130' x2='578' y2='130' stroke='#7cc4ff' stroke-width='8'/><path d='M570 121 L584 130 L570 139' fill='none' stroke='#7cc4ff' stroke-width='4'/><circle cx='60' cy='130' r='8' fill='#ffd166'/><circle cx='230' cy='130' r='7' fill='#ffd166'/><text x='230.0' y='112' fill='#ffd166' font-size='20' text-anchor='middle'>1</text><circle cx='400' cy='130' r='7' fill='#7cc4ff'/><text x='400.0' y='112' fill='#7cc4ff' font-size='20' text-anchor='middle'>2</text><circle cx='300.41630560342617' cy='130' r='9' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><text x='300.4' y='192' fill='#ff9f80' font-size='24' text-anchor='middle'>√2 ∉ ℚ</text><text x='300.4' y='218' fill='#ff9f80' font-size='18' text-anchor='middle'>空隙</text><text x='179.0' y='52' fill='#ffd166' font-size='26' text-anchor='middle'>A</text><text x='451.0' y='52' fill='#7cc4ff' font-size='20' text-anchor='middle'>有理上界</text><line x1='68.5' y1='64' x2='290.41630560342617' y2='64' stroke='#ffd166' stroke-width='2'/><line x1='310.41630560342617' y1='64' x2='570' y2='64' stroke='#7cc4ff' stroke-width='2'/></svg>"]]},
+
+{"title": "第一部分 : A 有上界", "sub": "二是一个上界", "clear": 1, "say": "第一部分。A 在有理数中有上界。首先，A 非空，因为一属于 A。现在证明二是一个上界。设 q 属于 A。如果 q 大于或等于二，由于 q 非负，q 的平方就大于或等于四。而四大于二。但 q 的平方小于二。矛盾。所以 q 小于二。因此二是 A 的一个上界，而且是有理数。", "L": [["goal", "<span style='white-space:nowrap'>1.</span>   <span style='white-space:nowrap'>A</span>  非空  且  在  <span style='white-space:nowrap'>ℚ</span>  中有上界"], ["res", "<span style='white-space:nowrap'>1 ∈ A</span> ，   所以   <span style='white-space:nowrap'>A ≠ ∅</span>"], ["sub", "设  <span style='white-space:nowrap'>q ∈ A</span> ，    假设   <span style='white-space:nowrap'>q ≥ 2</span>"], ["sub", "q ≥ 2 > 0   ⇒   q² ≥ 4 > 2"], ["bad", "与   <span style='white-space:nowrap'>q² &lt; 2</span>   矛盾      ✗"], ["res", "对所有  <span style='white-space:nowrap'>q ∈ A</span> ，   <span style='white-space:nowrap'>q &lt; 2</span><br>⇒   <span style='white-space:nowrap'>2 ∈ ℚ</span>  是  <span style='white-space:nowrap'>A</span>  的上界"]]},
+
+{"title": "第二部分 : 要证明什么", "sub": "没有有理数是上确界", "clear": 1, "say": "第二部分。我们要证明 A 在有理数中没有上确界。在左边回顾一下它的含义。有理数中的上确界是一个有理数，它是 A 的上界，并且小于或等于其他任何有理上界。还要回顾稠密性。两个不同的实数之间总有一个有理数。以及根号二是无理数。计划如下。先在实数中研究，那里根号二是存在的。然后把一个可能的有理上确界与根号二比较。", "L": [["goal", "<span style='white-space:nowrap'>2.</span>   <span style='white-space:nowrap'>A</span>  在  <span style='white-space:nowrap'>ℚ</span>  中没有上确界"], ["sub", "计划 ：   先在  <span style='white-space:nowrap'>ℝ</span>  中 ，   那里  <span style='white-space:nowrap'>√2</span>  存在"], ["sub", "然后 ：<br>把有理上确界  <span style='white-space:nowrap'>s</span>  与  <span style='white-space:nowrap'>√2</span>  比较"]], "pin": ["<span style='white-space:nowrap'>ℚ</span> 中的上确界 ：   <span style='white-space:nowrap'>s ∈ ℚ</span>  是 <span style='white-space:nowrap'>A</span> 的上界 ，   且对所有上界  <span style='white-space:nowrap'>u ∈ ℚ</span>  有   <span style='white-space:nowrap'>s ≤ u</span>", "稠密性 ：   两个不同实数之间有一个有理数", "<span style='white-space:nowrap'>√2 ∉ ℚ</span>"], "clearpin": 1},
+
+{"title": "√2 是 A 的上界", "sub": "对 A 中所有 q ，q < √2", "clear": 1, "say": "首先，根号二是 A 的上界。设 q 属于 A。那么 q 大于或等于零，并且 q 的平方小于二，也就是根号二的平方。如果 q 大于或等于根号二，它的平方就大于或等于二。矛盾。所以 q 小于根号二。例如，五分之七小于根号二。把它记在左边。", "L": [["hyp", "q ∈ A :   q ≥ 0 ,   q² < 2 = ( √2 )²"], ["sub", "若  <span style='white-space:nowrap'>q ≥ √2</span>   则   <span style='white-space:nowrap'>q² ≥ 2</span>"], ["bad", "与   <span style='white-space:nowrap'>q² &lt; 2</span>   矛盾      ✗"], ["res", "对所有  <span style='white-space:nowrap'>q ∈ A</span> ，   <span style='white-space:nowrap'>q &lt; √2</span>"], ["res", "<span style='white-space:nowrap'>√2</span>  是  <span style='white-space:nowrap'>A</span>  的上界      （ 在 <span style='white-space:nowrap'>ℝ</span> 中 ）"]], "pin": ["对所有  <span style='white-space:nowrap'>q ∈ A</span> ，   <span style='white-space:nowrap'>q &lt; √2</span>"]},
+
+{"title": "小于 √2 的数都不是上界", "sub": "使用 ℚ 的稠密性", "clear": 1, "say": "其次，小于根号二的数都不是上界。设 r 是小于根号二的实数。考虑零和 r 中较大的那个。它也小于根号二。由有理数的稠密性，存在有理数 q，严格介于零和 r 中较大者与根号二之间。那么 q 大于零，所以 q 大于或等于零。并且 q 小于根号二，所以它的平方小于二。所以 q 属于 A。而且 q 大于 r。所以 r 不是上界。举个例子。r 等于一点四。取 q 等于一点四一。它的平方是一点九八八一，小于二。并且它大于 r。", "L": [["hyp", "<span style='white-space:nowrap'>r &lt; √2</span>   任意"], ["sub", "<span style='white-space:nowrap'>max{ 0 , r } &lt; √2</span>"], ["sub", "稠密性 ：<br>存在  <span style='white-space:nowrap'>q ∈ ℚ</span>   使   <span style='white-space:nowrap'>max{ 0 , r } &lt; q &lt; √2</span>"], ["sub", "<span style='white-space:nowrap'>q &gt; 0</span>   且   <span style='white-space:nowrap'>q &lt; √2</span>   ⇒   <span style='white-space:nowrap'>q² &lt; 2</span>"], ["res", "<span style='white-space:nowrap'>q ∈ A</span>   且   <span style='white-space:nowrap'>q &gt; r</span>   ⇒   <span style='white-space:nowrap'>r</span>  不是上界"], ["sub", "例 ：   <span style='white-space:nowrap'>r = 1.4 ,   q = 1.41 ,   q² = 1.9881 &lt; 2</span>"]]},
+
+{"title": "假设存在有理上确界 s", "sub": "三种可能", "clear": 1, "say": "所以 A 在实数中的上确界是根号二。根号二是上界，而比它小的数都不是。我们会用到这一点。特别地，它告诉我们，在有理数中，A 的上界就是大于根号二的有理数。现在用反证法，假设 A 有一个有理上确界 s。根号二和 s 都是实数。有三种可能。s 可能小于根号二。或者 s 大于根号二。或者 s 等于根号二。我们逐一排除。", "L": [["res", "sup<sub>ℝ</sub> A = √2"], ["hyp", "假设 ：   <span style='white-space:nowrap'>A</span>  有上确界  <span style='white-space:nowrap'>s ∈ ℚ</span>"], ["sub", "三种可能 ："], ["sub", "( a )   s < √2"], ["sub", "( b )   s > √2"], ["sub", "( c )   s = √2"], ["goal", "每一种都会导出矛盾"]]},
+
+{"title": "情形 ( a ) : s < √2", "sub": "s 不是上界", "clear": 1, "say": "第一种情形。s 小于根号二。由前面所见，小于根号二的数都不是 A 的上界。所以 s 不是 A 的上界。但上确界必须是上界。矛盾。例如，如果 s 等于一点四，A 中有一个更大的元素，一点四一。所以一点四不是上界。", "L": [["hyp", "( a )   s < √2"], ["sub", "小于  <span style='white-space:nowrap'>√2</span>  的数都不是上界"], ["bad", "<span style='white-space:nowrap'>s</span>  不是  <span style='white-space:nowrap'>A</span>  的上界      ✗"], ["bad", "与  <span style='white-space:nowrap'>s</span>  是上确界矛盾"], ["sub", "例 ：   <span style='white-space:nowrap'>s = 1.4 &lt; 1.41 ∈ A</span>"]]},
+
+{"title": "情形 ( b ) : s > √2", "sub": "有一个小于 s 的有理上界", "clear": 1, "say": "第二种情形。s 大于根号二。由有理数的稠密性，存在一个有理数 t，介于根号二和 s 之间。那么 t 是 A 的上界，因为 A 的所有元素都小于根号二，而根号二小于 t。并且 t 是有理数。因为 s 是上确界，它必须小于或等于任何有理上界。所以 s 小于或等于 t。但 t 小于 s。矛盾。例如，如果 s 等于二分之三，取 t 等于一点四二。它的平方是二点零一六四，大于二。它是上界，并且小于二分之三。", "L": [["hyp", "( b )   s > √2"], ["sub", "稠密性 ：<br>存在  <span style='white-space:nowrap'>t ∈ ℚ</span>   使   <span style='white-space:nowrap'>√2 &lt; t &lt; s</span>"], ["sub", "对所有  <span style='white-space:nowrap'>q ∈ A</span> ，   <span style='white-space:nowrap'>q &lt; √2 &lt; t</span><br>⇒   <span style='white-space:nowrap'>t</span>  是有理上界"], ["sub", "<span style='white-space:nowrap'>s</span>  是上确界   ⇒   <span style='white-space:nowrap'>s ≤ t</span>"], ["bad", "与   <span style='white-space:nowrap'>t &lt; s</span>   矛盾      ✗"], ["sub", "例 ：   <span style='white-space:nowrap'>s = 3/2 ,   t = 1.42 ,   t² = 2.0164 &gt; 2</span>"]]},
+
+{"title": "情形 ( c ) : s = √2", "sub": "根号二是无理数", "clear": 1, "say": "第三种情形。s 等于根号二。但 s 是有理数，而根号二是无理数。我们之前已经证明过。这是不可能的。", "L": [["hyp", "( c )   s = √2"], ["sub", "s ∈ ℚ"], ["bad", "但   <span style='white-space:nowrap'>√2 ∉ ℚ</span>      ✗"]]},
+
+{"title": "结论", "sub": "ℚ 不完备", "clear": 1, "say": "结论。三种可能都导出矛盾。所以 A 在有理数中没有上确界。总结一下。A 在有理数中有上界，例如二。但有理上界组成的集合没有最小元素。例如，二，二分之三，十二分之十七，七十分之九十九，向根号二下降，但没有一个能达到，因为根号二不是有理数。这就是所谓的有理数的不完备性。在实数中不会这样，因为上确界是根号二。", "L": [["res", "<span style='white-space:nowrap'>( a ) , ( b ) , ( c )</span>   都不可能"], ["res", "<span style='white-space:nowrap'>A</span>  在  <span style='white-space:nowrap'>ℚ</span>  中没有上确界"], ["sub", "<span style='white-space:nowrap'>A</span>  在  <span style='white-space:nowrap'>ℚ</span>  中有界 ，   但   <span style='white-space:nowrap'>sup<sub>ℝ</sub> A = √2 ∉ ℚ</span>"], ["txt", "<svg dir='ltr' viewBox='0 0 620 130' width='100%' style='max-width:600px;display:block' xmlns='http://www.w3.org/2000/svg' font-family='Georgia,serif'><rect x='12' y='30' width='80' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='52.0' y='62' fill='#7cc4ff' font-size='24' text-anchor='middle'>2</text><path d='M94 53 H108 M102 46 L109 53 L102 60' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='110' y='30' width='80' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='150.0' y='62' fill='#7cc4ff' font-size='24' text-anchor='middle'>3/2</text><path d='M192 53 H206 M200 46 L207 53 L200 60' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='208' y='30' width='80' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='248.0' y='62' fill='#7cc4ff' font-size='24' text-anchor='middle'>17/12</text><path d='M290 53 H304 M298 46 L305 53 L298 60' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='306' y='30' width='80' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='346.0' y='62' fill='#7cc4ff' font-size='24' text-anchor='middle'>99/70</text><path d='M388 53 H402 M396 46 L403 53 L396 60' fill='none' stroke='#ff9f80' stroke-width='3'/><rect x='404' y='30' width='80' height='46' rx='8' fill='none' stroke='#7cc4ff' stroke-width='3'/><text x='444.0' y='62' fill='#7cc4ff' font-size='24' text-anchor='middle'>…</text><path d='M486 53 H500 M494 46 L501 53 L494 60' fill='none' stroke='#ff9f80' stroke-width='3'/><circle cx='550' cy='53' r='9' fill='#16231f' stroke='#ff9f80' stroke-width='4'/><text x='550.0' y='105' fill='#ff9f80' font-size='22' text-anchor='middle'>√2 ∉ ℚ</text><text x='260.0' y='115' fill='#9fb3aa' font-size='17' text-anchor='middle'>下降趋于 √2 的有理上界</text></svg>"]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),steps=D.steps;
+let i=-1,tok=0,playing=false,timer;
+const $=id=>document.getElementById(id),board=$('board'),pins=$('pins');
+function fitBoard(){board.style.zoom=1;let k=1;while(board.scrollHeight>board.clientHeight+1&&k>0.5){k-=0.05;board.style.zoom=k}}
+window.addEventListener('resize',()=>{try{fitBoard()}catch(e){}});
+function render(n){board.innerHTML='';pins.innerHTML='';
+ for(let k=0;k<=n;k++){const s=steps[k];
+  if(s.clear)board.innerHTML='';if(s.clearpin)pins.innerHTML='';
+  if(s.title)$('t').textContent=s.title; if(s.sub)$('sub').textContent=s.sub;
+  (s.L||[]).forEach(l=>{const d=document.createElement('div');d.className='l '+l[0];d.innerHTML=l[1];if(k<n)d.style.animation='none';board.appendChild(d)});
+  if(s.pin){s.pin.forEach(t=>{const d=document.createElement('div');d.className='l hyp';d.innerHTML=t;if(k<n)d.style.animation='none';else d.style.background='#2a4a6b';pins.appendChild(d)})}}
+ board.scrollTop=board.scrollHeight;if(steps[n]&&steps[n].pin)$('pin').scrollTop=$('pin').scrollHeight;fitBoard();$('cap').textContent=(n+1)+' / '+steps.length}
+function speak(txt,done){speechSynthesis.cancel();
+ txt=txt.replace(/⊕/g,' 加 ').replace(/⊙/g,' 乘 ').replace(/[()]/g,', ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(txt);
+ const v=voices()[$('voice').value];if(v){u.voice=v;u.lang=v.lang}else u.lang=D.lang;
+ u.rate=+$('rate').value;let fin=0;const f=()=>{if(!fin){fin=1;done()}};
+ u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+function go(n){clearTimeout(timer);const my=++tok;i=Math.max(0,Math.min(steps.length-1,n));render(i);
+ if(!playing)return;speak(steps[i].say,()=>{if(my!==tok)return;
+  timer=setTimeout(()=>{if(my!==tok)return;if(i<steps.length-1)go(i+1);else{playing=false;$('play').textContent='↺ 重播'}},1500)})}
+function stop(){playing=false;tok++;clearTimeout(timer);speechSynthesis.cancel();$('play').textContent='▶ 继续'}
+$('play').onclick=()=>{if(playing){stop();return}
+ if(i>=steps.length-1&&$('play').textContent.startsWith('↺'))i=-1;
+ playing=true;$('play').textContent='⏸ 暂停';go(Math.max(i,0))};
+$('next').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i+1)};
+$('prev').onclick=()=>{const p=playing;stop();playing=p;if(p)$('play').textContent='⏸ 暂停';go(i-1)};
+function voices(){return speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang))}
+function loadV(){const vs=voices(),s=$('voice');s.innerHTML='';
+ vs.forEach((v,k)=>{const o=document.createElement('option');o.value=k;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});
+ const m=vs.findIndex(v=>/yunyang|yunxi|yunjian|kangkang|male/i.test(v.name));if(m>=0)s.value=m}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+$('rec').onclick=()=>document.body.classList.toggle('rec');
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('rec');
+ if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+$('t').textContent="有理数的不完备性";$('sub').textContent="练习 · 实数";
+$('cap').textContent='0 / '+steps.length;
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e809e49947104366a98a6392460277ae"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
